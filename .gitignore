@@ -24,3 +24,5 @@ dist-ssr
 
 # Environment variables
 config.bat
+bun.lock
+bun.lockb
