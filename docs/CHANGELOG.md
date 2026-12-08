@@ -42,3 +42,13 @@ The baseline audit records the pinned source before the presentation updates.
 | src/config/__tests__/siteNavigation.test.ts, src/test/gala-countdown.test.ts, src/test/gala-date-2026.test.ts, src/test/lean-framework-2026.test.ts, src/test/online-gala-focus.test.ts, src/test/programme-calendar.test.ts, src/test/timeline-date-validation.test.ts | Updated date and calendar expectations for the approved programme facts. |
 
 The authoritative named subcategory mapping is pending. Legacy eligibility, nomination keys, private research review and the Phase 0 approval mechanism continue to govern their existing workflows. See [open blockers](BLOCKERS.md) for the remaining review and publication decisions.
+
+## Public voting, ticketing and publication cleanup
+
+- Removed legacy public voting and AGC route declarations, stage visibility, navigation and purchase/referral controls. Kept private panel ballot routes and ordinary sponsorship and donation enquiries.
+- Routed retired ticket and table aliases to the online programme. Removed frontend ticket order handlers and inventory copy, and updated the programme destination with the approved online notice.
+- Removed misleading totals, voting ranks, inferred verification labels and unreleased recipient showcases from the identified public displays. Kept nomination and review data keys intact. The corrected nomination page retains its intake flow.
+- Removed known retired translation keys across all 12 locale sets. Used approved notices where reviewed translations were unavailable.
+- Replaced preview metadata URLs in unprotected routes using the shared site origin, and synchronized the static HTML and robots entries.
+- Updated the nomination notification and public assistant copy, and added the located source documents. Protected changes are proposed as unapplied diffs checked against the worktree.
+- Static verification only. Runtime route, access, payment and case-by-case translation QA remain open.

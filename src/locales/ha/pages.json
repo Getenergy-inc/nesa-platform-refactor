@@ -17,7 +17,6 @@
         "refer": "Bayar da Shawarar",
         "nominate": "Tsaya",
         "vision": "Hangen Nesa 2035",
-        "tickets": "Tikiti",
         "watch": "Kallo"
       }
     },
@@ -49,7 +48,6 @@
       "tagline": "Mai jagorancinka. Wanda ya kafa makarantarka. Shugaban NGO. Mai ƙirƙira.",
       "valueProposition": "A duk faɗin Afirka da diasfora, masu canji suna canza ilimi ta hanyar shawarwari, ƙirƙira, tallafi, ababen more rayuwa, jagoranci, fasaha, manufofi, aikin al'umma da tasirin zamantakewa. NESA-Africa tana ba jama'a dama ta amincewa, bikin da haɓaka mutane da cibiyoyin da ke ci gaba da ilimi a duk faɗin Afirka. Ka tsayar da mai canji yau kuma ka sami maki na zaɓe na AGC don tallafa wa waɗanda aka tsayar da su lokacin da zaɓe ya buɗe.",
       "nominateNow": "Tsayar da Mai Canji",
-      "voteWithAGC": "Sami Makin Zaɓe na AGC",
       "watchLive": "Kallo Kai Tsaye",
       "trophyCaption": "Mafi Girman Karramawar Ilimi a Afirka",
       "winnersCaption": "Bikin Masu Canjin Ilimi",
@@ -64,8 +62,7 @@
       "title": "Abubuwan Da Za Su Faru da Jefa Kuri'a",
       "viewCalendar": "Duba Kalandar",
       "nextTVShow": "Shirin TV Na Gaba",
-      "nextVotingWindow": "Tagar Jefa Kuri'a Ta Gaba",
-      "nextGalaEvent": "Bikin Na Gaba",
+      "nextGalaEvent": "Online Recognition Programme",
       "comingSoon": "Za a sanar nan ba da daɗewa ba"
     },
     "howItWorksVisual": {
@@ -87,39 +84,6 @@
       "agcNote": "Participation happens through nominations and verified evidence during official windows.",
       "learnMore": "Kara Koyo Game da Tsarin"
     },
-    "voteWithAGC": {
-      "badge": "Shiga Jama'a Mai Tsari",
-      "title": "Shiga Afrigold",
-      "titleAccent": "Kiredi (AGC)",
-      "description": "Shigarka yana samun maka Kiredin Afrigold (AGCc) — kiredin shiga don tallafawa wadanda aka tsaya na Zinare da Blue Garnet.",
-      "joinTitle": "Shiga & Halarci",
-      "joinDesc": "Kirkiri asusunka ka shiga ta hanyar tsayawa, shawarwar da ayyukan yau da kullun.",
-      "earnTitle": "Samu Makin Jefa Kuri'a",
-      "earnDesc": "Shigarka yana bude makin jefa kuri'a AGC.",
-      "voteTitle": "Jefa Kuri'a Yayin Tagogi",
-      "voteDesc": "Yi amfani da AGC naka yayin tagogi na hukuma.",
-      "impactTitle": "Tasirin Ilimi",
-      "impactDesc": "Ana sanar da masu nasara kuma kudade suna zuwa ga ayyukan Sake Gina Makarantata Afirka.",
-      "nominationAmount": "+2 AGCc",
-      "nominationLabel": "Tsayawa Da Aka Tabbatar",
-      "signInAmount": "+1 AGCc",
-      "signInLabel": "Shiga Kullun",
-      "firstReferralAmount": "+3 AGC",
-      "firstReferralLabel": "Shawarar Farko",
-      "secondReferralAmount": "+1 AGC",
-      "secondReferralLabel": "Shawarar Ta Biyu",
-      "watchTVAmount": "+1 AGCc",
-      "watchTVLabel": "Kalli NESA TV",
-      "signupAmount": "+2 AGCc",
-      "signupLabel": "Yi Rajista & Tabbatarwa",
-      "conversionNote": "10 AGCc = 1 AGC — AGCc tana canzawa kai tsaye zuwa AGC. 1 Kuri'a = 1 AGC.",
-      "goldPoint": "Satifiket na Zinare: shiga jama'a 100%",
-      "blueGarnetPoint": "Blue Garnet: nauyin alkali + jama'a",
-      "auditPoint": "Ana rubuta dukkan kuri'u tare da bin diddigi",
-      "learnAboutAGC": "Koyi Game da AGC",
-      "goToVoting": "Je Zuwa Jefa Kuri'a",
-      "disclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
-    },
     "integrity": {
       "badge": "Mulki da Gaskiya",
       "title": "Kariya da Gaskiya",
@@ -134,12 +98,11 @@
       "sponsorsDesc": "Masu tallafawa ba za su iya rinjayar masu nasara ba.",
       "auditTrail": "Bin Diddigi Cikakke",
       "verifiedCredentials": "Takaddun Shaida Da Aka Tabbatar",
-      "secureVoting": "Jefa Kuri'a Mai Tsaro",
-      "agcDisclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
+      "secureVoting": "Independent judging",
+      "agcDisclaimer": "No public voting in 2026."
     },
     "quickActions": {
       "nominate": "Tsaya",
-      "vote": "Jefa Kuri'a",
       "music": "Kiɗa",
       "donate": "Ba da Gudummawa"
     },
@@ -170,11 +133,9 @@
       "votingBadge": "Jefa Kuri'ar Jama'a",
       "votingTitle": "Blue Garnet & Zinare",
       "votingSubtitle": "Gasar Shekara-shekara",
-      "votingFeature1": "Samu makin jefa kuri'a ta shiga",
+      "votingFeature1": "No public voting in 2026.",
       "votingFeature2": "Jefa kuri'a da AGC yayin tagogi na hukuma",
-      "votingFeature3": "Nauyin alkali + jama'a (Blue Garnet)",
-      "votingCta": "Tsaya don Jefa Kuri'a",
-      "votingSecondaryCta": "Yadda Jefa Kuri'a Ke Aiki",
+      "votingFeature3": "No public voting in 2026.",
       "platinumBadge": "Zaɓin Kwararru",
       "platinumTitle": "Satifiket na Platinum",
       "platinumSubtitle": "Gane Mai Tushen Cancanta",
@@ -248,7 +209,7 @@
       },
       "blueGarnet": {
         "title": "Kyautar Blue Garnet",
-        "description": "Babban girmamawa — 60% alkali, 40% jefa kuri'ar jama'a. Masu nasara 9 a Gala."
+        "description": "2026 recognition decisions are in progress. No recipient list has been published."
       }
     },
     "learnMore": "Ƙara Koyo",
@@ -350,78 +311,17 @@
       "page": "Shafi {{current}} daga cikin {{total}}"
     }
   },
-  "vote": {
-    "title": "Jefa Kuri'a don Nagarta",
-    "description": "Jefa kuri'a ga zakarun ilimi na Afirka",
-    "votingOpen": "Jefa Kuri'a a Buɗe",
-    "votingClosed": "Jefa Kuri'a a Rufe",
-    "voteNow": "Jefa Kuri'a Yanzu",
-    "yourVote": "Kuri'arka Tana da Muhimmanci",
-    "meta": {
-      "title": "Jefa Kuri'a ga Wadanda Aka Tsaya | {{editionName}}",
-      "description": "Jefa kuri'a ga masu canza ilimi a kyaututtukan {{editionName}}."
-    },
-    "hero": {
-      "badge": "Jefa Kuri'ar Jama'a",
-      "title": "Jefa Kuri'a ga Zakarun",
-      "titleAccent": "Ilimi na Afirka",
-      "description": "Kuri'arka tana taimakawa wajen gane waɗanda ke canza ilimi a duk nahiyar."
-    },
-    "filters": {
-      "searchPlaceholder": "Nemo wadanda aka tsaya...",
-      "allCategories": "Dukkan Rukunoni",
-      "allRegions": "Dukkan Yankuna"
-    },
-    "regions": {
-      "westAfrica": "Yammacin Afirka",
-      "eastAfrica": "Gabashin Afirka",
-      "southernAfrica": "Kudancin Afirka",
-      "northAfrica": "Arewacin Afirka",
-      "centralAfrica": "Tsakiyar Afirka"
-    },
-    "stats": {
-      "totalNominees": "Jumlar Wadanda Aka Tsaya",
-      "categories": "Rukunoni",
-      "totalVotes": "Jumlar Kuri'u",
-      "yourVotes": "Kuri'unku"
-    },
-    "loading": "Ana lodi wadanda aka tsaya...",
-    "empty": {
-      "title": "Ba a Sami Wadanda Aka Tsaya Ba",
-      "description": "Gwada daidaita tacewarka.",
-      "noApproved": "Babu wadanda aka amince da su da za a jefa musu kuri'a.",
-      "clearFilters": "Goge Tacewa"
-    },
-    "tabs": {
-      "all": "Duka"
-    },
-    "cta": {
-      "title": "Ka San Wani Da Ke Yin Bambanci?",
-      "description": "Tsayawa shi ne mataki na farko na gane zakarun ilimi.",
-      "nominateButton": "Tsaya Mai Canjawa"
-    },
-    "actions": {
-      "vote": "Jefa Kuri'a",
-      "voted": "An Jefa Kuri'a",
-      "voting": "Ana jefa kuri'a...",
-      "loginToVote": "Shiga don jefa kuri'a",
-      "alreadyVoted": "Ka riga ka jefa kuri'a ga wannan mai tsayawa",
-      "voteClosed": "Jefa kuri'a a yanzu a rufe",
-      "voteSuccess": "An yi nasarar rubuta kuri'a!",
-      "voteFailed": "Jefa kuri'a ta kasa. Sake gwadawa."
-    }
-  },
   "results": {
     "title": "Sakamako",
-    "winners": "Masu Nasara",
-    "finalists": "Wadanda Suka Kai Ƙarshe",
+    "winners": "Recognition Recipients",
+    "finalists": "Under review—publication pending.",
     "allResults": "Dukkan Sakamako"
   },
   "media": {
     "title": "Cibiyar Kafofin Watsa Labarai",
     "nesaTV": "NESA Afirka TV",
     "webinars": "Taruka ta Intanet",
-    "gala": "Bikin Kyaututtuka",
+    "gala": "Online Recognition Programme",
     "shows": "Shirye-shirye"
   },
   "contact": {
@@ -560,18 +460,6 @@
         ],
         "cta": "Tsaya Alama"
       },
-      "voting": {
-        "badge": "Zaɓen Jama'a",
-        "title": "Blue Garnet da Zinari",
-        "subtitle": "Gasar Shekara-shekara",
-        "features": [
-          "Sami maki na zaɓe ta hanyar shiga",
-          "Jefa kuri'a da AGC a lokacin tagogin hukuma",
-          "Nauyin alkali + jama'a"
-        ],
-        "cta": "Tsaya don Zaɓe",
-        "secondaryCta": "Yadda Yake Aiki"
-      },
       "platinum": {
         "badge": "Zaɓen Masana",
         "title": "Takardar Platinum",
@@ -617,8 +505,8 @@
       },
       "voting": {
         "title": "Zaɓen Jama'a",
-        "subtitle": "Ga Masu Zaɓe",
-        "description": "Maki na shiga AGC, tagogin zaɓen Zinari da Blue Garnet.",
+        "subtitle": "Independent judging",
+        "description": "No public voting in 2026.",
         "badge": "Mataki na 4"
       }
     }
@@ -686,7 +574,7 @@
       "africa": "Afirka",
       "diaspora": "Diaspora",
       "icon": "Alama",
-      "voting": "Zaɓe",
+      "voting": "Gold-Blue Garnet",
       "expert": "Masani"
     },
     "sortOptions": {

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // Dynamic page for /awards/pillars/:slug
 // Reads pillar data from src/data/pillars.ts and renders shared template.
 
@@ -10,7 +11,7 @@ import { getPillar, PILLARS } from "@/data/pillars";
 import { PillarFooterNote } from "@/components/awards/pillars/PillarFooterNote";
 import { trackEvent } from "@/lib/analytics";
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 
 function track(slug: string, section: string, label: string, destination: string) {
   trackEvent("pillar_cta_click", {

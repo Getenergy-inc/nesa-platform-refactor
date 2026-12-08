@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { PROGRAMME_END_SHORT_LABEL } from "@/config/programme";
 import { TierArtworkBand, SchoolSupportBanner } from "@/features/tiers/TierPageExtras";
 import { TierDecisionPath, TierRecognitionBullets } from "@/features/tiers/TierContent2026";
@@ -52,7 +53,7 @@ const IconNominationWizard = lazy(() =>
   import("@/components/awards/IconNominationWizard").then((m) => ({ default: m.IconNominationWizard })),
 );
 
-const PAGE_URL = "https://nesaafrica.lovable.app/awards/africa-education-icon";
+const PAGE_URL = `${SITE_ORIGIN}/awards/africa-education-icon`;
 const EDI_PDF = "/downloads/nesa-africa-2026-edi-matrix.pdf";
 
 const PATHWAY_CARDS = [

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // Awards Spine — unified Pathway / Category / Subcategory page.
 // Drives:
 //   /awards/explore/:pathwaySlug
@@ -139,7 +140,7 @@ export default function AwardSpinePage() {
         <meta name="description" content={description.slice(0, 158)} />
         <link
           rel="canonical"
-          href={`https://nesaafrica.lovable.app/awards/explore/${pathway.slug}${
+          href={`${SITE_ORIGIN}/awards/explore/${pathway.slug}${
             category ? `/${category.slug}` : ""
           }${subcategory ? `/${subcategory.slug}` : ""}`}
         />

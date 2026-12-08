@@ -84,19 +84,12 @@ export const mediaApi = {
   publicArticles: () => http.get<unknown[]>("/media/public/articles"),
 };
 
-// 20. Events & tickets
+// 20. Events
 export const eventsApi = {
   list: () => http.get<unknown[]>("/events"),
   getBySlug: (slug: string) => http.get<unknown>(`/events/${slug}`),
   create: create<unknown>("/events"),
 };
-export const ticketsApi = {
-  createOrder: create<unknown>("/tickets/orders"),
-  mine: () => http.get<unknown[]>("/tickets/me"),
-  verifyQr: (code: string) => http.post<unknown>("/tickets/verify", { code }),
-  checkIn: (code: string) => http.post<unknown>("/tickets/check-in", { code }),
-};
-
 // 22. Wallet & ledger
 export const walletApi = {
   me: () => http.get<unknown>("/wallet/me"),

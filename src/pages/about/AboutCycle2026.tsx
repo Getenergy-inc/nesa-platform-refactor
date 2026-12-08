@@ -1,4 +1,4 @@
-import { formatProgrammeEnd, PROGRAMME_END_LABEL } from "@/config/programme";
+import { formatProgrammeEnd, PROGRAMME_END_LABEL, PROGRAMME, NO_PUBLIC_VOTING, TERMINOLOGY } from "@/config/programme";
 // About NESA-Africa 2026 — inaugural public award cycle.
 // Institutional-register refactor: seal-anchored hero (AU/UN),
 // Nobel-style stat strip, Oscar-style tier spotlight, process
@@ -116,7 +116,7 @@ export default function AboutCycle2026() {
         eyebrow="Inaugural Public Cycle"
         title={<>About <span className="text-gold">NESA-Africa 2026</span></>}
         positioning={`NESA-Africa 2026 is a focused evidence-led recognition and documentation programme culminating in an online programme on ${PROGRAMME_END_LABEL}.`}
-        cyclePhase="Four recognition tiers · 22 main awards · 90 subcategories · Nine Icon NRRC members · Nine independent Icon judges · No public or AGC voting"
+        cyclePhase={`${PROGRAMME.tierCount} recognition tiers · ${PROGRAMME.awardCount} main awards · ${PROGRAMME.subcategoryCount} subcategories · ${PROGRAMME.nomineeResearchCorps} ${TERMINOLOGY.nomineeResearchCorps} members · ${PROGRAMME.independentJudges} independent judges · ${NO_PUBLIC_VOTING}`}
         primaryCta={{ label: "Submit a Nomination", href: "/nominate", icon: "nominate" }}
         secondaryCta={{ label: "Non-Influence Declaration", href: "#non-influence-protocol" }}
       />

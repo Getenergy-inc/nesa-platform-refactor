@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/tooltip";
 import {
   FileText,
-  Vote,
   Heart,
   Users,
   Zap,
@@ -33,7 +32,6 @@ export function QuickActionsRow({ onTopUp }: QuickActionsRowProps) {
   const { isStageOpen } = useSeason();
 
   const nominationsOpen = isStageOpen("nominations");
-  const votingOpen = isStageOpen("public_voting");
 
   const actions: QuickAction[] = [
     {
@@ -48,14 +46,6 @@ export function QuickActionsRow({ onTopUp }: QuickActionsRowProps) {
       href: "/nominate",
       disabled: !nominationsOpen,
       tooltip: !nominationsOpen ? "Nominations Closed" : undefined,
-      variant: "outline",
-    },
-    {
-      label: "Vote",
-      icon: <Vote className="h-4 w-4" />,
-      href: "/awards/gold-blue-garnet",
-      disabled: !votingOpen,
-      tooltip: !votingOpen ? "Voting Closed" : undefined,
       variant: "outline",
     },
     {

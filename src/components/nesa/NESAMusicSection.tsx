@@ -1,5 +1,5 @@
 // NESA Africa Music Section
-// Allows users to preview and download official NESA songs via AGC or USD payment
+// Allows users to preview and download official NESA songs via card payment
 // All proceeds support NESA Africa and EduAid Africa
 
 import { useState, useRef, useEffect } from "react";
@@ -19,7 +19,6 @@ interface NESASong {
   cover: string;
   audioUrl: string;
   videoUrl: string;
-  agcPrice: number;
   usdPrice: number;
   duration: string;
 }
@@ -32,7 +31,6 @@ const nesaSongs: NESASong[] = [
     cover: nesaSong1Cover,
     audioUrl: "/audio/nesa-song-1.mp3",
     videoUrl: "/videos/nesa-africa-anthem-video.mp4",
-    agcPrice: 25,
     usdPrice: 5,
     duration: "3:45",
   },
@@ -43,7 +41,6 @@ const nesaSongs: NESASong[] = [
     cover: nesaSong2Cover,
     audioUrl: "/audio/nesa-song-2.mp3",
     videoUrl: "/videos/education-for-all-video.mp4",
-    agcPrice: 25,
     usdPrice: 5,
     duration: "4:12",
   },
@@ -102,30 +99,6 @@ function SongCard({ song, currentlyPlaying, onPlay }: {
 
   const handlePlay = () => {
     onPlay(song.id);
-  };
-
-  const handleDownloadWithAGC = () => {
-    toast({
-      title: "Support with AGC Credits",
-      description: `Download "${song.title}" for ${song.agcPrice} AGC. All proceeds support NESA Africa & EduAid Africa initiatives.`,
-      action: (
-        <Button size="sm" variant="outline" onClick={() => {
-          // In production, this would deduct AGC from wallet
-          setIsPurchased(true);
-          toast({
-            title: "Thank You!",
-            description: "Your support helps rebuild schools across Africa. Download starting...",
-          });
-          // Trigger download
-          const link = document.createElement('a');
-          link.href = song.audioUrl;
-          link.download = `${song.title.replace(/\s+/g, '-')}.mp3`;
-          link.click();
-        }}>
-          Confirm
-        </Button>
-      ),
-    });
   };
 
   const handleDownloadWithUSD = () => {
@@ -305,14 +278,6 @@ function SongCard({ song, currentlyPlaying, onPlay }: {
                 <div className="grid grid-cols-2 gap-2">
                   <Button
                     size="sm"
-                    onClick={handleDownloadWithAGC}
-                    className="bg-gradient-to-r from-gold to-gold-light text-charcoal hover:opacity-90 gap-1 text-xs"
-                  >
-                    <Coins className="h-3.5 w-3.5" />
-                    {song.agcPrice} AGC
-                  </Button>
-                  <Button
-                    size="sm"
                     variant="secondary"
                     onClick={handleDownloadWithUSD}
                     className="gap-1 text-xs"
@@ -406,7 +371,7 @@ export function NESAMusicSection() {
             className="text-white/70 max-w-2xl mx-auto"
           >
             Listen to our official anthems celebrating education across Africa. 
-            Download with <span className="text-gold font-semibold">25+ AGC</span> or <span className="text-gold font-semibold">$5+</span> — 
+            Download with <span className="text-gold font-semibold">$5+</span> —
             all proceeds support <span className="text-primary">NESA Africa</span> & <span className="text-primary">EduAid Africa</span> initiatives.
           </motion.p>
         </div>

@@ -1,3 +1,5 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -11,7 +13,7 @@ import { LandingNomineeCard } from "@/components/nesa/LandingNomineeCard";
 import { NomineeBreadcrumbs } from "@/components/nominees/NomineeBreadcrumbs";
 import { AFRICA_REGIONS, classifyRegion, getRegionMeta, isValidRegionSlug } from "@/lib/regionClassifier";
 
-const BASE_URL = "https://nesaafrica.lovable.app";
+const BASE_URL = SITE_ORIGIN;
 
 export default function RegionNomineesHubPage({ region: regionProp }: { region?: string } = {}) {
   const params = useParams<{ region?: string }>();
@@ -56,7 +58,7 @@ export default function RegionNomineesHubPage({ region: regionProp }: { region?:
     <>
       <Helmet>
         <title>{`${meta.name} Education Nominees | NESA-Africa 2026`}</title>
-        <meta name="description" content={`Explore NESA-Africa nominees from ${meta.name}. ${meta.tagline}. ${regionNominees.length} nominees across ${categoryGroups.length} award categories.`} />
+        <meta name="description" content="Nominee Profiles and Review Status" />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content={`${meta.name} Education Nominees — NESA-Africa`} />
         <meta property="og:description" content={meta.description} />
@@ -139,7 +141,7 @@ export default function RegionNomineesHubPage({ region: regionProp }: { region?:
           {!isLoading && regionNominees.length === 0 && (
             <div className="text-center py-16 rounded-2xl border border-gold/20 bg-charcoal-light/40">
               <Globe2 className="w-12 h-12 mx-auto text-gold/40 mb-4" />
-              <h3 className="font-display text-2xl text-ivory mb-2">No verified nominees from {meta.name} yet</h3>
+              <h3 className="font-display text-2xl text-ivory mb-2">{NO_AUTHORISED_RECORDS}{meta.name} yet</h3>
               <p className="text-ivory/60 max-w-md mx-auto mb-6">
                 Be the first to nominate an education changemaker from {meta.name} for the 2026 NESA-Africa Awards.
               </p>
@@ -168,7 +170,7 @@ export default function RegionNomineesHubPage({ region: regionProp }: { region?:
                     >
                       <div className="flex items-start justify-between mb-3">
                         <Trophy className="w-5 h-5 text-gold" />
-                        <span className="text-[11px] text-ivory/50">{c.count} nominees</span>
+
                       </div>
                       <h3 className="font-display text-lg text-ivory mb-2 group-hover:text-gold transition-colors line-clamp-2">{c.name}</h3>
                       <p className="text-xs text-ivory/50 mb-4 line-clamp-2">
@@ -189,7 +191,7 @@ export default function RegionNomineesHubPage({ region: regionProp }: { region?:
             <>
               <div className="flex items-end justify-between mb-5">
                 <h2 className="font-display text-2xl md:text-3xl text-ivory">Featured Nominees</h2>
-                <span className="text-xs text-ivory/50">Top-voted in {meta.shortName} Africa</span>
+                <span className="text-xs text-ivory/50">Nominee Profiles and Review Status</span>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
                 {featured.map((n, i) => (

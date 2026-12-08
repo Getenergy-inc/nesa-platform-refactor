@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 /**
  * NESA Africa — Impact Storytelling Guide
  * Public guide for nominees, nominators, editors and ambassadors describing the
@@ -133,7 +134,7 @@ export default function ImpactStorytelling() {
           name="description"
           content="Templates and best practices for telling compelling education impact stories on NESA-Africa nominee profiles — Problem, Intervention, Results, Vision."
         />
-        <link rel="canonical" href="https://nesaafrica.lovable.app/guidelines/impact-storytelling" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/guidelines/impact-storytelling`} />
       </Helmet>
 
       {/* HERO */}

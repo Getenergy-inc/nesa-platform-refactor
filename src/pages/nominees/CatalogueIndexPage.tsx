@@ -39,16 +39,16 @@ const DIRECTORY_REGIONS = [
 
 type FilterKey =
   | "tier" | "category" | "subcategory" | "region"
-  | "country" | "year" | "verification" | "organisation";
+  | "country" | "year" | "organisation";
 
 const FILTER_KEYS: FilterKey[] = [
   "tier", "category", "subcategory", "region",
-  "country", "year", "verification", "organisation",
+  "country", "year", "organisation",
 ];
 
 const EMPTY_FILTERS: Record<FilterKey, string> = {
   tier: "", category: "", subcategory: "", region: "",
-  country: "", year: "", verification: "", organisation: "",
+  country: "", year: "", organisation: "",
 };
 
 
@@ -60,14 +60,6 @@ function looseMatch(stored: string | null | undefined, wanted: string) {
   const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   if (!stored) return false;
   return norm(stored) === norm(wanted);
-}
-
-function verificationLabel(n: EnrichedDatabaseNominee) {
-  if (n.nrcVerified) return "Verified";
-  if (n.acceptanceStatus === "accepted") return "Accepted";
-  if (n.status === "rejected") return "Rejected";
-  if (n.status === "needs_review") return "Needs Review";
-  return "Pending";
 }
 
 function Counter({ label, value }: { label: string; value: number | string }) {
@@ -100,7 +92,6 @@ export default function CatalogueIndexPage() {
 
   const [expanded, setExpanded] = useState<string[]>([]);
   const [visible, setVisible] = useState(PAGE_SIZE);
-  const [showReview, setShowReview] = useState(false);
 
   const catalogue = useMemo(() => buildCatalogue(nominees), [nominees]);
 
@@ -153,7 +144,6 @@ export default function CatalogueIndexPage() {
       regions: DIRECTORY_REGIONS,
       countries: uniq(list.map((n) => n.country)),
       years: uniq(list.map((n) => (n.nominationYear ? String(n.nominationYear) : null))).reverse(),
-      verifications: ["Verified", "Accepted", "Pending", "Needs Review", "Rejected"],
     };
   }, [nominees]);
 
@@ -178,7 +168,6 @@ export default function CatalogueIndexPage() {
       if (filters.region && !looseMatch(n.region, filters.region)) return false;
       if (filters.country && !looseMatch(n.country, filters.country)) return false;
       if (filters.year && String(n.nominationYear ?? "") !== filters.year) return false;
-      if (filters.verification && verificationLabel(n) !== filters.verification) return false;
       if (filters.organisation && (n.organization ?? "") !== filters.organisation) return false;
       if (!q) return true;
       return [
@@ -212,7 +201,7 @@ export default function CatalogueIndexPage() {
         <title>Recognition Catalogue · Africa's Education Impact Directory</title>
         <meta
           name="description"
-          content="Browse every NESA-Africa nominee organised by award tier, category, subcategory, region, country, classification, nomination year and NRRC verification status."
+          content="Browse every NESA-Africa nominee organised by award tier, category, subcategory, region, country, classification, and nomination year."
         />
         <link rel="canonical" href={CANONICAL} />
         <meta property="og:title" content="Recognition Catalogue · NESA-Africa 2026" />
@@ -279,19 +268,6 @@ export default function CatalogueIndexPage() {
             </div>
           )}
 
-          {/* Counters */}
-          {isLoading ? (
-            <Skeleton className="mb-8 h-24 rounded-xl" />
-          ) : (
-            <section aria-label="Catalogue counters" className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
-              <Counter label="Total Nominees" value={catalogue.counters.total} />
-              <Counter label="Categorised" value={catalogue.counters.mapped} />
-              <Counter label="Award Tiers" value={catalogue.tiers.length} />
-              <Counter label="Categories" value={catalogue.counters.categories} />
-              <Counter label="Subcategories" value={catalogue.counters.subcategories} />
-              <Counter label="Review Queue" value={catalogue.counters.review} />
-            </section>
-          )}
 
           {/* Search */}
           <div className="relative mb-4">
@@ -328,7 +304,6 @@ export default function CatalogueIndexPage() {
                 ["region", "All Regions", options.regions],
                 ["country", "All Countries", options.countries],
                 ["year", "All Years", options.years],
-                ["verification", "All Verification States", options.verifications],
               ] as [FilterKey, string, string[]][]).map(([key, placeholder, values]) => (
                 <select
                   key={key}
@@ -451,44 +426,10 @@ export default function CatalogueIndexPage() {
                 </div>
               ))}
 
-              {/* Migration review queue */}
-              {catalogue.reviewQueue.length > 0 && (
-                <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-3">
-                  <button
-                    onClick={() => setShowReview((s) => !s)}
-                    aria-expanded={showReview}
-                    className="flex w-full items-center justify-between gap-2 text-left"
-                  >
-                    <span className="flex items-center gap-2 text-xs font-medium text-amber-300">
-                      <AlertTriangle className="h-3.5 w-3.5" />
-                      Migration Review Queue ({catalogue.reviewQueue.length})
-                    </span>
-                    {showReview ? <ChevronDown className="h-3 w-3 text-amber-300" /> : <ChevronRight className="h-3 w-3 text-amber-300" />}
-                  </button>
-                  <p className="mt-1 text-[11px] text-foreground/60">
-                    Records held for manual mapping. Nothing is deleted, guessed or overwritten.
-                  </p>
-                  {showReview && (
-                    <ul className="mt-2 max-h-72 space-y-1 overflow-auto">
-                      {catalogue.reviewQueue.map((r) => (
-                        <li key={r.id} className="rounded border border-amber-500/20 bg-charcoal/40 px-2 py-1.5 text-[11px]">
-                          <Link to={`/nominees/${r.slug}`} className="text-gold hover:underline">{r.name}</Link>
-                          <p className="text-foreground/55">{r.categoryName} · {r.reason}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
             </aside>
 
             {/* Results */}
             <section aria-label="Nominees">
-              <div className="mb-3 flex items-center justify-between">
-                <p className="text-xs text-foreground/60">
-                  {isLoading ? "Loading catalogue…" : `${results.length} nominee${results.length === 1 ? "" : "s"}`}
-                </p>
-              </div>
 
               {isLoading ? (
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -505,7 +446,6 @@ export default function CatalogueIndexPage() {
                   <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                     {results.slice(0, visible).map((n) => {
                       const meta = decorated.get(n.id)!;
-                      const status = verificationLabel(n);
                       return (
                         <li
                           key={n.id}
@@ -557,16 +497,7 @@ export default function CatalogueIndexPage() {
                                 {n.nominationYear}
                               </Badge>
                             )}
-                            <Badge
-                              variant="outline"
-                              className={`text-[10px] ${
-                                status === "Verified"
-                                  ? "border-emerald-500/40 text-emerald-300"
-                                  : "border-foreground/25 text-foreground/60"
-                              }`}
-                            >
-                              <BadgeCheck className="mr-1 h-3 w-3" /> NRRC {status}
-                            </Badge>
+
                           </div>
 
                           {n.achievement && (

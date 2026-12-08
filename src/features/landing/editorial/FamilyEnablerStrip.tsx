@@ -127,13 +127,7 @@ export function FamilyEnablerStrip({
             <Tile key={e.id} entry={e} familyName={familyName} />
           ))}
         </div>
-        <p className="mt-2 text-[11px] text-white/45">
-          {entries.length} verified {familyName} profile{entries.length === 1 ? "" : "s"} published
-          so far.{" "}
-          <Link to={exploreHref} className="text-gold hover:underline">
-            Explore this pathway
-          </Link>
-        </p>
+
       </div>
     );
   }

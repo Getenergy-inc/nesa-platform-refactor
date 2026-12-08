@@ -106,8 +106,7 @@ export default function IconNominatePage() {
           </div>
 
           <p className="text-xs text-white/60 mt-8">
-            Nominations are free. Each nominee is verified by the Nomination Review Committee before
-            publication.
+            Submitting a nomination begins a review process. It does not confirm identity verification, eligibility, shortlisting, judging or recognition.
           </p>
         </div>
       </div>

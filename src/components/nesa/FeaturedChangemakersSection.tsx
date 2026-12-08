@@ -1,6 +1,6 @@
 /**
  * FeaturedChangemakersSection — homepage gateway into the nominee discovery
- * ecosystem. Renders a Quick Stats bar, top-voted nominee cards, and primary
+ * ecosystem. Renders nominee cards and primary
  * CTAs into /nominees, /awards, regional discovery, and the nomination flow.
  *
  * Pulls live data via the shared useNominees hook so the homepage always
@@ -23,33 +23,8 @@ import { LandingNomineeCard } from "@/components/nesa/LandingNomineeCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useNominees } from "@/hooks/useNominees";
 
-const STAT_FALLBACK = {
-  totalNominees: 1760,
-  countries: 54,
-  regions: 8,
-  categories: 100,
-  pathways: 4,
-};
-
 export function FeaturedChangemakersSection() {
   const { data: nominees, isLoading } = useNominees();
-
-  const stats = useMemo(() => {
-    if (!nominees?.length) return STAT_FALLBACK;
-    const countries = new Set<string>();
-    const categories = new Set<string>();
-    nominees.forEach((n) => {
-      if (n.country) countries.add(n.country.toLowerCase());
-      if (n.categorySlug) categories.add(n.categorySlug);
-    });
-    return {
-      totalNominees: Math.max(nominees.length, STAT_FALLBACK.totalNominees),
-      countries: Math.max(countries.size, STAT_FALLBACK.countries),
-      regions: STAT_FALLBACK.regions,
-      categories: Math.max(categories.size, STAT_FALLBACK.categories),
-      pathways: STAT_FALLBACK.pathways,
-    };
-  }, [nominees]);
 
   const featured = useMemo(() => {
     if (!nominees?.length) return [];
@@ -57,14 +32,6 @@ export function FeaturedChangemakersSection() {
       .sort((a, b) => Number(b.nrcVerified ?? false) - Number(a.nrcVerified ?? false) || a.name.localeCompare(b.name))
       .slice(0, 8);
   }, [nominees]);
-
-  const statItems = [
-    { icon: Users, label: "Existing Nominees", value: `${stats.totalNominees.toLocaleString()}+` },
-    { icon: Globe2, label: "Countries", value: stats.countries.toString() },
-    { icon: MapPin, label: "Legacy Regions", value: stats.regions.toString() },
-    { icon: Trophy, label: "Award Categories", value: `${stats.categories}+` },
-    { icon: Sparkles, label: "Recognition Subcategories", value: stats.pathways.toString() },
-  ];
 
   return (
     <section
@@ -92,27 +59,6 @@ export function FeaturedChangemakersSection() {
             measurable impact.
           </p>
         </div>
-
-        {/* Quick Stats Bar */}
-        <ul
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 mb-8 sm:mb-10"
-          aria-label="NESA-Africa nominee discovery stats"
-        >
-          {statItems.map((s) => (
-            <li
-              key={s.label}
-              className="rounded-xl border border-gold/20 bg-charcoal-light/40 px-3 py-3 sm:py-4 text-center"
-            >
-              <s.icon className="h-4 w-4 sm:h-5 sm:w-5 text-gold mx-auto mb-1.5" />
-              <p className="font-display text-lg sm:text-2xl font-bold text-white leading-none">
-                {s.value}
-              </p>
-              <p className="text-[10px] sm:text-xs text-white/65 mt-1 leading-tight">
-                {s.label}
-              </p>
-            </li>
-          ))}
-        </ul>
 
         {/* Featured nominee grid */}
         {isLoading ? (

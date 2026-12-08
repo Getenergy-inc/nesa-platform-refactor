@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -111,7 +112,7 @@ export default function ResourcesPage() {
           name="description"
           content="One hub for NESA-Africa 2026 resources — nomination guides, governance policies, judging frameworks, media assets and FAQs for Enablers of Education for All Across Africa."
         />
-        <link rel="canonical" href="https://nesaafrica.lovable.app/resources" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/resources`} />
       </Helmet>
 
       <div className="bg-charcoal min-h-screen text-white">

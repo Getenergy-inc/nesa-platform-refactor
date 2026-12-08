@@ -237,24 +237,9 @@ export function InfluencerHallOfFameSection({ category }: HallOfFameProps = {}) 
         {/* Dynamic Stats */}
         {scoped ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-8">
-            <Stat label="Nominees on File" value={stats.total} icon={Users} />
-            <Stat label="Living in Africa" value={stats.livingInAfrica} />
-            <Stat label="Diaspora" value={stats.diaspora} />
-            <Stat label="Countries" value={stats.countries} icon={Globe2} />
-            <Stat label="African Regions" value={stats.regions} />
-            <Stat label="Verified" value={stats.verified} icon={CheckCircle2} />
           </div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-9 gap-2.5 mb-8">
-            <Stat label="Total Nominees" value={stats.total} icon={Users} />
-            <Stat label="Social Media" value={stats.social} />
-            <Stat label="Sports" value={stats.sports} />
-            <Stat label="Music" value={stats.music} />
-            <Stat label="Living in Africa" value={stats.livingInAfrica} />
-            <Stat label="Diaspora" value={stats.diaspora} />
-            <Stat label="Countries" value={stats.countries} icon={Globe2} />
-            <Stat label="African Regions" value={stats.regions} />
-            <Stat label="Verified" value={stats.verified} icon={CheckCircle2} />
           </div>
         )}
 

@@ -7,7 +7,6 @@ import {
   MapPin,
   ChevronRight,
   CheckCircle2,
-  Lock,
 } from "lucide-react";
 import {
   Accordion,
@@ -23,7 +22,6 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import { StageGate } from "@/components/StageGate";
 import { getCategoryFormBySlug } from "@/config/nomination/awardCategoryForms";
 import type {
   AwardCategoryForm,
@@ -42,8 +40,6 @@ interface Props {
  * Reusable per-category panel that lists every subcategory in an accordion.
  * Each subcategory exposes:
  *  - A dedicated "Nominate" button deep-linking to the guided nomination flow
- *  - For Gold-Blue Garnet families: an inline voting CTA gated by StageGate
- *    (public_voting). When closed, the panel surfaces the "Opens on…" state.
  *
  * For Africa-Regional categories with `regions[]`, the panel renders a region
  * tab strip so each region's subcategories and forms are isolated.
@@ -171,7 +167,6 @@ function SubcategoryAccordion({
     <Accordion type="single" collapsible className="space-y-3">
       {items.map((sub) => {
         const nominateHref = `/nominate?category=${encodeURIComponent(categorySlug)}&subcategory=${encodeURIComponent(sub.slug)}`;
-        const voteHref = `/vote/blue-garnet?category=${encodeURIComponent(categorySlug)}&subcategory=${encodeURIComponent(sub.slug)}`;
 
         return (
           <AccordionItem
@@ -242,58 +237,6 @@ function SubcategoryAccordion({
                     </Button>
                   </div>
 
-                  {isGBG && (
-                    <div className="rounded-lg border border-gold/20 bg-charcoal/40 p-4">
-                      <div className="flex items-center gap-2 text-gold mb-2">
-                        <Vote className="h-4 w-4" />
-                        <span className="text-xs font-semibold uppercase tracking-wide">
-                          Independent jury review
-                        </span>
-                      </div>
-                      <StageGate
-                        action="public_voting"
-                        fallback={
-                          <div className="flex flex-col gap-2">
-                            <p className="text-xs text-foreground/65">
-                              Voting opens after the jury shortlist is
-                              published. Check the timeline for live dates.
-                            </p>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              disabled
-                              className="w-full border-gold/30 text-foreground/50"
-                            >
-                              <Lock className="mr-1 h-3.5 w-3.5" />
-                              Voting Closed
-                            </Button>
-                          </div>
-                        }
-                      >
-                        <p className="text-xs text-foreground/65 mb-3">
-                          Explore verified nominees — recognition is decided by
-                          independent jury review.
-                        </p>
-                        <Button
-                          asChild
-                          size="sm"
-                          variant="outline"
-                          className="w-full border-gold/50 text-gold hover:bg-gold/10"
-                          onClick={() =>
-                            trackEvent("category_subcategory_vote_click", {
-                              category: categorySlug,
-                              subcategory: sub.slug,
-                            })
-                          }
-                        >
-                          <Link to={voteHref}>
-                            Vote in this Subcategory
-                            <ChevronRight className="ml-1 h-4 w-4" />
-                          </Link>
-                        </Button>
-                      </StageGate>
-                    </div>
-                  )}
                 </div>
 
                 <div className="flex flex-wrap gap-2 pt-1">

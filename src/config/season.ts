@@ -1,3 +1,4 @@
+import { NO_PUBLIC_VOTING } from "@/config/programme";
 // Season Configuration - Single Source of Truth
 // No hardcoded years in UI - all text derived from this config
 
@@ -109,7 +110,7 @@ export const STAGE_LABELS: Record<StageAction, string> = {
 
 export const STAGE_DESCRIPTIONS: Record<StageAction, string> = {
   nominations: "Submit nominations for outstanding individuals and organizations",
-  public_voting: "Explore verified nominees for your favorite nominees",
+  public_voting: NO_PUBLIC_VOTING,
   jury_scoring: "Expert jury evaluates Blue Garnet category nominees",
   results: "View the winners and finalists",
   certificates: "Download and verify award certificates",
@@ -127,7 +128,7 @@ export function getEditionBannerText(edition: Edition, stageOpen: StageAction | 
     return `${name} — Nominations Open Now`;
   }
   if (stageOpen === "public_voting") {
-    return `${name} — Voting Open Now`;
+    return name;
   }
   if (stageOpen === "jury_scoring") {
     return `${name} — Jury Evaluation in Progress`;

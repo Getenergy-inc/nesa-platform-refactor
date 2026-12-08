@@ -35,12 +35,10 @@ import {
   Sparkles,
   Star,
   Target,
-  Ticket,
   Trophy,
   Tv,
   UserPlus,
   Users,
-  Vote,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -131,7 +129,6 @@ export const MAIN_NAV: NavItem[] = [
       { label: "Africa Education Impact Directory", href: "/nominees", description: "Browse verified Education Enablers by tier, category, region & country", icon: Users },
       { label: "Eligibility & Guidelines", href: "/guidelines/nominators", description: "Who can be nominated and how recognition works", icon: FileCheck },
       { label: "Governance & Integrity", href: "/about/governance", description: "Independent verification, judging firewall & sponsor non-influence", icon: Shield },
-      { label: "Voting Timeline", href: "/timeline", description: "Key dates for voting, judging & recognition", icon: Calendar },
     ],
   },
 
@@ -145,7 +142,6 @@ export const MAIN_NAV: NavItem[] = [
     children: [
       { label: "Nominate", href: "/nominate", description: "Submit a 2026 nomination", icon: FileCheck, badge: "2026" },
       { label: "Explore Existing Nominees", href: "/nominees", description: "Africa's Education Impact Directory", icon: Users },
-      { label: "Vote", href: "/awards/gold-blue-garnet", description: "Explore verified nominees", icon: Vote },
       { label: "Endorse a Nominee", href: "/endorse", description: "Institutional endorsements", icon: Shield },
       { label: "Support a Special-Needs School", href: "/impact/special-needs-schools", description: "Inclusive-education intervention pathway", icon: Heart },
     ],
@@ -281,7 +277,6 @@ export const QUICK_NAV: NavItem[] = [
   { label: "Refer", href: "#refer", icon: Users },
   { label: "Nominate", href: "/nominate", icon: FileCheck, stageGated: "nominations" },
   { label: "Vision 2035", href: "/about/vision-2035", icon: Target },
-  { label: "Tickets", href: "/tickets", icon: Ticket, stageGated: "tickets" },
   { label: "Watch", href: "/media/tv", icon: Play },
 ];
 
@@ -305,7 +300,6 @@ export const FOOTER_NAV: NavSection[] = [
     label: "Participate",
     items: [
       { label: "Nominate", href: "/nominate" },
-      { label: "Vote", href: "/awards/gold-blue-garnet" },
       { label: "Apply to be a Judge", href: "/judgeapply" },
       { label: "Partners", href: "/partners" },
       { label: "Join a Local Chapter", href: "/chapters" },
@@ -321,7 +315,7 @@ export const FOOTER_NAV: NavSection[] = [
       { label: "NESA Africa TV", href: "/media/tv" },
       { label: "Online Shows", href: "/media/shows" },
       { label: "Webinars", href: "/media/webinars" },
-      { label: "Gala", href: "/media/gala" },
+      { label: "Online Recognition Programme", href: "/media/gala" },
     ],
   },
   {
@@ -341,7 +335,6 @@ export const FOOTER_NAV: NavSection[] = [
       { label: "Privacy Policy", href: "/policies/privacy" },
       { label: "Terms of Service", href: "/policies/terms" },
       { label: "Conflict of Interest", href: "/policies/coi" },
-      { label: "Voting Integrity", href: "/policies/voting-integrity" },
     ],
   },
 ];
@@ -410,10 +403,8 @@ export const ADMIN_DASHBOARD_NAV: NavItem[] = [
 
 export const MOBILE_NAV: NavItem[] = [
   { label: "Nominate", href: "/nominate", icon: FileCheck },
-  { label: "Vote", href: "/awards/gold-blue-garnet", icon: Vote },
   { label: "Engage", href: "/get-involved", icon: Users },
   { label: "GFAwzip Wallet", href: "/wallet/gfawzip", icon: Coins },
-  { label: "Tickets", href: "/tickets", icon: Ticket },
   { label: "Watch", href: "/media/tv", icon: Tv },
 ];
 
@@ -446,7 +437,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
   { path: "/categories/:slug", title: "Category Detail", description: "Category subcategories", component: "CategoryDetail", category: "public" },
   { path: "/awards/platinum", title: "Platinum Certificate", description: "Baseline recognition", component: "PlatinumAward", category: "public" },
   { path: "/awards/icon", title: "Africa Education Icon", description: "Lifetime achievement", component: "IconAward", category: "public" },
-  { path: "/awards/gold", title: "Gold Certificate", description: "Public-voted recognition", component: "GoldAward", category: "public" },
+  { path: "/awards/gold", title: "Gold Certificate", description: "Education recognition", component: "GoldAward", category: "public" },
   { path: "/awards/blue-garnet", title: "Blue Garnet Award", description: "Highest honour", component: "BlueGarnetAward", category: "public" },
   { path: "/awards/winners", title: "Past Winners", description: "Previous honourees", component: "Winners", category: "public" },
   { path: "/nominees", title: "Nominees", description: "Current nominees", component: "Nominees", category: "public" },
@@ -454,7 +445,6 @@ export const PAGE_REGISTRY: PageDefinition[] = [
   
   // Participate
   { path: "/nominate", title: "Nominate", description: "Submit nomination", component: "Nominate", category: "public", stageGated: "nominations" },
-  { path: "/awards/gold-blue-garnet", title: "Vote", description: "Explore verified nominees", component: "Vote", category: "public", stageGated: "public_voting" },
   { path: "/partners", title: "Partners & Sponsors", description: "Partnership opportunities", component: "Partners", category: "public" },
   { path: "/chapters", title: "Local Chapters", description: "Regional chapters", component: "Chapters", category: "public" },
   { path: "/volunteer", title: "Volunteer", description: "Join our team", component: "Volunteer", category: "public" },
@@ -491,7 +481,6 @@ export const PAGE_REGISTRY: PageDefinition[] = [
   { path: "/dashboard", title: "Dashboard", description: "User dashboard", component: "Dashboard", category: "dashboard", requiredRoles: ["user"] },
   { path: "/dashboard/profile", title: "My Profile", description: "Edit profile", component: "Profile", category: "dashboard", requiredRoles: ["user"] },
   { path: "/dashboard/nominations", title: "My Nominations", description: "Nomination history", component: "MyNominations", category: "dashboard", requiredRoles: ["user"] },
-  { path: "/dashboard/votes", title: "My Votes", description: "Voting history", component: "MyVotes", category: "dashboard", requiredRoles: ["user"] },
   { path: "/dashboard/certificates", title: "Certificates", description: "Download certificates", component: "Certificates", category: "dashboard", requiredRoles: ["user"], stageGated: "certificates" },
   { path: "/dashboard/wallet", title: "Wallet", description: "Donation history", component: "Wallet", category: "dashboard", requiredRoles: ["user"] },
   { path: "/dashboard/notifications", title: "Notifications", description: "Updates and alerts", component: "Notifications", category: "dashboard", requiredRoles: ["user"] },
@@ -536,7 +525,6 @@ export const PAGE_REGISTRY: PageDefinition[] = [
   { path: "/policies/privacy", title: "Privacy Policy", description: "Data protection", component: "PrivacyPolicy", category: "legal" },
   { path: "/policies/terms", title: "Terms of Service", description: "Usage terms", component: "Terms", category: "legal" },
   { path: "/policies/coi", title: "Conflict of Interest", description: "COI policy", component: "COIPolicy", category: "legal" },
-  { path: "/policies/voting-integrity", title: "Voting Integrity", description: "Voting rules", component: "VotingIntegrity", category: "legal" },
   
   // ==================== UTILITY PAGES ====================
   { path: "/certificates/verify/:code", title: "Verify Certificate", description: "Certificate verification", component: "VerifyCertificate", category: "public" },

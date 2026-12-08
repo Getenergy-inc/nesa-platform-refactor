@@ -237,7 +237,7 @@ export const INFLUENCER_SUBCATEGORIES: Record<
       "Verified profile and recognition",
     ],
     integrityNotice:
-      "This recognition is not determined by follower count, public voting, AGC Participation Credits or online popularity. NESA-Africa reviews verified education contribution, evidence, continuity, reach, outcomes and integrity.",
+      "This recognition is not determined by follower count, public voting or online popularity. NESA-Africa reviews verified education contribution, evidence, continuity, reach, outcomes and integrity.",
     faqs: [
       {
         q: "Is this a popularity award?",
@@ -656,7 +656,7 @@ export const INFLUENCER_SUBCATEGORIES: Record<
       "Verified profile and recognition",
     ],
     integrityNotice:
-      "Music popularity, awards, streams, chart position, sponsorship, AGC Participation Credits and follower numbers do not determine recognition. NESA-Africa assesses verified education contribution, outcomes, continuity, evidence and integrity.",
+      "Music popularity, awards, streams, chart position, sponsorship and follower numbers do not determine recognition. NESA-Africa assesses verified education contribution, outcomes, continuity, evidence and integrity.",
     faqs: [
       {
         q: "Is this a music-industry award?",

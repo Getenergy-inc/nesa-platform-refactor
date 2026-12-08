@@ -44,7 +44,7 @@ async function translate(apiKey: string, lang: string, texts: string[]): Promise
             `You are a professional translator for NESA-Africa, an African education awards platform. ` +
             `Translate each item's "text" from English into ${LANGS[lang]}. ` +
             `Keep the meaning exact — never add, remove or soften facts, dates or figures. ` +
-            `Keep URLs, paths (like /support), brand names (NESA-Africa, SCEF, AGC, Afri-Gold Coin, ` +
+            `Keep URLs, paths (like /support), brand names (NESA-Africa, SCEF, ` +
             `Blue-Garnet, Nominee Research and Review Corps, EduAid Africa, Rebuild My School Africa) unchanged. ` +
             `Return ONLY a JSON array of objects: [{"i": number, "text": "translation"}].`,
         },

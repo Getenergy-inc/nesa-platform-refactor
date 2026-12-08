@@ -33,11 +33,9 @@
   },
   "actions": {
     "nominate": "Nomear",
-    "vote": "Votar",
     "donate": "Doar",
     "watchNow": "Assistir Agora",
     "learnMore": "Saiba Mais",
-    "getTickets": "Obter Bilhetes",
     "viewDetails": "Ver Detalhes",
     "submit": "Enviar",
     "cancel": "Cancelar",

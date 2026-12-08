@@ -25,7 +25,6 @@
 /support/help-desk                                           /contact             301
 /support/technical-support                                   /contact             301
 /support/nomination-support                                  /contact             301
-/support/voting-support                                      /contact             301
 /support/sponsorship-support                                 /contact             301
 /about/people                                                /about               301
 /about/volunteers                                            /volunteers          301
@@ -35,7 +34,6 @@
 /meet-our-volunteers                                         /volunteers          301
 /awards/eligibility-criteria                                 /guidelines/nominees 301
 /awards/nomination-process                                   /nominate            301
-/awards/voting-judging-integrity                             /guidelines/voters   301
 /impact-programs                                             /impact              301
 /impact-programs/eduaid-africa                               /eduaid              301
 /impact-programs/rebuild-my-school-africa                    /rebuild             301
@@ -57,21 +55,19 @@
 /privacy-policy                                              /policies            301
 /terms                                                       /policies            301
 /cookie-policy                                               /policies            301
-/tickets                                                     /programme/2026      301
-/buy-your-ticket                                             /programme/2026      301
-/gala                                                        /programme/2026      301
+/tickets                                                     /media/gala         301
+/buy-your-ticket                                             /media/gala         301
+/gala                                                        /media/gala         301
 /programme-2026                                              /programme/2026      301
-/gala/tickets                                                /programme/2026      301
-/gala/tables                                                 /programme/2026      301
-/gala/attendance                                             /programme/2026      301
+/gala/tickets                                                /media/gala         301
+/gala/tables                                                 /media/gala         301
+/gala/attendance                                             /media/gala         301
 /nrc                                                         /nrrc                301
 /nrc/*                                                       /nrrc/:splat         301
 /events                                                      /programme/2026      301
 /events/tourism                                              /programme/2026      301
-/vote                                                        /how-it-works        301
 /about/how-recognition-works                                 /how-it-works        301
-/media/gala                                                  /programme/2026      301
-/dashboard/votes                                             /                    301
+/media/gala                                                  /index.html         200
 /dashboard/wallet                                            /                    301
 /rebuild                                                     /support-a-special-needs-school 301
 /donate                                                      /support-a-special-needs-school 301
@@ -139,7 +135,6 @@
 /get-involved/category-sponsorship                           /index.html          200
 /nominees/gold-special-recognition                           /index.html          200
 /recognition/africa-education-icon                           /index.html          200
-/awards/gold-blue-garnet/vote-now                            /index.html          200
 /category/international-education                            /index.html          200
 /education-enablers/claim-profile                            /index.html          200
 /education-enablers/regions/:slug                            /index.html          200
@@ -170,7 +165,6 @@
 /category/ngo-education-africa                               /index.html          200
 /get-involved/gala-sponsorship                               /index.html          200
 /awards/africa-education-icon                                /index.html          200
-/awards/gold-blue-garnet/vote                                /index.html          200
 /awards/grants-global-support                                /index.html          200
 /impact/special-needs-schools                                /index.html          200
 /nrrc/dashboard/edi-analytics                                /index.html          200
@@ -197,7 +191,6 @@
 /nrrc/dashboard/intake/:id                                   /index.html          200
 /nrrc/dashboard/my-reviews                                   /index.html          200
 /nrrc/dashboard/review/:id                                   /index.html          200
-/policies/voting-integrity                                   /index.html          200
 /recognition/subpage/:slug                                   /index.html          200
 /volunteers/command-center                                   /index.html          200
 /about/awards-recognition                                    /index.html          200
@@ -235,7 +228,6 @@
 /awards/c/:categorySlug                                      /index.html          200
 /events/afri-edutourism                                      /index.html          200
 /impact/nominate-school                                      /index.html          200
-/impact/regional-voting                                      /index.html          200
 /judge-application-form                                      /index.html          200
 /judges/directory/:slug                                      /index.html          200
 /judges/forgot-password                                      /index.html          200
@@ -270,7 +262,6 @@
 /awards/csr-education                                        /index.html          200
 /awards/pillars/:slug                                        /index.html          200
 /awards/regions/:slug                                        /index.html          200
-/claim-voting-credits                                        /index.html          200
 /contact/partnerships                                        /index.html          200
 /get-involved/edutech                                        /index.html          200
 /get-involved/partner                                        /index.html          200
@@ -293,7 +284,6 @@ pathways/:pathwaySlug                                        /index.html        
 /auth/reset-password                                         /index.html          200
 /certificates/verify                                         /index.html          200
 /dashboard/volunteer                                         /index.html          200
-/earn-voting-credits                                         /index.html          200
 /guidelines/nominees                                         /index.html          200
 /judge/icon-lifetime                                         /index.html          200
 /nominees/lane/:lane                                         /index.html          200
@@ -326,9 +316,7 @@ nominees/:nomineeId                                          /index.html        
 /awards/categories                                           /index.html          200
 /awards/influencer                                           /index.html          200
 /dashboard/profile                                           /index.html          200
-/earn-voting-coins                                           /index.html          200
 /guidelines/judges                                           /index.html          200
-/guidelines/voters                                           /index.html          200
 /icon-jury/sign-in                                           /index.html          200
 /impact/programmes                                           /index.html          200
 /influencer-impact                                           /index.html          200
@@ -356,7 +344,6 @@ nominee/:nomineeId                                           /index.html        
 /get-involved/csr                                            /index.html          200
 /get-involved/ngo                                            /index.html          200
 /gold-blue-garnet                                            /index.html          200
-/how-voting-works                                            /index.html          200
 /judge/guidelines                                            /index.html          200
 /judge/onboarding                                            /index.html          200
 /judges/directory                                            /index.html          200
@@ -366,7 +353,6 @@ nominee/:nomineeId                                           /index.html        
 /shop/bulk-orders                                            /index.html          200
 /sponsor/packages                                            /index.html          200
 /volunteers/:slug                                            /index.html          200
-/vote/blue-garnet                                            /index.html          200
 governance-review                                            /index.html          200
 /about/2028-2030                                             /index.html          200
 /about/integrity                                             /index.html          200
@@ -393,7 +379,6 @@ governance-review                                            /index.html        
 /upcoming-events                                             /index.html          200
 /volunteer-teams                                             /index.html          200
 /volunteer/tasks                                             /index.html          200
-/voting-timeline                                             /index.html          200
 nominee-pipeline                                             /index.html          200
 /about/partners                                              /index.html          200
 /about/timeline                                              /index.html          200
@@ -456,8 +441,6 @@ voting/:groupId                                              /index.html        
 /sponsor/:slug                                               /index.html          200
 /subcategories                                               /index.html          200
 /volunteer-bod                                               /index.html          200
-/vote-with-agc                                               /index.html          200
-/voting-portal                                               /index.html          200
 /about/judges                                                /index.html          200
 /admin/impact                                                /index.html          200
 /admin/orders                                                /index.html          200
@@ -496,7 +479,6 @@ voting/:groupId                                              /index.html        
 /verify/:hash                                                /index.html          200
 nominee/:slug                                                /index.html          200
 /account/otp                                                 /index.html          200
-/agc-rewards                                                 /index.html          200
 /ambassadors                                                 /index.html          200
 /awards/gold                                                 /index.html          200
 /awards/icon                                                 /index.html          200
@@ -540,7 +522,6 @@ nominee/:slug                                                /index.html        
 /shop/:slug                                                  /index.html          200
 /volunteers                                                  /index.html          200
 assignments                                                  /index.html          200
-/about-agc                                                   /index.html          200
 /admin/edx                                                   /index.html          200
 /companies                                                   /index.html          200
 /dashboard                                                   /index.html          200
@@ -553,12 +534,10 @@ assignments                                                  /index.html        
 /shop/cart                                                   /index.html          200
 /vacancies                                                   /index.html          200
 /volunteer                                                   /index.html          200
-/vote/gold                                                   /index.html          200
 discussion                                                   /index.html          200
 /category                                                    /index.html          200
 /chapters                                                    /index.html          200
 /checkout                                                    /index.html          200
-/earn-agc                                                    /index.html          200
 /join-nrc                                                    /index.html          200
 /media/tv                                                    /index.html          200
 /movement                                                    /index.html          200
@@ -600,7 +579,6 @@ pathways                                                     /index.html        
 /signup                                                      /index.html          200
 /verify                                                      /index.html          200
 /videos                                                      /index.html          200
-/voting                                                      /index.html          200
 /wallet                                                      /index.html          200
 profile                                                      /index.html          200
 results                                                      /index.html          200
@@ -631,7 +609,6 @@ voting                                                       /index.html        
 /team                                                        /index.html          200
 audit                                                        /index.html          200
 notes                                                        /index.html          200
-/agc                                                         /index.html          200
 /edx                                                         /index.html          200
 /faq                                                         /index.html          200
 /otp                                                         /index.html          200

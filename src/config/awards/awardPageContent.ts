@@ -64,7 +64,6 @@ const ICON: AwardPageContent = {
     subhead:
       "Two decades. Three pathways. Nine laureates. One continental legacy. The Africa Education Icon Award is NESA-Africa's highest lifetime recognition — a Continental Hall of Fame for the Education Enablers whose sustained work has transformed access to learning, strengthened institutions, influenced policy, expanded opportunity and reshaped African education between 2006 and 2026.",
     statsBuilder: ({ nominees, subcategories, finalists }) => [
-      { label: "Verified Nominees", value: nominees },
       { label: "Recognition Pathways", value: subcategories || 3 },
       { label: "Laureate Classifications", value: 3 },
       { label: "Final Laureates", value: finalists || 9 },
@@ -165,7 +164,6 @@ const GOLD_BLUE_GARNET: AwardPageContent = {
     subhead:
       "Africa's Recognition Platform for Education Enablers. The 2026 edition is a Continental Recognition Edition — identifying, verifying, documenting and celebrating outstanding Education Enablers across corporations, NGOs, EdTech, STEM, media, creative industries and government, while preparing the trusted foundation for a fully competitive Blue Garnet Award from 2027 onward.",
     statsBuilder: ({ nominees }) => [
-      { label: "Verified Nominees", value: nominees },
       { label: "Recognition Categories", value: 9 },
       { label: "Recognition Subcategories", value: 63 },
       { label: "Edition", value: "Qualification" },

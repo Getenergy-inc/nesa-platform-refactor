@@ -348,7 +348,6 @@ import {
   ContinueRecognition,
   ImpactStorytelling,
 } from "./pages/guidelines";
-import { VOTING_SUNSET_REDIRECT } from "./config/featureFlags";
 import Trending from "./pages/Trending";
 import { SponsorLanding, SponsorsHub } from "./pages/sponsors";
 import SponsorHub from "./pages/sponsor/SponsorHub";
@@ -589,10 +588,6 @@ const App = () => (
                     }
                   />
 
-                  {/* Retired AGC/voting-credit surfaces → GFAwzip Wallet */}
-                  <Route path="/earn-agc" element={<Navigate to="/how-it-works" replace />} />
-                  <Route path="/agc-rewards" element={<Navigate to="/how-it-works" replace />} />
-                  <Route path="/earn-voting-coins" element={<Navigate to="/how-it-works" replace />} />
 
                   {/* === 301 LEGACY REDIRECTS === */}
                   {/* Auth legacy */}
@@ -624,8 +619,8 @@ const App = () => (
                       (Stage B: make the register's short/canonical paths resolve). */}
                   <Route path="/awards/influencer" element={<Navigate to="/awards/influencer-education-impact" replace />} />
                   <Route path="/judges/apply" element={<Navigate to="/judges" replace />} />
-                  <Route path="/gala/tickets" element={<Navigate to="/programme/2026" replace />} />
-                  <Route path="/gala/attendance" element={<Navigate to="/programme/2026" replace />} />
+                  <Route path="/gala/tickets" element={<Navigate to="/media/gala" replace />} />
+                  <Route path="/gala/attendance" element={<Navigate to="/media/gala" replace />} />
                   <Route path="/prenominate" element={<Navigate to="/nominate" replace />} />
                   <Route path="/verify" element={<Navigate to="/certificates/verify" replace />} />
                   <Route path="/membership" element={<Navigate to="/get-involved" replace />} />
@@ -660,8 +655,6 @@ const App = () => (
                   <Route path="/recipients" element={<Navigate to="/nominees" replace />} />
                   <Route path="/integrity" element={<Navigate to="/about#governance" replace />} />
                   <Route path="/join-nrc" element={<Navigate to="/get-involved" replace />} />
-                  <Route path="/voting" element={<Navigate to="/" replace />} />
-                  <Route path="/agc" element={<Navigate to="/" replace />} />
 
                   {/* Misc legacy paths flagged in audit */}
                   <Route path="/jury" element={<Navigate to="/judges" replace />} />
@@ -673,7 +666,6 @@ const App = () => (
                   <Route path="/policies/coi" element={<Navigate to="/policies" replace />} />
                   <Route path="/policies/privacy" element={<Navigate to="/policies" replace />} />
                   <Route path="/policies/terms" element={<Navigate to="/policies" replace />} />
-                  <Route path="/policies/voting-integrity" element={<Navigate to="/policies" replace />} />
                   <Route path="/get-involved" element={<WithLayout><GetInvolvedPage /></WithLayout>} />
                   <Route path="/how-it-works" element={<Navigate to="/awards#how" replace />} />
                   <Route path="/research-and-judging" element={<WithLayout><ResearchAndJudgingPage /></WithLayout>} />
@@ -712,7 +704,6 @@ const App = () => (
                   <Route path="/education-enablers/verification" element={<Navigate to="/governance#verification" replace />} />
 
                   {/* NESA-Africa Education Social Impact — legacy paths preserved as redirects */}
-                  <Route path="/impact/regional-voting" element={<Navigate to={VOTING_SUNSET_REDIRECT} replace />} />
                   <Route path="/impact/regional-winners" element={<Navigate to="/impact/regional" replace />} />
                   <Route path="/impact/donate" element={<Navigate to="/donate" replace />} />
                   <Route path="/impact/afri-edutourism-2027" element={<Navigate to="/afri-edutourism" replace />} />
@@ -729,7 +720,7 @@ const App = () => (
                   <Route path="/education-enabler-features" element={<Navigate to="/media#features" replace />} />
                   <Route path="/interviews" element={<Navigate to="/media#interviews" replace />} />
                   <Route path="/press-room" element={<Navigate to="/media#press" replace />} />
-                  <Route path="/gala/tables" element={<Navigate to="/programme/2026" replace />} />
+                  <Route path="/gala/tables" element={<Navigate to="/media/gala" replace />} />
                   <Route path="/events/calendar" element={<Navigate to="/media#events" replace />} />
                   <Route path="/events/afri-edutourism" element={<Navigate to="/afri-edutourism" replace />} />
 
@@ -754,8 +745,8 @@ const App = () => (
                   <Route path="/organisations" element={<Navigate to="/education-enablers" replace />} />
                   <Route path="/organizations" element={<Navigate to="/education-enablers" replace />} />
                   <Route path="/enabler-database" element={<Navigate to="/education-enablers" replace />} />
-                  <Route path="/gala" element={<Navigate to="/programme/2026" replace />} />
-                  <Route path="/gala/tickets" element={<Navigate to="/programme/2026" replace />} />
+                  <Route path="/gala" element={<Navigate to="/media/gala" replace />} />
+                  <Route path="/gala/tickets" element={<Navigate to="/media/gala" replace />} />
                   <Route path="/partner" element={<Navigate to="/get-involved/partner" replace />} />
                   <Route path="/sponsor" element={<Navigate to="/sponsors" replace />} />
 
@@ -798,7 +789,6 @@ const App = () => (
                   <Route path="/edx" element={<Navigate to="/edx-matrix" replace />} />
                   <Route path="/about/timeline" element={<Navigate to="/timeline" replace />} />
                   <Route path="/timeline" element={<Navigate to="/awards#timeline" replace />} />
-                  <Route path="/voting-timeline" element={<Navigate to="/timeline" replace />} />
                   <Route path="/awards/timeline" element={<Navigate to="/timeline" replace />} />
 
                   <Route path="/about/scef" element={<Navigate to="/about#scef" replace />} />
@@ -901,8 +891,6 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  {/* Voting explainer — sunset */}
-                  <Route path="/how-voting-works" element={<Navigate to={VOTING_SUNSET_REDIRECT} replace />} />
 
                   {/* Awards — Refactored category architecture (Phase 18B) */}
                   <Route
@@ -1060,8 +1048,6 @@ const App = () => (
                   {/* Simplified Awards dropdown canonical URLs — keep these alive so the gateway never 404s */}
                   <Route path="/awards/recognition-architecture" element={<Navigate to="/awards" replace />} />
                   <Route path="/awards/gold-blue-garnet" element={<WithLayout><BlueGarnetAward /></WithLayout>} />
-                  <Route path="/awards/gold-blue-garnet/vote" element={<Navigate to={VOTING_SUNSET_REDIRECT} replace />} />
-                  <Route path="/awards/gold-blue-garnet/vote-now" element={<Navigate to={VOTING_SUNSET_REDIRECT} replace />} />
                   <Route path="/awards/platinum-recognition" element={<WithLayout><PlatinumAward /></WithLayout>} />
                   <Route path="/awards/platinum-recognition/diaspora" element={<WithLayout><PlatinumDiasporaPage /></WithLayout>} />
                   <Route path="/awards/platinum/diaspora" element={<Navigate to="/awards/platinum-recognition/diaspora" replace />} />
@@ -1137,7 +1123,6 @@ const App = () => (
                     }
                   />
 
-                  <Route path="/voting-portal" element={<Navigate to={VOTING_SUNSET_REDIRECT} replace />} />
 
 
 
@@ -1257,7 +1242,7 @@ const App = () => (
                   {/* Core spec URLs — render existing content at canonical paths */}
                   <Route path="/programme-2026" element={<Navigate to="/programme/2026" replace />} />
                   <Route path="/programme/2026" element={<WithLayout><GalaConsolidated /></WithLayout>} />
-                  <Route path="/gala" element={<Navigate to="/programme/2026" replace />} />
+                  <Route path="/gala" element={<Navigate to="/media/gala" replace />} />
                   <Route path="/support" element={<WithLayout><SupportConsolidated /></WithLayout>} />
                   <Route path="/participate" element={<WithLayout><ParticipatePage /></WithLayout>} />
                   <Route path="/trust" element={<WithLayout><TrustIntegrityPage /></WithLayout>} />
@@ -1600,9 +1585,9 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  <Route path="/media/gala" element={<Navigate to="/programme/2026" replace />} />
-                  <Route path="/tickets" element={<Navigate to="/programme/2026" replace />} />
-                  <Route path="/buy-your-ticket" element={<Navigate to="/programme/2026" replace />} />
+                  <Route path="/media/gala" element={<WithLayout><GalaConsolidated /></WithLayout>} />
+                  <Route path="/tickets" element={<Navigate to="/media/gala" replace />} />
+                  <Route path="/buy-your-ticket" element={<Navigate to="/media/gala" replace />} />
 
                   {/* Public commerce is retired in 2026; admin records are preserved. */}
                   <Route path="/shop" element={<Navigate to="/" replace />} />
@@ -1912,13 +1897,6 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  <Route path="/vote" element={<Navigate to={VOTING_SUNSET_REDIRECT} replace />} />
-                  <Route path="/vote-with-agc" element={<Navigate to={VOTING_SUNSET_REDIRECT} replace />} />
-                  <Route path="/vote/gold" element={<Navigate to={VOTING_SUNSET_REDIRECT} replace />} />
-                  <Route path="/vote/blue-garnet" element={<Navigate to={VOTING_SUNSET_REDIRECT} replace />} />
-                  <Route path="/about-agc" element={<Navigate to="/" replace />} />
-                  <Route path="/earn-voting-credits" element={<Navigate to="/" replace />} />
-                  <Route path="/claim-voting-credits" element={<Navigate to="/" replace />} />
                   <Route path="/gfawzip" element={<Navigate to="/" replace />} />
                   <Route path="/gfawzip/links" element={<Navigate to="/" replace />} />
                   <Route path="/wallet/gfawzip" element={<Navigate to="/" replace />} />
@@ -1929,7 +1907,7 @@ const App = () => (
                   <Route path="/wallet" element={<Navigate to="/" replace />} />
                   <Route path="/sponsors" element={<WithLayout><SponsorsPartners /></WithLayout>} />
                   <Route path="/sponsors/:slug" element={<SponsorLanding />} />
-                  <Route path="/results" element={<Navigate to={VOTING_SUNSET_REDIRECT} replace />} />
+                  <Route path="/results" element={<Navigate to="/awards" replace />} />
 
                   {/* Dashboards - use their own layout */}
                   <Route path="/dashboard" element={<Dashboard />} />
@@ -2521,10 +2499,6 @@ const App = () => (
                         <ForJudges />
                       </WithLayout>
                     }
-                  />
-                  <Route
-                    path="/guidelines/voters"
-                    element={<Navigate to="/trust" replace />}
                   />
                   <Route
                     path="/guidelines/renomination"

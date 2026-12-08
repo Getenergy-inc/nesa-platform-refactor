@@ -17,7 +17,6 @@
         "refer": "Indicar",
         "nominate": "Nomear",
         "vision": "Visão 2035",
-        "tickets": "Ingressos",
         "watch": "Assistir"
       }
     },
@@ -49,7 +48,6 @@
       "tagline": "Seu mentor. Seu fundador de escola. Seu líder de ONG. Seu inovador.",
       "valueProposition": "Em toda a África e na diáspora, agentes de mudança estão transformando a educação por meio de advocacia, inovação, financiamento, infraestrutura, mentoria, tecnologia, políticas, ação comunitária e impacto social. A NESA-Africa oferece ao público uma plataforma para reconhecer, celebrar e amplificar as pessoas e instituições que fazem a educação avançar pela África. Indique um agente de mudança hoje e ganhe pontos de votação AGC para apoiar os seus nomeados favoritos quando a votação abrir.",
       "nominateNow": "Indicar um Agente de Mudança",
-      "voteWithAGC": "Ganhar Pontos de Voto AGC",
       "watchLive": "Assistir ao Vivo",
       "trophyCaption": "A Maior Honraria Educacional de África",
       "winnersCaption": "Celebrando os Agentes de Mudança da Educação",
@@ -64,8 +62,7 @@
       "title": "Eventos e Votação Próximos",
       "viewCalendar": "Ver Calendário Completo",
       "nextTVShow": "Próximo Programa TV",
-      "nextVotingWindow": "Próxima Janela de Votação",
-      "nextGalaEvent": "Próximo Gala",
+      "nextGalaEvent": "Online Recognition Programme",
       "comingSoon": "A anunciar"
     },
     "howItWorksVisual": {
@@ -87,39 +84,6 @@
       "agcNote": "Participation happens through nominations and verified evidence during official windows.",
       "learnMore": "Saiba Mais Sobre o Processo"
     },
-    "voteWithAGC": {
-      "badge": "Participação Cívica Estruturada",
-      "title": "Participação Afrigold",
-      "titleAccent": "Crédito (AGC)",
-      "description": "A sua participação gera Créditos Afrigold (AGCc) — créditos de participação estruturados para apoiar nomeados Ouro e Blue Garnet.",
-      "joinTitle": "Juntar-se e Participar",
-      "joinDesc": "Crie a sua conta e participe através de nomeações, indicações e atividades diárias.",
-      "earnTitle": "Ganhar Pontos de Votação",
-      "earnDesc": "A sua participação desbloqueia pontos AGC — créditos estruturados para participação pública.",
-      "voteTitle": "Votar Durante Janelas",
-      "voteDesc": "Use os seus AGC durante janelas de votação oficiais para apoiar nomeados.",
-      "impactTitle": "Impacto Educacional",
-      "impactDesc": "Os vencedores são anunciados e o financiamento vai para projetos Reconstruir Minha Escola África.",
-      "nominationAmount": "+2 AGCc",
-      "nominationLabel": "Nomeação Verificada",
-      "signInAmount": "+1 AGCc",
-      "signInLabel": "Login Diário",
-      "firstReferralAmount": "+3 AGC",
-      "firstReferralLabel": "Primeira Indicação",
-      "secondReferralAmount": "+1 AGC",
-      "secondReferralLabel": "Segunda Indicação",
-      "watchTVAmount": "+1 AGCc",
-      "watchTVLabel": "Assistir NESA TV",
-      "signupAmount": "+2 AGCc",
-      "signupLabel": "Registo e Verificação",
-      "conversionNote": "10 AGCc = 1 AGC — AGCc converte automaticamente para AGC. 1 Voto = 1 AGC.",
-      "goldPoint": "Certificado Ouro: 100% participação pública",
-      "blueGarnetPoint": "Blue Garnet: Ponderação combinada júri e público",
-      "auditPoint": "Todos os votos registados com trilha de auditoria completa",
-      "learnAboutAGC": "Saiba Mais Sobre AGC",
-      "goToVoting": "Ir para Votação",
-      "disclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
-    },
     "integrity": {
       "badge": "Governança e Integridade",
       "title": "Firewalls e Transparência",
@@ -134,12 +98,11 @@
       "sponsorsDesc": "Patrocinadores não podem influenciar vencedores.",
       "auditTrail": "Trilha de Auditoria Completa",
       "verifiedCredentials": "Credenciais Verificadas",
-      "secureVoting": "Votação Segura",
-      "agcDisclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
+      "secureVoting": "Independent judging",
+      "agcDisclaimer": "No public voting in 2026."
     },
     "quickActions": {
       "nominate": "Nomear",
-      "vote": "Votar",
       "music": "Música",
       "donate": "Doar"
     },
@@ -170,11 +133,9 @@
       "votingBadge": "Votação Pública",
       "votingTitle": "Blue Garnet e Ouro",
       "votingSubtitle": "Competição Anual",
-      "votingFeature1": "Ganhe pontos de votação através da participação",
+      "votingFeature1": "No public voting in 2026.",
       "votingFeature2": "Vote com AGC durante janelas oficiais",
-      "votingFeature3": "Ponderação júri + público (Blue Garnet)",
-      "votingCta": "Nomear para Votação",
-      "votingSecondaryCta": "Como Funciona a Votação",
+      "votingFeature3": "No public voting in 2026.",
       "platinumBadge": "Seleção de Especialistas",
       "platinumTitle": "Certificado Platinum",
       "platinumSubtitle": "Reconhecimento Baseado no Mérito",
@@ -248,7 +209,7 @@
       },
       "blueGarnet": {
         "title": "Prémio Blue Garnet",
-        "description": "Maior honra — 60% júri, 40% votação pública. 9 vencedores anunciados na Gala."
+        "description": "2026 recognition decisions are in progress. No recipient list has been published."
       }
     },
     "learnMore": "Saiba Mais",
@@ -350,78 +311,17 @@
       "page": "Página {{current}} de {{total}}"
     }
   },
-  "vote": {
-    "title": "Vote pela Excelência",
-    "description": "Vote nos campeões da educação africana",
-    "votingOpen": "Votação Aberta",
-    "votingClosed": "Votação Encerrada",
-    "voteNow": "Vote Agora",
-    "yourVote": "Seu Voto Importa",
-    "meta": {
-      "title": "Vote nos Nomeados | {{editionName}}",
-      "description": "Vote nos agentes de mudança educacional excepcionais nos prémios {{editionName}}."
-    },
-    "hero": {
-      "badge": "Votação Pública",
-      "title": "Vote nos Campeões da",
-      "titleAccent": "Educação Africana",
-      "description": "Seu voto ajuda a reconhecer e celebrar os indivíduos e organizações excepcionais que transformam a educação em todo o continente."
-    },
-    "filters": {
-      "searchPlaceholder": "Pesquisar nomeados...",
-      "allCategories": "Todas as Categorias",
-      "allRegions": "Todas as Regiões"
-    },
-    "regions": {
-      "westAfrica": "África Ocidental",
-      "eastAfrica": "África Oriental",
-      "southernAfrica": "África Austral",
-      "northAfrica": "Norte da África",
-      "centralAfrica": "África Central"
-    },
-    "stats": {
-      "totalNominees": "Total de Nomeados",
-      "categories": "Categorias",
-      "totalVotes": "Total de Votos",
-      "yourVotes": "Seus Votos"
-    },
-    "loading": "Carregando nomeados...",
-    "empty": {
-      "title": "Nenhum Nomeado Encontrado",
-      "description": "Tente ajustar seus filtros para ver mais resultados.",
-      "noApproved": "Nenhum nomeado aprovado disponível para votação no momento.",
-      "clearFilters": "Limpar Filtros"
-    },
-    "tabs": {
-      "all": "Todos"
-    },
-    "cta": {
-      "title": "Conhece Alguém Fazendo a Diferença?",
-      "description": "As nomeações são o primeiro passo para reconhecer os agentes de mudança na educação africana.",
-      "nominateButton": "Nomear um Agente de Mudança"
-    },
-    "actions": {
-      "vote": "Votar",
-      "voted": "Votado",
-      "voting": "Votando...",
-      "loginToVote": "Por favor, faça login para votar",
-      "alreadyVoted": "Você já votou neste nomeado",
-      "voteClosed": "A votação está encerrada no momento",
-      "voteSuccess": "Voto registrado com sucesso!",
-      "voteFailed": "Falha ao votar. Por favor, tente novamente."
-    }
-  },
   "results": {
     "title": "Resultados",
-    "winners": "Vencedores",
-    "finalists": "Finalistas",
+    "winners": "Recognition Recipients",
+    "finalists": "Under review—publication pending.",
     "allResults": "Todos os Resultados"
   },
   "media": {
     "title": "Centro de Mídia",
     "nesaTV": "NESA Africa TV",
     "webinars": "Webinars",
-    "gala": "Gala de Prémios",
+    "gala": "Online Recognition Programme",
     "shows": "Programas"
   },
   "contact": {
@@ -560,18 +460,6 @@
         ],
         "cta": "Nomear um Ícone"
       },
-      "voting": {
-        "badge": "Votação Pública",
-        "title": "Blue Garnet & Ouro",
-        "subtitle": "Competição Anual",
-        "features": [
-          "Ganhe pontos de votação através da participação",
-          "Vote com AGC durante janelas oficiais",
-          "Ponderação júri + público"
-        ],
-        "cta": "Nomear para Votação",
-        "secondaryCta": "Como Funciona"
-      },
       "platinum": {
         "badge": "Seleção de Especialistas",
         "title": "Certificado Platina",
@@ -617,8 +505,8 @@
       },
       "voting": {
         "title": "Votação Pública",
-        "subtitle": "Para Votantes",
-        "description": "Créditos de participação AGC, janelas de votação Ouro & Blue Garnet.",
+        "subtitle": "Independent judging",
+        "description": "No public voting in 2026.",
         "badge": "Passo 4"
       }
     }
@@ -686,7 +574,7 @@
       "africa": "África",
       "diaspora": "Diáspora",
       "icon": "Ícone",
-      "voting": "Votação",
+      "voting": "Gold-Blue Garnet",
       "expert": "Especialista"
     },
     "sortOptions": {

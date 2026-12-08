@@ -35,7 +35,7 @@ export const PARTICIPATION_IS_AGC_ONLY =
   `${WALLET_NAME} handles payments only. It never influences judging or recognition outcomes.`;
 
 export const PARTICIPATION_SERVICES = [
-  { name: "NESA-Africa", description: "Tickets, merchandise, sponsorship and event payments" },
+  { name: "NESA-Africa", description: "Merchandise and sponsorship" },
   { name: "EduAid-Africa", description: "Donations to school interventions and scholarships" },
   { name: "Rebuild My School Africa", description: "Donations to priority school interventions (EduAid-Africa)" },
   { name: "SCEF", description: "Membership sign-up, ambassador and chapter dues" },

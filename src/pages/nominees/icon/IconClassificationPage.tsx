@@ -1,3 +1,5 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Navigate, useParams } from "react-router-dom";
 import {
@@ -40,7 +42,7 @@ export default function IconClassificationPage() {
   const { state, filtered, countries, regions, setParam, clear, activeCount } =
     useNomineeFilters(all);
 
-  const url = `https://nesaafrica.lovable.app/nominees/africa-education-icon-award/${subSlug}/${clsSlug}`;
+  const url = `${SITE_ORIGIN}/nominees/africa-education-icon-award/${subSlug}/${clsSlug}`;
   const title = `${classification.title} — ${subcategory.title} Nominees | NESA Africa`;
 
   return (
@@ -100,12 +102,10 @@ export default function IconClassificationPage() {
         <section id="grid" className="bg-charcoal py-12">
           <div className="container mx-auto px-4">
             <div className="mb-6 flex items-end justify-between">
-              <h2 className="font-display text-xl font-bold text-white">
-                {filtered.length} of {all.length} nominees
-              </h2>
+
             </div>
             {filtered.length === 0 ? (
-              <p className="text-white/60">No nominees match the current filters.</p>
+              <p className="text-white/60">{NO_AUTHORISED_RECORDS}</p>
             ) : (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {filtered.map((n) => (

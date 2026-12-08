@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 /**
  * LaneGalleryPage — live nominee gallery for one real award lane.
  * Route: /nominees/lane/:lane
@@ -33,7 +34,7 @@ import {
 import { getNomineeLane } from "@/config/nomineeLanes";
 
 const PAGE_SIZE = 24;
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 
 /**
  * Parse `<category>-<family>-<region>` subcategory slugs into the lane's
@@ -90,9 +91,7 @@ export function LaneNomineeCard({
             </span>
           )}
           {nominee.nrc_verified && (
-            <Badge className="border-0 bg-gold/15 text-gold text-[10px]">
-              <ShieldCheck className="mr-1 h-3 w-3" /> NRRC verified
-            </Badge>
+            null
           )}
         </div>
       </div>

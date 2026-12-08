@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronRight, ShieldCheck } from "lucide-react";
@@ -10,7 +11,7 @@ import {
 import { getTierHeroImage } from "@/config/awards/subpageHeroImages";
 
 
-const CANONICAL_HOST = "https://nesaafrica.lovable.app";
+const CANONICAL_HOST = SITE_ORIGIN;
 
 const accentClasses: Record<TierClusterConfig["accent"], { badge: string; ring: string; text: string }> = {
   gold: {

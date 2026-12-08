@@ -1,3 +1,5 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Navigate, useParams, Link } from "react-router-dom";
 import {
@@ -31,7 +33,7 @@ export default function IconSubcategoryPage() {
   const subSlug = subcategory.slug as IconSubcategorySlug;
   const all = bySubcategory(subSlug);
   const spotlight = featured(subSlug, undefined, 3);
-  const url = `https://nesaafrica.lovable.app/nominees/africa-education-icon-award/${subSlug}`;
+  const url = `${SITE_ORIGIN}/nominees/africa-education-icon-award/${subSlug}`;
   const title = `${subcategory.title} Nominees | Africa Education Icon Award | NESA Africa`;
 
   return (
@@ -141,7 +143,7 @@ function SubcategoryNomineeBrowser({
             </h2>
           </div>
           {filtered.length === 0 ? (
-            <p className="text-white/60">No nominees match the current filters.</p>
+            <p className="text-white/60">{NO_AUTHORISED_RECORDS}</p>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filtered.map((n) => (

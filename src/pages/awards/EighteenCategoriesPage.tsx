@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -11,7 +12,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { getTierBySlug } from "@/config/recognitionArchitecture2026";
 import { CATEGORY_TO_REGISTRY, countSubcategoriesFor } from "@/config/recognition/categoryAlias";
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 const BRAND_TAGLINE = "Enablers of Education for All Across Africa";
 
 export default function EighteenCategoriesPage() {

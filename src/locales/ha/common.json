@@ -33,11 +33,9 @@
   },
   "actions": {
     "nominate": "Zaɓa",
-    "vote": "Zaɓe",
     "donate": "Ba da Gudummawa",
     "watchNow": "Kalli Yanzu",
     "learnMore": "Ƙara Koyo",
-    "getTickets": "Sami Tikiti",
     "viewDetails": "Duba Cikakkun Bayanai",
     "submit": "Tura",
     "cancel": "Soke",

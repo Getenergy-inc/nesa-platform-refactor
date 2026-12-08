@@ -80,8 +80,8 @@ const INTENT_PATTERNS: Record<string, { patterns: RegExp[]; category: string; ct
   },
   voting: {
     patterns: [/vote/i, /voting/i, /public vote/i, /gold winner/i],
-    category: "public_voting",
-    cta: "/vote"
+    category: "recognition_process",
+    cta: "/how-it-works"
   },
   blue_garnet: {
     patterns: [/blue garnet/i, /60.*40/i, /hybrid.*award/i, /premium.*award/i],
@@ -216,10 +216,8 @@ RESPONSE GUIDELINES:
 - Use markdown for better readability when helpful
 
 CRITICAL DISTINCTIONS (NEVER MIX THESE UP):
-- "Nominate Now" = Submit someone for consideration | "Vote Now" = Cast public votes for nominees
-- "Gold Winner" = Public voting winner | "Blue Garnet" = Premium tier (60% judges + 40% public)
-- "Africa Icon" = Elite internal judges-only award | "Blue Garnet" = Hybrid public+judges award
-- "Public vote" = Anyone can vote | "Judges vote" = Internal panel only
+- Submitting a nomination begins a review process. It does not confirm identity verification, eligibility, shortlisting, judging or recognition.
+- No public voting in 2026.
 - "Judge application" = Apply to become a judge | "Judge account" = Active judging access
 - "Pending approval" = Awaiting organizer confirmation | "Pending assignment" = Approved but not yet assigned categories
 
@@ -229,7 +227,6 @@ CTA ROUTING (Guide users to the right action):
 - Judge signup/login → /judge-signup or /account/login
 - OTP verification → /account/otp
 - Nominations → /nominate or "Nominate Now"
-- Voting → /vote or "Vote Now"
 - Donations → /donate
 - Local chapters → /chapters
 - Technical support → /contact
@@ -243,9 +240,7 @@ ABOUT NESA-AFRICA PROGRAMS:
 
 1. AWARDS ECOSYSTEM:
    - Platinum Recognition: Non-competitive, impact-verified recognition
-   - Gold Awards: 100% public voting
-   - Blue Garnet Awards: Premium tier (60% internal judges + 40% public vote)
-   - Africa Icon Awards: Elite recognition by internal judges only (nine independent Icon judges, 9 Icons selected)
+   - Africa Icon Awards: Up to nine Africa Education Icons
 
 2. EDUAID AFRICA:
    - Education support initiative for scholarships, learning materials, teacher support
@@ -260,7 +255,7 @@ ABOUT NESA-AFRICA PROGRAMS:
    - Regional coordination across all African countries
 
 5. JUDGING SYSTEM (2026):
-   - 27 internal judges across Icon and Blue Garnet categories
+   - Nine independent judges
    - OTP verification required for judge account security
    - Conflict of Interest (COI) declarations mandatory
    - Scores locked independently—no judge sees others' scores

@@ -33,11 +33,9 @@
   },
   "actions": {
     "nominate": "Nommer",
-    "vote": "Voter",
     "donate": "Faire un Don",
     "watchNow": "Regarder",
     "learnMore": "En Savoir Plus",
-    "getTickets": "Obtenir des Billets",
     "viewDetails": "Voir les Détails",
     "submit": "Soumettre",
     "cancel": "Annuler",

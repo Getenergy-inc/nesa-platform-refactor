@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays, Trophy, Radio } from "lucide-react";
@@ -34,7 +35,7 @@ export default function EventsPage() {
           name="description"
           content={ONLINE_GALA.copy.summary}
         />
-        <link rel="canonical" href="https://nesaafrica.lovable.app/events" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/events`} />
       </Helmet>
 
       <div className="bg-charcoal min-h-screen text-white">

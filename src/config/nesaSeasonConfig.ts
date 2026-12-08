@@ -94,7 +94,7 @@ export const PHASES: PhaseConfig[] = [
     id: "nrc-review",
     name: "NRRC Review",
     shortName: "Review",
-    description: "Nomination Review Committee evaluates nominations",
+    description: "Nominee Research Corps evaluates nominations",
     startDate: new Date("2026-05-01"),
     endDate: new Date("2026-06-10"),
     isActive: false,
@@ -143,7 +143,7 @@ export const PHASES: PhaseConfig[] = [
     endDate: new Date(PROGRAMME_END_DATE),
     isActive: false,
     ctaText: "Get Tickets",
-    ctaLink: "/tickets",
+    ctaLink: "/media/gala",
   },
   {
     id: "post-ceremony",

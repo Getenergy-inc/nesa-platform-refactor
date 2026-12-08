@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -58,7 +59,7 @@ export default function SubcategoryLandingPage({ entry }: Props) {
     [entry.slug, entry.isRegional],
   );
 
-  const canonical = `https://nesaafrica.lovable.app/nominees/${entry.slug}`;
+  const canonical = `${SITE_ORIGIN}/nominees/${entry.slug}`;
   const nominateHref = `/nominate?${entry.nominateQuery}`;
   const isGBG = entry.tier === "blue-garnet";
 
@@ -219,14 +220,12 @@ export default function SubcategoryLandingPage({ entry }: Props) {
                     Nominees in this Category
                   </h2>
                   {matched.length > 0 && (
-                    <Badge className="bg-gold/15 border border-gold/40 text-gold">
-                      {matched.length} verified
-                    </Badge>
+                    null
                   )}
                 </div>
 
                 {isLoading ? (
-                  <p className="text-ivory/60">Loading verified nominees…</p>
+                  <p className="text-ivory/60">Loading nominee profiles…</p>
                 ) : matched.length === 0 ? (
                   <div className="rounded-2xl border border-gold/20 bg-charcoal-light/40 p-8 text-center">
                     <Award className="mx-auto h-10 w-10 text-gold/40 mb-3" />

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { BrandedCategoryHero } from "@/components/awards/BrandedCategoryHero";
 import { BrandedDocumentaryPreview } from "@/components/awards/BrandedDocumentaryPreview";
@@ -16,7 +17,7 @@ export default function DigitalVoices() {
           name="description"
           content="Celebrating African creators, musicians, athletes and digital advocates turning influence into education impact."
         />
-        <link rel="canonical" href="https://nesaafrica.lovable.app/awards/digital-voices" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/awards/digital-voices`} />
       </Helmet>
       <BreadcrumbJsonLd crumbs={[{ name: "Home", path: "/" }, { name: "Awards", path: "/awards" }, { name: "Digital Voices", path: "/awards/digital-voices" }]} />
 

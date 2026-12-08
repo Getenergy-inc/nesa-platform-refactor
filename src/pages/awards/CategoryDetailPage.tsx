@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState } from "react";
 import { Link, useParams, Navigate, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -34,7 +35,7 @@ import { CategorySubcategoryNominees } from "@/components/awards/CategorySubcate
 import { AwardOverviewHowTo } from "@/components/awards/AwardOverviewHowTo";
 import { getStoryHeroImage } from "@/config/awards/subpageHeroImages";
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 const BRAND_TAGLINE = "Enablers of Education for All Across Africa";
 
 export default function CategoryDetailPage() {

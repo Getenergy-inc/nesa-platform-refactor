@@ -68,7 +68,7 @@ function render(template: string, subject: string, payload: any): { subject: str
         html: shell(
           "Thank you — your nomination was received",
           `<p>Dear ${p.nominator_name ?? "Nominator"},</p>
-           <p>We have received your nomination of <strong>${p.nominee_name ?? ""}</strong>. Our Nomination Review Committee will verify the entry over the coming days. You will be notified of any updates.</p>
+           <p>We have received your nomination of <strong>${p.nominee_name ?? ""}</strong>. Submitting a nomination begins a review process. It does not confirm identity verification, eligibility, shortlisting, judging or recognition.</p>
            <p style="color:#999;font-size:13px">Category: ${p.award_category_slug ?? "—"} · Family: ${p.award_family ?? "—"}</p>`,
         ),
       };

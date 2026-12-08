@@ -1,5 +1,5 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { AGCDisclaimer } from "./AGCDisclaimer";
+import { NO_PUBLIC_VOTING, PUBLICATION_PENDING } from "@/config/programme";
 
 interface FAQ {
   question: string;
@@ -10,27 +10,27 @@ const FAQS: FAQ[] = [
   {
     question: "What is the GFAwzip Wallet used for?",
     answer:
-      "It is the approved payment channel for authorised NESA-Africa, EduAid-Africa and SCEF transactions: sponsorship, merchandise, gala and event payments, approved programme contributions and other authorised transactions.",
+      "It is the approved payment channel for authorised NESA-Africa, EduAid-Africa and SCEF transactions: sponsorship, merchandise, approved programme contributions and other authorised transactions.",
   },
   {
     question: "Are there voting credits in the wallet?",
     answer:
-      "No. There is no public voting for the 2026 cycle and no voting credits exist in any form. The wallet is a payment channel only.",
+      NO_PUBLIC_VOTING,
   },
   {
     question: "Can a payment influence recognition?",
     answer:
-      "No. No payment, donation, sponsorship or membership can increase a nominee's score, influence NRRC verification or assessment, or purchase finalist or award status.",
+      "Nomination is free. Sponsorship, donations, endorsements and media participation do not influence recognition decisions.",
   },
   {
     question: "What do I receive after payment?",
     answer:
-      "You receive an instant receipt, plus a QR e-ticket for ticket purchases, a donation confirmation for EduAid-Africa donations, or a sponsorship acknowledgement.",
+      PUBLICATION_PENDING,
   },
   {
     question: "Who receives my money?",
     answer:
-      "Each payment path is separated. NESA-Africa receives tickets, merchandise and sponsorship. EduAid-Africa receives education donations. SCEF receives membership sign-up and dues. The receiving organisation is shown before you pay.",
+      "Each payment path is separated. NESA-Africa receives merchandise and sponsorship. EduAid-Africa receives education donations. SCEF receives membership sign-up and dues. The receiving organisation is shown before you pay.",
   },
   {
     question: "Where do I see my payment history?",
@@ -59,9 +59,6 @@ export function GFAWzipFAQ() {
             ))}
           </Accordion>
 
-          <div className="mt-8">
-            <AGCDisclaimer />
-          </div>
         </div>
       </div>
     </section>

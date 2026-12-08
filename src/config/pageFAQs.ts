@@ -1,3 +1,4 @@
+import { TERMINOLOGY, PUBLICATION_PENDING, NO_PUBLIC_VOTING } from "@/config/programme";
 import { PROGRAMME_END_LABEL } from "@/config/programme";
 // =============================================================
 // NESA-Africa 2026 — Page-Specific FAQ System
@@ -204,11 +205,11 @@ export const PAGE_FAQS: PageFAQ[] = [
       },
       {
         q: "How are nominees reviewed?",
-        a: "The independent Nomination Review Committee (NRRC) screens every submission against the 5-pillar Education Development Index (Access, Quality, Equity, Innovation, Impact) before publication.",
+        a: `The ${TERMINOLOGY.nomineeResearchCorps} conducts preliminary research, identity/contact checks, consent verification, interviews, evidence review, profile preparation and dossier organisation.`,
       },
       {
         q: "How are winners selected?",
-        a: "Selection varies by tier: Icon and Platinum are governance/panel selected; Blue Garnet combines independent jury scoring with independent jury review; Gold Certificate categories are public-vote driven within official voting windows.",
+        a: NO_PUBLIC_VOTING,
       },
       {
         q: "Can public voting influence results?",
@@ -328,58 +329,6 @@ export const PAGE_FAQS: PageFAQ[] = [
     ],
   },
 
-  // ---------------- 6. VOTING ----------------
-  {
-    match: "/awards/gold-blue-garnet",
-    title: "Voting — Frequently Asked Questions",
-    subtitle:
-      "How independent jury review works in NESA-Africa 2026 and how its integrity is protected.",
-    viewAllHref: "/faq",
-    faqs: [
-      {
-        q: "What is public voting?",
-        a: "There is no public voting in the NESA-Africa 2026 cycle. Recognition is decided by NRRC verification, EDI Matrix assessment, independent judging and governance ratification.",
-      },
-      {
-        q: "Who can vote?",
-        a: "Not applicable for the 2026 cycle — no public voting is used.",
-      },
-      {
-        q: "How many times can someone vote?",
-        a: "Each account can cast unique votes per nominee per category, subject to the rules of each voting track. Duplicate or automated voting is detected and removed.",
-      },
-      {
-        q: "Which categories include public voting?",
-        a: "Blue Garnet (combined with jury) and Gold Certificate / Influencer Impact (public-led). Platinum and Africa Education Icon do not use public voting.",
-      },
-      {
-        q: "Does public voting alone determine winners?",
-        a: "No. There is no public voting in 2026; recognition is decided by NRRC verification, independent jury review and governance approval.",
-      },
-      {
-        q: "How does NESA-Africa prevent manipulation?",
-        a: "Through identity verification, device and session checks, anti-bot controls, append-only audit logs and post-vote integrity reviews.",
-      },
-      {
-        q: "Can sponsors buy votes or influence votes?",
-        a: INTEGRITY_SHORT,
-      },
-      {
-        q: "What happens if suspicious voting activity is detected?",
-        a: "Suspicious votes are quarantined, reviewed and removed where confirmed. Persistent abuse leads to account suspension and category disqualification where warranted.",
-      },
-      {
-        q: "When will voting open and close?",
-        a: "Official voting windows are: Gold Certificate [CONFIRM DATE] – [CONFIRM DATE]; Blue Garnet [CONFIRM DATE] – [CONFIRM DATE]. Outside these windows the platform only accepts nominations and engagement.",
-      },
-      {
-        q: "Where can voters see official updates?",
-        a: "On this voting page, the official NESA-Africa newsletter, and verified NESA-Africa social channels.",
-        ctas: [{ label: "How Voting Works", href: "/how-voting-works" }],
-      },
-    ],
-  },
-
   // ---------------- 7. NOMINEE PROFILE ----------------
   {
     match: "/nominee",
@@ -390,7 +339,7 @@ export const PAGE_FAQS: PageFAQ[] = [
     faqs: [
       {
         q: "What is a nominee profile?",
-        a: "A public page that presents a verified nominee for NESA-Africa 2026 — including category, region, impact summary, evidence highlights and supporter actions.",
+        a: "Nominee Profiles and Review Status",
       },
       {
         q: "What information appears on a nominee profile?",
@@ -402,7 +351,7 @@ export const PAGE_FAQS: PageFAQ[] = [
       },
       {
         q: "Can visitors vote from nominee profiles?",
-        a: "Yes, when the nominee belongs to a category with an active voting window. Voting buttons appear only within official windows and require a verified account.",
+        a: NO_PUBLIC_VOTING,
       },
       {
         q: "Can supporters share nominee profiles?",
@@ -636,7 +585,7 @@ export const PAGE_FAQS: PageFAQ[] = [
       },
       {
         q: "How does EduAid-Africa connect to NESA-Africa?",
-        a: "EduAid-Africa is a sub-brand of NESA-Africa. Verified nominees and projects feed into the EduAid-Africa delivery pipeline.",
+        a: PUBLICATION_PENDING,
       },
       {
         q: "What are EduAid-Africa webinars?",
@@ -749,55 +698,6 @@ export const PAGE_FAQS: PageFAQ[] = [
       {
         q: "Will there be before-and-after documentation?",
         a: "Yes — photography, video and beneficiary statements, produced in partnership with NESA-Africa TV.",
-      },
-    ],
-  },
-
-  // ---------------- 15. BLUE GARNET AWARDS GALA ----------------
-  {
-    match: "/buy-your-ticket",
-    title: "Blue Garnet Awards Gala — FAQ",
-    subtitle:
-      'The continental finale of NESA-Africa 2026 — "The African Blue-Garnet Awards for Recognising Africa’s Education Enablers".',
-    viewAllHref: "/faq",
-    faqs: [
-      {
-        q: "What is the Blue Garnet Awards Gala?",
-        a: "The official continental ceremony of NESA-Africa 2026 — where Blue Garnet, Platinum, Africa Education Icon and Influencer Impact honourees are celebrated.",
-      },
-      {
-        q: "When and where will the Gala take place?",
-        a: "Date: [CONFIRM DATE]. Venue: [CONFIRM VENUE]. Broadcast across NESA-Africa TV and partner channels.",
-      },
-      {
-        q: "Who attends the Gala?",
-        a: "Honourees, finalists, sponsors, partners, government and diplomatic guests, education leaders, media and invited diaspora delegates.",
-      },
-      {
-        q: "Can sponsors support the Gala?",
-        a: "Yes. Gala Sponsorship is offered across multiple tiers with approved visibility and hospitality benefits.",
-      },
-      {
-        q: "What Gala sponsorship options are available?",
-        a: "Title, Lead, Gold, Silver, Bronze, Category Segment and Hospitality / In-Kind sponsorship — at [APPROVED PRICING] tiers.",
-      },
-      {
-        q: "Can sponsors present awards?",
-        a: "Selected senior sponsors may present specific segments on stage, within editorial and integrity rules.",
-      },
-      { q: "Can Gala sponsors influence winners?", a: INTEGRITY_SHORT },
-      {
-        q: "Are tickets available?",
-        a: "Tickets and table packages will open at [CONFIRM DATE] via the official ticket page.",
-        ctas: [{ label: "Tickets & Tables", href: "/buy-your-ticket" }],
-      },
-      {
-        q: "Will the Gala be broadcast?",
-        a: "Yes. NESA-Africa TV will broadcast the ceremony with partner channels across Africa and the diaspora.",
-      },
-      {
-        q: "How can media organisations cover the Gala?",
-        a: "Media accreditation opens at [CONFIRM DATE]. Contact [CONFIRM EMAIL] for press credentials and broadcast cooperation.",
       },
     ],
   },
@@ -970,7 +870,7 @@ export const PAGE_FAQS: PageFAQ[] = [
       { q: "Who can become an Ambassador?", a: "Anyone passionate about advancing education in Africa — students, professionals, educators, creators, diaspora leaders and community organisers." },
       { q: "What do Ambassadors do?", a: "Drive nominations, voter awareness, regional visibility and community engagement on behalf of NESA-Africa 2026." },
       { q: "Are there Ambassador tiers?", a: "Yes — tiered Ambassador roles offer different levels of access, training and recognition." },
-      { q: "Do Ambassadors receive rewards?", a: "Ambassadors earn recognition, training, AGC participation credits and gala access where applicable." },
+      { q: "Do Ambassadors receive rewards?", a: PUBLICATION_PENDING },
       { q: "Can Ambassadors influence award outcomes?", a: INTEGRITY_SHORT },
     ],
   },
@@ -1025,7 +925,7 @@ export const PAGE_FAQS: PageFAQ[] = [
     faqs: [
       { q: "What is the nominee directory?", a: "A public directory of verified NESA-Africa 2026 nominees by category, region and tier." },
       { q: "How do I find a nominee?", a: "Use the search, category filters and regional filters to navigate the directory." },
-      { q: "How do I support a nominee?", a: "Open the nominee profile, share it on social media and vote during official voting windows." },
+      { q: "How do I support a nominee?", a: NO_PUBLIC_VOTING },
       { q: "Are all listed nominees verified?", a: "Yes. Listed nominees have completed NRRC verification under the 5-pillar EDI framework." },
     ],
   },
@@ -1120,11 +1020,11 @@ export const FULL_FAQ_GROUPS: FAQGroup[] = [
     faqs: [
       {
         q: "What award tiers exist?",
-        a: "Africa Education Icon (lifetime), Blue Garnet (jury + public), Platinum Certificate (governance/merit), Gold Certificate / Influencer Impact (public-led) and Regional Leadership recognitions.",
+        a: NO_PUBLIC_VOTING,
       },
       {
         q: "How are winners selected?",
-        a: "Icon and Platinum are governance/panel selected; Blue Garnet combines independent jury scoring with independent jury review; Gold and Influencer Impact are public-vote driven, audited for integrity.",
+        a: NO_PUBLIC_VOTING,
       },
       {
         q: "Can sponsors influence award outcomes?",
@@ -1137,9 +1037,8 @@ export const FULL_FAQ_GROUPS: FAQGroup[] = [
     description: "How nominations and assessment work.",
     faqs: [
       { q: "Who can be nominated?", a: "Educators, schools, NGOs, corporations, governments, foundations, influencers, media houses, diaspora communities and Friends of Africa." },
-      { q: "How are nominees verified?", a: "By the independent Nomination Review Committee (NRRC) against the 5-pillar Education Development Index." },
+      { q: "How are nominees verified?", a: PUBLICATION_PENDING },
       { q: "How does public voting work?", a: "There is no public voting in the 2026 cycle. Recognition is decided by verification, assessment, judging and governance ratification." },
-      { q: "When does voting open?", a: "Gold Certificate [CONFIRM DATE] – [CONFIRM DATE]; Blue Garnet [CONFIRM DATE] – [CONFIRM DATE]." },
     ],
   },
   {

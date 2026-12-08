@@ -1,3 +1,4 @@
+import { NO_PUBLIC_VOTING } from "@/config/programme";
 /**
  * EDI Integrity Journey — Visual UX Wall
  * 
@@ -76,10 +77,10 @@ const JOURNEY_STEPS = [
     step: 4,
     title: "Independent jury review",
     subtitle: "For Voters",
-    description: "AGC credits, Gold-Blue Garnet review windows, and ethical rules.",
+    description: NO_PUBLIC_VOTING,
     icon: Vote,
     image: ediVotingImg,
-    href: "/guidelines/voters",
+    href: "/how-it-works",
     accentColor: "from-violet-500/30 to-violet-600/10",
     glowColor: "group-hover:shadow-violet-500/20",
     borderHover: "hover:border-violet-400/40",

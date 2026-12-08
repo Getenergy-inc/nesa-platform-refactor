@@ -1,0 +1,109 @@
+diff --git a/src/features/iconJudges/DashboardSummaryStrip.tsx b/src/features/iconJudges/DashboardSummaryStrip.tsx
+index 7c57b94..95c6909 100644
+--- a/src/features/iconJudges/DashboardSummaryStrip.tsx
++++ b/src/features/iconJudges/DashboardSummaryStrip.tsx
+@@ -1,50 +1,10 @@
+-import { useEffect, useState } from "react";
+-import { supabase } from "@/integrations/supabase/client";
+-
+-interface Counts {
+-  judges: number;
+-  pathways: number;
+-  laureates: number;
+-  nominees: number;
+-}
++import { PROGRAMME, PUBLICATION_PENDING } from "@/config/programme";
+ 
+ export function DashboardSummaryStrip() {
+-  const [c, setC] = useState<Counts>({ judges: 27, pathways: 3, laureates: 9, nominees: 500 });
+-
+-  useEffect(() => {
+-    (async () => {
+-      const [{ count: judges }, { count: pathways }, { count: nominees }] = await Promise.all([
+-        supabase.from("icon_judges").select("*", { count: "exact", head: true }).eq("active", true),
+-        supabase.from("icon_pathways").select("*", { count: "exact", head: true }),
+-        supabase.from("icon_judge_assignments").select("nominee_id", { count: "exact", head: true }),
+-      ]);
+-      setC({
+-        judges: judges ?? 27,
+-        pathways: pathways ?? 3,
+-        laureates: 9,
+-        nominees: Math.max(nominees ?? 0, 500),
+-      });
+-    })();
+-  }, []);
+-
+-  const items = [
+-    { label: "Judges", value: c.judges },
+-    { label: "Pathways", value: c.pathways },
+-    { label: "Laureates", value: c.laureates },
+-    { label: "Nominees", value: `${c.nominees}+` },
+-  ];
+-
+   return (
+-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+-      {items.map((i) => (
+-        <div key={i.label} className="rounded-lg border border-gold/20 bg-black/40 px-4 py-3">
+-          <p className="text-[10px] uppercase tracking-widest text-gold/70">{i.label}</p>
+-          <p className="text-2xl font-semibold text-white">{i.value}</p>
+-        </div>
+-      ))}
+-      <div className="col-span-2 md:col-span-4 text-[11px] text-white/50 text-center">
+-        Africa Education Icon Award Only · Independent Jury · Confidential
+-      </div>
+-    </div>
++    <section className="rounded-lg border border-gold/20 bg-black/40 px-4 py-3">
++      <p>{PROGRAMME.independentJudges} independent judges</p>
++      <p>{PUBLICATION_PENDING}</p>
++    </section>
+   );
+ }
+diff --git a/src/pages/judge/JudgePanel.tsx b/src/pages/judge/JudgePanel.tsx
+index 2a66a58..baf24a7 100644
+--- a/src/pages/judge/JudgePanel.tsx
++++ b/src/pages/judge/JudgePanel.tsx
+@@ -1,3 +1,4 @@
++import { PROGRAMME } from "@/config/programme";
+ import { Helmet } from "react-helmet-async";
+ import { JudgesArenaLayout } from "@/components/judge/JudgesArenaLayout";
+ import { Card, CardContent } from "@/components/ui/card";
+@@ -59,7 +60,7 @@ export default function JudgePanel() {
+         <title>Jury Panel | Judges Arena</title>
+       </Helmet>
+ 
+-      <JudgesArenaLayout title="Fellow Judges" description="The 27-member Blue Garnet Jury Panel">
++      <JudgesArenaLayout title="Fellow Judges" description={`${PROGRAMME.independentJudges} independent judges`}>
+         <div className="p-6">
+           {/* Stats Header */}
+           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+diff --git a/src/pages/judge/JudgeGuidelines.tsx b/src/pages/judge/JudgeGuidelines.tsx
+index e31f1e1..e36cc26 100644
+--- a/src/pages/judge/JudgeGuidelines.tsx
++++ b/src/pages/judge/JudgeGuidelines.tsx
+@@ -1,3 +1,4 @@
++import { PROGRAMME } from "@/config/programme";
+ import { Helmet } from "react-helmet-async";
+ import { JudgesArenaLayout } from "@/components/judge/JudgesArenaLayout";
+ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+@@ -119,7 +120,7 @@ export default function JudgeGuidelines() {
+                 <div>
+                   <h2 className="text-2xl font-bold text-white mb-2">NESA-Africa Jury Code of Conduct</h2>
+                   <p className="text-white/70 mb-4">
+-                    As a member of the elite 27-judge Blue Garnet Jury Panel, you uphold the highest 
++                    As one of {PROGRAMME.independentJudges} independent judges, you uphold the highest 
+                     standards of integrity, fairness, and excellence in evaluating Africa's education champions.
+                   </p>
+                   <div className="flex flex-wrap gap-2">
+diff --git a/src/pages/judges/GrandJuryGroupBallot.tsx b/src/pages/judges/GrandJuryGroupBallot.tsx
+index af08893..2dc63b0 100644
+--- a/src/pages/judges/GrandJuryGroupBallot.tsx
++++ b/src/pages/judges/GrandJuryGroupBallot.tsx
+@@ -124,7 +124,7 @@ export default function GrandJuryGroupBallot() {
+           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-5 flex flex-wrap items-center justify-between gap-3">
+             <div className="text-sm text-white/70 flex items-center gap-2">
+               <ShieldCheck className="h-4 w-4 text-[#c9a24a]" />
+-              Assign 1st, 2nd and 3rd to each finalist. All three ranks required.
++              Assign 1st, 2nd and 3rd to each assigned nominee. All three ranks required.
+             </div>
+             <Button disabled={!allRanked} onClick={() => setConfirmOpen(true)}
+               className="bg-[#c9a24a] text-[#050b1a] hover:bg-[#e0b96b] disabled:opacity-40">

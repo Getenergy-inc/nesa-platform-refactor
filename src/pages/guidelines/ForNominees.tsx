@@ -126,7 +126,6 @@ const TIER_NEXT_STEPS = [
       "Share your profile to encourage verified votes",
       "Top scorers enter Top 3 screening",
       "Final winners determined by combined public + jury scores",
-      "Voting window: April 10 – June 17, 2026",
     ],
   },
   {

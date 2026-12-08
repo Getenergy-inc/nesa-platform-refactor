@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -20,7 +21,7 @@ interface Props {
   intro: string;
 }
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 
 // Map awardCategories CategoryGroup → NominateMvp award family id.
 const GROUP_TO_FAMILY: Record<CategoryGroup, string | null> = {

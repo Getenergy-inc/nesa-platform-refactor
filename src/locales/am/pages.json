@@ -17,7 +17,6 @@
         "refer": "ምረጃ ይስጡ",
         "nominate": "ይሰይሙ",
         "vision": "ራዕይ 2035",
-        "tickets": "ቲኬቶች",
         "watch": "ይመልከቱ"
       }
     },
@@ -49,7 +48,6 @@
       "tagline": "የእርስዎ መካሪ። የእርስዎ የትምህርት ቤት መስራች። የእርስዎ የNGO መሪ። የእርስዎ ፈጣሪ።",
       "valueProposition": "በመላው አፍሪካና በዲያስፖራ፣ የለውጥ ፈጣሪዎች በተሟጋችነት፣ በፈጠራ፣ በገንዘብ ድጋፍ፣ በመሠረተ ልማት፣ በምክር፣ በቴክኖሎጂ፣ በፖሊሲ፣ በማህበረሰብ እርምጃና በማህበራዊ ተጽዕኖ ትምህርትን እያቀየሩ ናቸው። NESA-Africa ለህዝብ በመላው አፍሪካ ትምህርትን የሚያስፋፉ ግለሰቦችንና ተቋማትን ለማወቅ፣ ለማክበርና ለማስፋት መድረክ ይሰጣል። ዛሬ የለውጥ ፈጣሪ ይምረጡና በምርጫ ጊዜ ተወዳጅ እጩዎችዎን ለመደገፍ የAGC ድምጽ ነጥቦች ያግኙ።",
       "nominateNow": "የለውጥ ፈጣሪ ይምረጡ",
-      "voteWithAGC": "የAGC ድምጽ ነጥቦች ያግኙ",
       "watchLive": "በቀጥታ ይመልከቱ",
       "trophyCaption": "የአፍሪካ ከፍተኛ የትምህርት ክብር",
       "winnersCaption": "የትምህርት ለውጥ ፈጣሪዎችን ማክበር",
@@ -64,8 +62,7 @@
       "title": "ቀጣይ ክስተቶች እና ድምጽ መስጠት",
       "viewCalendar": "ሙሉ ቀን መቁጠሪያ ይመልከቱ",
       "nextTVShow": "ቀጣይ የቴሌቪዥን ፕሮግራም",
-      "nextVotingWindow": "ቀጣይ የድምጽ መስጫ መስኮት",
-      "nextGalaEvent": "ቀጣይ ጋላ",
+      "nextGalaEvent": "Online Recognition Programme",
       "comingSoon": "በኋላ ይገለጻል"
     },
     "howItWorksVisual": {
@@ -87,39 +84,6 @@
       "agcNote": "Participation happens through nominations and verified evidence during official windows.",
       "learnMore": "ስለ ሂደቱ ተጨማሪ ይወቁ"
     },
-    "voteWithAGC": {
-      "badge": "የተደራጀ ዜጋዊ ተሳትፎ",
-      "title": "የአፍሪጎልድ ተሳትፎ",
-      "titleAccent": "ክሬዲት (AGC)",
-      "description": "ተሳትፎዎ የአፍሪጎልድ ክሬዲቶች (AGCc) ያስገኝልዎታል — ለወርቅ እና ብሉ ጋርኔት ተመራጮች ድጋፍ።",
-      "joinTitle": "ይቀላቀሉ እና ይሳተፉ",
-      "joinDesc": "መለያዎን ይፍጠሩ እና ይሳተፉ።",
-      "earnTitle": "የድምጽ ነጥቦችን ያግኙ",
-      "earnDesc": "ተሳትፎዎ AGC ነጥቦችን ይከፍታል።",
-      "voteTitle": "በመስኮቶች ውስጥ ድምጽ ይስጡ",
-      "voteDesc": "AGCን በይፋዊ መስኮቶች ውስጥ ይጠቀሙ።",
-      "impactTitle": "የትምህርት ተጽዕኖ",
-      "impactDesc": "አሸናፊዎች ይገለጻሉ እና ገንዘብ ወደ ት/ቤት ግንባታ ፕሮጀክቶች ይሄዳል።",
-      "nominationAmount": "+2 AGCc",
-      "nominationLabel": "የተረጋገጠ ስያሜ",
-      "signInAmount": "+1 AGCc",
-      "signInLabel": "ዕለታዊ መግባት",
-      "firstReferralAmount": "+3 AGC",
-      "firstReferralLabel": "የመጀመሪያ ምሪት",
-      "secondReferralAmount": "+1 AGC",
-      "secondReferralLabel": "ሁለተኛ ምሪት",
-      "watchTVAmount": "+1 AGCc",
-      "watchTVLabel": "NESA TV ይመልከቱ",
-      "signupAmount": "+2 AGCc",
-      "signupLabel": "ይመዝገቡ እና ያረጋግጡ",
-      "conversionNote": "10 AGCc = 1 AGC — AGCc ወደ AGC ራስ-ሰር ይቀየራል። 1 ድምጽ = 1 AGC.",
-      "goldPoint": "የወርቅ ምስክር ወረቀት: 100% ህዝባዊ ተሳትፎ",
-      "blueGarnetPoint": "ብሉ ጋርኔት: የተጣመረ ዳኛ እና ህዝባዊ ክብደት",
-      "auditPoint": "ሁሉም ድምጾች ከሙሉ ኦዲት ጋር ይመዘገባሉ",
-      "learnAboutAGC": "ስለ AGC ይወቁ",
-      "goToVoting": "ወደ ድምጽ ይሂዱ",
-      "disclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
-    },
     "integrity": {
       "badge": "አስተዳደር እና ታማኝነት",
       "title": "ጥበቃዎች እና ግልጽነት",
@@ -134,12 +98,11 @@
       "sponsorsDesc": "ስፖንሰሮች አሸናፊዎችን ሊወስኑ አይችሉም።",
       "auditTrail": "ሙሉ ኦዲት ዱካ",
       "verifiedCredentials": "የተረጋገጡ ምስክሮች",
-      "secureVoting": "ደህንነቱ የተጠበቀ ድምጽ",
-      "agcDisclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
+      "secureVoting": "Independent judging",
+      "agcDisclaimer": "No public voting in 2026."
     },
     "quickActions": {
       "nominate": "ይሰይሙ",
-      "vote": "ድምጽ ይስጡ",
       "music": "ሙዚቃ",
       "donate": "ይለግሱ"
     },
@@ -170,11 +133,9 @@
       "votingBadge": "ህዝባዊ ድምጽ",
       "votingTitle": "ብሉ ጋርኔት እና ወርቅ",
       "votingSubtitle": "ዓመታዊ ውድድር",
-      "votingFeature1": "በተሳትፎ የድምጽ ነጥቦችን ያግኙ",
+      "votingFeature1": "No public voting in 2026.",
       "votingFeature2": "በይፋዊ መስኮቶች ውስጥ በ AGC ድምጽ ይስጡ",
-      "votingFeature3": "ዳኛ + ህዝብ ክብደት (ብሉ ጋርኔት)",
-      "votingCta": "ለድምጽ ይሰይሙ",
-      "votingSecondaryCta": "ድምጽ እንዴት ይሰራል",
+      "votingFeature3": "No public voting in 2026.",
       "platinumBadge": "የባለሙያ ምርጫ",
       "platinumTitle": "ፕላቲኒየም ምስክር ወረቀት",
       "platinumSubtitle": "በብቃት ላይ የተመሰረተ እውቅና",
@@ -248,7 +209,7 @@
       },
       "blueGarnet": {
         "title": "ብሉ ጋርኔት ሽልማት",
-        "description": "ከፍተኛ ክብር — 60% ዳኛ፣ 40% የህዝብ ድምጽ። 9 አሸናፊዎች በጋላ ላይ።"
+        "description": "2026 recognition decisions are in progress. No recipient list has been published."
       }
     },
     "learnMore": "ተጨማሪ ይወቁ",
@@ -350,78 +311,17 @@
       "page": "ገጽ {{current}} ከ {{total}}"
     }
   },
-  "vote": {
-    "title": "ለልዩነት ድምጽ ይስጡ",
-    "description": "ለአፍሪካ ትምህርት ሻምፒዮኖች ድምጽ ይስጡ",
-    "votingOpen": "ድምጽ መስጠት ክፍት ነው",
-    "votingClosed": "ድምጽ መስጠት ተዘግቷል",
-    "voteNow": "አሁን ድምጽ ይስጡ",
-    "yourVote": "ድምጽዎ ጠቃሚ ነው",
-    "meta": {
-      "title": "ለተመራጮች ድምጽ ይስጡ | {{editionName}}",
-      "description": "በ{{editionName}} ሽልማቶች ውስጥ ለትምህርት ለውጥ አመንጪዎች ድምጽ ይስጡ።"
-    },
-    "hero": {
-      "badge": "የህዝብ ድምጽ",
-      "title": "ለአፍሪካ ትምህርት",
-      "titleAccent": "ሻምፒዮኖች ድምጽ ይስጡ",
-      "description": "ድምጽዎ በመላው አህጉሪቱ ትምህርትን የሚለውጡትን ለማወቅ ይረዳል።"
-    },
-    "filters": {
-      "searchPlaceholder": "ተመራጮችን ይፈልጉ...",
-      "allCategories": "ሁሉም ምድቦች",
-      "allRegions": "ሁሉም ክልሎች"
-    },
-    "regions": {
-      "westAfrica": "ምዕራብ አፍሪካ",
-      "eastAfrica": "ምስራቅ አፍሪካ",
-      "southernAfrica": "ደቡብ አፍሪካ",
-      "northAfrica": "ሰሜን አፍሪካ",
-      "centralAfrica": "መካከለኛው አፍሪካ"
-    },
-    "stats": {
-      "totalNominees": "ጠቅላላ ተመራጮች",
-      "categories": "ምድቦች",
-      "totalVotes": "ጠቅላላ ድምጾች",
-      "yourVotes": "ድምጾችዎ"
-    },
-    "loading": "ተመራጮች በመጫን ላይ...",
-    "empty": {
-      "title": "ተመራጮች አልተገኙም",
-      "description": "ማጣሪያዎችዎን ለማስተካከል ይሞክሩ።",
-      "noApproved": "ለድምጽ የፀደቁ ተመራጮች የሉም።",
-      "clearFilters": "ማጣሪያዎችን ያጽዱ"
-    },
-    "tabs": {
-      "all": "ሁሉም"
-    },
-    "cta": {
-      "title": "ልዩነት እያደረገ ያለ ሰው ያውቃሉ?",
-      "description": "ስያሜዎች የትምህርት ሻምፒዮኖችን ለማወቅ የመጀመሪያው እርምጃ ናቸው።",
-      "nominateButton": "ለውጥ አመንጪ ይሰይሙ"
-    },
-    "actions": {
-      "vote": "ድምጽ ይስጡ",
-      "voted": "ድምጽ ሰጥተዋል",
-      "voting": "ድምጽ በመስጠት ላይ...",
-      "loginToVote": "ድምጽ ለመስጠት ይግቡ",
-      "alreadyVoted": "ለዚህ ተመራጭ አስቀድመው ድምጽ ሰጥተዋል",
-      "voteClosed": "ድምጽ መስጠት አሁን ተዘግቷል",
-      "voteSuccess": "ድምጽ በተሳካ ሁኔታ ተመዝግቧል!",
-      "voteFailed": "ድምጽ መስጠት አልተሳካም። እንደገና ይሞክሩ።"
-    }
-  },
   "results": {
     "title": "ውጤቶች",
-    "winners": "አሸናፊዎች",
-    "finalists": "ፍጻሜ ላይ የደረሱ",
+    "winners": "Recognition Recipients",
+    "finalists": "Under review—publication pending.",
     "allResults": "ሁሉም ውጤቶች"
   },
   "media": {
     "title": "ሚዲያ ማዕከል",
     "nesaTV": "NESA አፍሪካ TV",
     "webinars": "ዌብናሮች",
-    "gala": "የሽልማት ጋላ",
+    "gala": "Online Recognition Programme",
     "shows": "ትርኢቶች"
   },
   "contact": {
@@ -560,18 +460,6 @@
         ],
         "cta": "አዶ ይሰይሙ"
       },
-      "voting": {
-        "badge": "ህዝባዊ ድምጽ",
-        "title": "ብሉ ጋርኔት & ወርቅ",
-        "subtitle": "ዓመታዊ ውድድር",
-        "features": [
-          "በተሳትፎ የድምጽ ነጥቦችን ያግኙ",
-          "በይፋዊ መስኮቶች ወቅት በAGC ይመርጡ",
-          "ዳኛ + ህዝባዊ ክብደት"
-        ],
-        "cta": "ለድምጽ ይሰይሙ",
-        "secondaryCta": "እንዴት ይሰራል"
-      },
       "platinum": {
         "badge": "የባለሙያ ምርጫ",
         "title": "ፕላቲኒየም ሰርቲፊኬት",
@@ -617,8 +505,8 @@
       },
       "voting": {
         "title": "ህዝባዊ ድምጽ",
-        "subtitle": "ለመራጮች",
-        "description": "AGC ተሳትፎ ክሬዲቶች, ወርቅ & ብሉ ጋርኔት ድምጽ መስኮቶች.",
+        "subtitle": "Independent judging",
+        "description": "No public voting in 2026.",
         "badge": "ደረጃ 4"
       }
     }
@@ -686,7 +574,7 @@
       "africa": "አፍሪካ",
       "diaspora": "ዳያስፖራ",
       "icon": "አዶ",
-      "voting": "ድምጽ",
+      "voting": "Gold-Blue Garnet",
       "expert": "ባለሙያ"
     },
     "sortOptions": {

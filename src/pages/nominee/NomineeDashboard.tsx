@@ -55,7 +55,6 @@ interface NomineeData {
   logo_url?: string;
   acceptance_status: string;
   renomination_count: number;
-  public_votes: number;
   nrc_verified: boolean;
   publication_status?: string;
   evidence_urls?: string[] | null;
@@ -148,7 +147,7 @@ export default function NomineeDashboard() {
           .select(`
             id, name, slug, title, organization, country, region, bio,
             photo_url, logo_url, acceptance_status, renomination_count,
-            public_votes, nrc_verified, referral_code, publication_status,
+            nrc_verified, referral_code, publication_status,
             evidence_urls, recognition_pathway,
             certificates (
               id, tier, status, download_locked, verification_code,
@@ -388,21 +387,6 @@ export default function NomineeDashboard() {
           )}
         </div>
 
-        {/* Stats (public_votes hidden for Influencer) */}
-        <NomineeStatsGrid
-          endorsementCount={nominee.renomination_count}
-          endorsementGoal={endorsementGoal}
-          publicVotes={isInfluencer ? 0 : nominee.public_votes}
-          referralClicks={0}
-          profileViews={0}
-          certificateStatus={
-            nominee.certificate?.download_locked === false
-              ? "unlocked"
-              : nominee.certificate
-                ? "locked"
-                : "pending"
-          }
-        />
 
         {/* Profile completion */}
         {completion && (

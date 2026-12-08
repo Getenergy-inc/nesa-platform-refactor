@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 /**
  * /trending — full Featured Nominees discovery page.
  * Extracted from the homepage so the landing page stays a high-conversion gateway.
@@ -36,17 +37,17 @@ export default function TrendingPage() {
           name="description"
           content="See who's trending across NESA-Africa nominee categories — the most-voted education changemakers across Africa and the diaspora."
         />
-        <link rel="canonical" href="https://nesaafrica.lovable.app/trending" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/trending`} />
         <meta property="og:title" content="Featured Nominees — NESA-Africa 2026" />
         <meta property="og:description" content="The most-voted NESA-Africa nominees this season." />
-        <meta property="og:url" content="https://nesaafrica.lovable.app/trending" />
+        <meta property="og:url" content={`${SITE_ORIGIN}/trending`} />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             name: "Trending NESA-Africa Nominees",
-            url: "https://nesaafrica.lovable.app/trending",
+            url: `${SITE_ORIGIN}/trending`,
           })}
         </script>
       </Helmet>

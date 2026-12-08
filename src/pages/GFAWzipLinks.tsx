@@ -50,7 +50,6 @@ const QUICK_ACTIONS = [
     links: [
       { label: "My Dashboard", href: "/dashboard", icon: Coins, description: "View AGC balance & history" },
       { label: "Top Up Wallet", href: "/wallet", icon: Zap, description: "Fund authorised payments" },
-      { label: "About AGC", href: "/about-agc", icon: Gift, description: "Learn how AGC works" },
     ],
   },
   {

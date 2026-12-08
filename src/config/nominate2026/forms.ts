@@ -1,3 +1,4 @@
+import { PROGRAMME } from "@/config/programme";
 // NESA-Africa 2026 — 18 canonical nomination forms.
 // Single source of truth for the /nominate hub and every category shell.
 //
@@ -40,7 +41,7 @@ export const TIERS_META: TierMeta[] = [
       "Nominee Acceptance",
       "NRRC Verification",
       "Category EDI Matrix",
-      "27 Independent Judges",
+      `${PROGRAMME.independentJudges} independent judges`,
       "Grand Jury",
       "Governance Ratification",
       "Nine Laureates",

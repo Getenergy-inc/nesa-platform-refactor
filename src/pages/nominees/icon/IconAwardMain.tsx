@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import {
   ICON_AWARD,
@@ -14,7 +15,7 @@ import {
   SubcategoryCard,
 } from "@/components/iconAward/shared";
 
-const PAGE_URL = "https://nesaafrica.lovable.app/nominees/africa-education-icon-award";
+const PAGE_URL = `${SITE_ORIGIN}/nominees/africa-education-icon-award`;
 
 export default function IconAwardMain() {
   const total = ICON_NOMINEES.length;
@@ -35,8 +36,8 @@ export default function IconAwardMain() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://nesaafrica.lovable.app/" },
-            { "@type": "ListItem", position: 2, name: "Nominees", item: "https://nesaafrica.lovable.app/nominees" },
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+            { "@type": "ListItem", position: 2, name: "Nominees", item: `${SITE_ORIGIN}/nominees` },
             { "@type": "ListItem", position: 3, name: "Africa Education Icon Award", item: PAGE_URL },
           ],
         })}</script>
@@ -58,7 +59,6 @@ export default function IconAwardMain() {
           title="Africa Education Icon Award — Lifetime Achievement (2006–2026)"
           subtitle={ICON_AWARD.subtitle}
           meta={[
-            { label: "Verified Nominees", value: total },
             { label: "Subcategories", value: ICON_SUBCATEGORIES.length },
             { label: "Classifications", value: ICON_CLASSIFICATIONS.length },
             { label: "Final Laureates", value: 9 },

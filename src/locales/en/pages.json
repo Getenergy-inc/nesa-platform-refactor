@@ -17,7 +17,6 @@
         "refer": "Refer",
         "nominate": "Nominate",
         "vision": "Vision 2035",
-        "tickets": "Tickets",
         "watch": "Watch"
       }
     },
@@ -31,8 +30,8 @@
       "title": "Upcoming TV Shows, Voting & Events",
       "description": "Live countdown to NESA-Africa's major milestones, independent jury review windows, and broadcast events",
       "tvShows": "📺 Live TV Shows",
-      "votingWindows": "🗳️ Independent jury review Windows",
-      "galaEvents": "🏆 Gala & Legacy Events"
+      "votingWindows": "No public voting in 2026.",
+      "galaEvents": "Online Recognition Programme"
     },
     "phase1": {
       "badge": "Phase 1 — Public Education & Awareness",
@@ -198,8 +197,6 @@
       "title": "Get Involved",
       "actions": {
         "nominate": "Nominate",
-        "vote": "Vote",
-        "getTickets": "Get Tickets",
         "donate": "Donate",
         "partner": "Partner"
       }
@@ -314,7 +311,6 @@
       "ecosystemTitle": "Nominate the 2026 Honourees Shaping Africa's Future",
       "valueProposition": "Across Africa and the diaspora, changemakers are transforming education through advocacy, innovation, funding, infrastructure, mentorship, technology, policy, community action, and social impact. Now is the time to recognise them. Nominate a changemaker for 2026 today — every submission enters independent NRRC verification and EDI Matrix review.",
       "nominateNow": "Nominate for 2026",
-      "voteWithAGC": "Earn AGC",
       "watchLive": "Watch Live",
       "trophyCaption": "Africa's Highest Education Honour",
       "winnersCaption": "Celebrating Education Changemakers",
@@ -328,8 +324,7 @@
       "title": "Upcoming Events & Voting",
       "viewCalendar": "View Full Calendar",
       "nextTVShow": "Next TV Show",
-      "nextVotingWindow": "Next Voting Window",
-      "nextGalaEvent": "Next Gala Event",
+      "nextGalaEvent": "Online Recognition Programme",
       "comingSoon": "To be announced"
     },
     "howItWorksVisual": {
@@ -351,39 +346,6 @@
       "agcNote": "Participation happens through nominations and verified evidence during official windows.",
       "learnMore": "Learn More About the Process"
     },
-    "voteWithAGC": {
-      "badge": "Structured Civic Participation",
-      "title": "Afrigold Participation",
-      "titleAccent": "Credit (AGC)",
-      "description": "Your participation earns Afrigold Credits (AGCc) — structured participation credits to support nominees for Gold-Blue Garnet awards.",
-      "joinTitle": "Join & Participate",
-      "joinDesc": "Create your account and engage through nominations, referrals, and daily activities.",
-      "earnTitle": "Earn Voting Points",
-      "earnDesc": "Your participation unlocks independent verification points—structured credits for public participation.",
-      "voteTitle": "Vote During Windows",
-      "voteDesc": "Use your AGC during official voting windows to support Gold-Blue Garnet nominees.",
-      "impactTitle": "Impact Education",
-      "impactDesc": "Winners are announced and legacy funding flows to Rebuild My School Africa projects.",
-      "nominationAmount": "+2 AGCc",
-      "nominationLabel": "Verified Nomination",
-      "signInAmount": "+1 AGCc",
-      "signInLabel": "Daily Sign-in",
-      "firstReferralAmount": "+3 AGC",
-      "firstReferralLabel": "First Referral",
-      "secondReferralAmount": "+1 AGC",
-      "secondReferralLabel": "Second Referral",
-      "watchTVAmount": "+1 AGCc",
-      "watchTVLabel": "Watch NESA TV",
-      "signupAmount": "+2 AGCc",
-      "signupLabel": "Signup & Verify",
-      "conversionNote": "10 AGCc = 1 AGC — AGCc auto-converts to AGC for voting. 1 Vote = 1 AGC.",
-      "goldPoint": "Gold Certificate: 100% public participation",
-      "blueGarnetPoint": "Blue Garnet: Combined jury & public weighting",
-      "auditPoint": "All votes recorded with full audit trail",
-      "learnAboutAGC": "Learn About AGC",
-      "goToVoting": "Go to Voting",
-      "disclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
-    },
     "integrity": {
       "badge": "Governance & Integrity",
       "title": "Firewalls & Transparency",
@@ -398,12 +360,11 @@
       "sponsorsDesc": "Sponsors and endorsers cannot influence winners.",
       "auditTrail": "Full Audit Trail",
       "verifiedCredentials": "Verified Credentials",
-      "secureVoting": "Secure Voting",
-      "agcDisclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
+      "secureVoting": "Independent judging",
+      "agcDisclaimer": "No public voting in 2026."
     },
     "quickActions": {
       "nominate": "Nominate",
-      "vote": "Vote",
       "music": "Music",
       "donate": "Donate"
     },
@@ -434,11 +395,9 @@
       "votingBadge": "Independent jury review",
       "votingTitle": "Gold-Blue Garnet",
       "votingSubtitle": "Annual Competition",
-      "votingFeature1": "Earn voting points through participation",
+      "votingFeature1": "No public voting in 2026.",
       "votingFeature2": "Explore Recognition during official windows",
-      "votingFeature3": "Jury + public weighting (Blue Garnet)",
-      "votingCta": "Nominate for Voting",
-      "votingSecondaryCta": "How Voting Works",
+      "votingFeature3": "No public voting in 2026.",
       "platinumBadge": "Expert Selection",
       "platinumTitle": "Platinum Certificate",
       "platinumSubtitle": "Merit-Based Recognition",
@@ -506,7 +465,7 @@
       },
       "blueGarnet": {
         "title": "Blue Garnet Award",
-        "description": "Highest honour — independent jury review, no public voting. 9 winners announced at the live Gala."
+        "description": "2026 recognition decisions are in progress. No recipient list has been published."
       }
     },
     "learnMore": "Learn More",
@@ -608,71 +567,10 @@
       "page": "Page {{current}} of {{total}}"
     }
   },
-  "vote": {
-    "title": "Vote for Excellence",
-    "description": "Explore verified nominees for Africa's education champions",
-    "votingOpen": "Voting is Open",
-    "votingClosed": "Voting is Closed",
-    "voteNow": "Learn More",
-    "yourVote": "Your Vote Matters",
-    "meta": {
-      "title": "Vote for Nominees | {{editionName}}",
-      "description": "Explore verified nominees for outstanding education changemakers in the {{editionName}} awards. Support nominees making a difference across Africa."
-    },
-    "hero": {
-      "badge": "Independent jury review",
-      "title": "Vote for Africa's",
-      "titleAccent": "Education Champions",
-      "description": "Your vote helps recognize and celebrate the outstanding individuals and organizations transforming education across the continent."
-    },
-    "filters": {
-      "searchPlaceholder": "Search nominees...",
-      "allCategories": "All Categories",
-      "allRegions": "All Regions"
-    },
-    "regions": {
-      "westAfrica": "West Africa",
-      "eastAfrica": "East Africa",
-      "southernAfrica": "Southern Africa",
-      "northAfrica": "North Africa",
-      "centralAfrica": "Central Africa"
-    },
-    "stats": {
-      "totalNominees": "Total Nominees",
-      "categories": "Categories",
-      "totalVotes": "Total Votes",
-      "yourVotes": "Your Votes"
-    },
-    "loading": "Loading nominees...",
-    "empty": {
-      "title": "No Nominees Found",
-      "description": "Try adjusting your filters to see more results.",
-      "noApproved": "No approved nominees are available for voting at this time.",
-      "clearFilters": "Clear Filters"
-    },
-    "tabs": {
-      "all": "All"
-    },
-    "cta": {
-      "title": "Know Someone Making a Difference?",
-      "description": "Nominations are the first step in recognizing Africa's education changemakers. Submit a nomination to help honor their contributions.",
-      "nominateButton": "Nominate a Changemaker"
-    },
-    "actions": {
-      "vote": "Vote",
-      "voted": "Voted",
-      "voting": "Voting...",
-      "loginToVote": "Please log in to vote",
-      "alreadyVoted": "You have already voted for this nominee",
-      "voteClosed": "Voting is currently closed",
-      "voteSuccess": "Vote cast successfully!",
-      "voteFailed": "Failed to cast vote. Please try again."
-    }
-  },
   "results": {
     "title": "Results",
-    "winners": "Winners",
-    "finalists": "Finalists",
+    "winners": "Recognition Recipients",
+    "finalists": "Under review—publication pending.",
     "allResults": "All Results",
     "meta": {
       "title": "Award Results | NESA-Africa",
@@ -683,7 +581,7 @@
     "title": "Media Hub",
     "nesaTV": "NESA Africa TV",
     "webinars": "Webinars",
-    "gala": "Award Gala",
+    "gala": "Online Recognition Programme",
     "shows": "Shows",
     "meta": {
       "title": "Media Hub | NESA-Africa",
@@ -843,33 +741,6 @@
       "verify": "Verify"
     }
   },
-  "tickets": {
-    "title": "Get Your Tickets",
-    "description": "Secure your seat at Africa's premier education awards ceremony",
-    "meta": {
-      "title": "Tickets | NESA-Africa Gala",
-      "description": "Purchase tickets for the NESA-Africa Online Recognition Programme ceremony."
-    },
-    "tiers": {
-      "standard": {
-        "title": "Standard",
-        "description": "General admission seating"
-      },
-      "vip": {
-        "title": "VIP",
-        "description": "Premium seating with exclusive benefits"
-      },
-      "platinum": {
-        "title": "Platinum",
-        "description": "Front-row seating with VIP lounge access"
-      }
-    },
-    "cta": {
-      "buyNow": "Buy Now",
-      "notifyMe": "Notify Me",
-      "soldOut": "Sold Out"
-    }
-  },
   "donate": {
     "title": "Support Education",
     "description": "Your donation helps rebuild schools and support education across Africa",
@@ -925,18 +796,6 @@
         ],
         "cta": "Nominate an Icon"
       },
-      "voting": {
-        "badge": "Independent jury review",
-        "title": "Gold-Blue Garnet",
-        "subtitle": "Annual Competition",
-        "features": [
-          "Earn voting points through participation",
-          "Explore Recognition during official windows",
-          "Jury + public weighting (Blue Garnet)"
-        ],
-        "cta": "Nominate for Voting",
-        "secondaryCta": "How Voting Works"
-      },
       "platinum": {
         "badge": "Expert Selection",
         "title": "Platinum Certificate",
@@ -982,8 +841,8 @@
       },
       "voting": {
         "title": "Independent jury review",
-        "subtitle": "For Voters",
-        "description": "AGC participation credits, Gold & Blue Garnet review windows, and ethical voting rules.",
+        "subtitle": "Independent judging",
+        "description": "No public voting in 2026.",
         "badge": "Step 4"
       }
     }
@@ -1051,7 +910,7 @@
       "openProcess": "Open process",
       "expertReview": "Expert Review",
       "judges": "9 independent judges",
-      "fairVoting": "Fair Voting",
+      "fairVoting": "Independent judging",
       "verified": "Verified",
       "years": "20 Years",
       "since": "Since 2006"
@@ -1061,7 +920,7 @@
       "africa": "Africa",
       "diaspora": "Diaspora",
       "icon": "Icon",
-      "voting": "Voting",
+      "voting": "Gold-Blue Garnet",
       "expert": "Expert"
     },
     "sortOptions": {
@@ -1086,7 +945,7 @@
       "voting": {
         "title": "Independent jury review",
         "subtitle": "Gold-Blue Garnet Awards",
-        "description": "9 categories. 135 subcategories. Public + Jury weighted.",
+        "description": "No public voting in 2026.",
         "cta": "Nominate",
         "ctaSecondary": "How It Works"
       },
@@ -1104,7 +963,6 @@
     "badge": "Official Music",
     "title": "NESA Africa Songs",
     "description": "Listen to our official anthems celebrating education across Africa.",
-    "agcOrUsd": "Download with 25+ AGC or $5+ — all proceeds support NESA Africa & EduAid Africa initiatives.",
     "nowPlaying": "Now Playing",
     "purchased": "Purchased",
     "playPreview": "Play Preview",
@@ -1115,7 +973,6 @@
     "downloadNow": "Download Now",
     "supportMakesDifference": "Your Support Makes a Difference",
     "everyDownloadHelps": "Every download helps rebuild schools and provide educational resources across Africa through our EduAid initiative.",
-    "confirmPurchaseAGC": "Download \"{{title}}\" for {{price}} AGC. All proceeds support NESA Africa & EduAid Africa initiatives.",
     "confirmPurchaseUSD": "Download \"{{title}}\" for ${{price}}. All proceeds support NESA Africa & EduAid Africa initiatives.",
     "thankYou": "Thank You!",
     "downloadStarting": "Your support helps rebuild schools across Africa. Download starting..."
@@ -1191,9 +1048,7 @@
       "awards": "Awards",
       "nominees": "Nominees",
       "categories": "Categories",
-      "vote": "Vote",
-      "nominate": "Nominate",
-      "earnAgc": "Earn AGC"
+      "nominate": "Nominate"
     }
   }
 }

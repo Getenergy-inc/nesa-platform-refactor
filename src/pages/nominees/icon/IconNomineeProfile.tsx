@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useParams } from "react-router-dom";
 import {
@@ -33,7 +34,7 @@ export default function IconNomineeProfile() {
     .filter((n) => n.slug !== nominee.slug)
     .slice(0, 3);
 
-  const url = `https://nesaafrica.lovable.app${profileUrl(nominee.slug)}`;
+  const url = `${SITE_ORIGIN}${profileUrl(nominee.slug)}`;
   const title =
     nominee.seo_title ||
     `${nominee.name} | ${sub.title} | Africa Education Icon Nominee`;

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -66,7 +67,7 @@ const NOMINATION_FLOW: Array<{ title: string; description: string }> = [
   },
 ];
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 
 interface Props {
   config: AwardCategoryConfig;
@@ -270,7 +271,7 @@ export function AwardCategoryPage({ config, legacyHero, formPosition = "bottom" 
                     <Link to={nominateHref}>Start a Nomination</Link>
                   </Button>
                   <Button asChild size="sm" variant="outline" className="border-gold/40 text-gold hover:bg-gold/10">
-                    <Link to="/how-voting-works">How evaluation works</Link>
+                    <Link to="/how-it-works">How evaluation works</Link>
                   </Button>
                 </div>
               </CardContent>

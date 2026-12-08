@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays, Crown, Radio, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ONLINE_GALA, PROGRAMME_END_DATE, PROGRAMME_END_LABEL, PROGRAMME_PUBLIC_NOTICE } from "@/config/programme";
+import { ONLINE_GALA, PROGRAMME_END_DATE, PROGRAMME_END_LABEL, PROGRAMME_PUBLIC_NOTICE, formatProgrammeEnd } from "@/config/programme";
 import { downloadProgrammeCalendar } from "@/lib/programmeCalendar";
 import { YOUTUBE_CHANNEL } from "@/lib/youtube";
 import { ProgrammeVideo2026 } from "@/components/nesa/ProgrammeVideo2026";
@@ -73,7 +73,7 @@ export default function GalaConsolidated() {
               <Link to="/media/tv">{t("onlineGala.watch")}</Link>
             </Button>
           </div>
-          <p className="mt-6 text-sm text-white/60">{tr("restrictions", "No public physical gala, ticket sale, corporate table or public venue is currently authorised.")}</p>
+          <p className="mt-6 text-sm text-white/60">The approved programme will take place online on {formatProgrammeEnd()}. No public ticket sale, physical venue or corporate table is currently authorised.</p>
         </div>
       </section>
 

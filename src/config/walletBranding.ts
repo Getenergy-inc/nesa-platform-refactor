@@ -51,7 +51,7 @@ export const RECOGNITION_INDEPENDENCE_2026 = {
     "No voting credits exist, in any form or under any name.",
     "No payment-to-vote mechanism exists anywhere on this platform.",
     "No wallet or payment activity of any kind can increase a nominee's score, influence assessment, influence NRRC verification, influence recognition decisions, or purchase finalist or award status.",
-    "Sponsorship, donations, merchandise, ticket and membership payments are commercial or philanthropic transactions only, and are firewalled from nominee assessment.",
+    "Sponsorship, donations, merchandise and membership payments are commercial or philanthropic transactions only, and are firewalled from nominee assessment.",
   ],
 };
 

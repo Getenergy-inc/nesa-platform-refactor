@@ -101,7 +101,7 @@ export function MerchandiseShowcase() {
             </Button>
           </Link>
           <p className="text-white/50 text-xs mt-4">
-            Earn <span className="text-gold font-semibold">5 AGC</span> for every $1 spent • Free shipping on orders over $50
+            Free shipping on orders over $50
           </p>
         </motion.div>
       </div>

@@ -97,7 +97,7 @@ export function StageStatusBadge({ action, showLabel = true }: StageStatusBadgeP
 
 // Component to show all stage statuses
 export function StageOverview() {
-  const stages: StageAction[] = ["nominations", "public_voting", "jury_scoring", "results", "certificates"];
+  const stages: StageAction[] = ["nominations", "jury_scoring", "results", "certificates"];
 
   return (
     <div className="flex flex-wrap gap-2">

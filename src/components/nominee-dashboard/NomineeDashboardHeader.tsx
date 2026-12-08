@@ -1,3 +1,4 @@
+import { PUBLICATION_PENDING } from "@/config/programme";
 import { Link } from "react-router-dom";
 import { NESALogo } from "@/components/nesa/NESALogo";
 import { Button } from "@/components/ui/button";
@@ -47,7 +48,7 @@ export function NomineeDashboardHeader({
             className="hidden sm:flex"
           >
             <Award className="h-3 w-3 mr-1" />
-            {acceptanceStatus === "ACCEPTED" ? "Verified Nominee" : "Pending"}
+            {PUBLICATION_PENDING}
           </Badge>
 
           <Button variant="ghost" size="icon" className="relative">

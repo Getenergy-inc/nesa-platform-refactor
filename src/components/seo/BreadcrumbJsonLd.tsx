@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 
 interface Crumb {
@@ -15,7 +16,7 @@ interface Props {
  */
 export function BreadcrumbJsonLd({
   crumbs,
-  baseUrl = "https://nesaafrica.lovable.app",
+  baseUrl = SITE_ORIGIN,
 }: Props) {
   const data = {
     "@context": "https://schema.org",

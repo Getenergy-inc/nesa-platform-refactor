@@ -20,8 +20,6 @@ export interface NomineeFilterState {
   q: string;
   country: string;
   region: string;
-  verification: string;
-  jury: string;
   classification: string;
 }
 
@@ -31,8 +29,6 @@ export function useNomineeFilters(all: IconNominee[], opts?: { showClassificatio
     q: params.get("q") || "",
     country: params.get("country") || "all",
     region: params.get("region") || "all",
-    verification: params.get("verification") || "all",
-    jury: params.get("jury") || "all",
     classification: params.get("classification") || "all",
   };
 
@@ -50,8 +46,6 @@ export function useNomineeFilters(all: IconNominee[], opts?: { showClassificatio
     return all.filter((n) => {
       if (state.country !== "all" && n.country !== state.country) return false;
       if (state.region !== "all" && n.region !== state.region) return false;
-      if (state.verification !== "all" && n.verification_status !== state.verification) return false;
-      if (state.jury !== "all" && n.jury_status !== state.jury) return false;
       if (
         opts?.showClassification &&
         state.classification !== "all" &&
@@ -89,8 +83,6 @@ export function NomineeFilterBar({
   clear,
   activeCount,
   showClassification,
-  total,
-  filteredCount,
   sticky = true,
 }: {
   state: NomineeFilterState;
@@ -169,41 +161,9 @@ export function NomineeFilterBar({
             </SelectContent>
           </Select>
 
-          <Select
-            value={state.verification}
-            onValueChange={(v) => setParam("verification", v)}
-          >
-            <SelectTrigger className="bg-charcoal border-gold/20 text-white">
-              <SelectValue placeholder="Verification" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">Any verification</SelectItem>
-              <SelectItem value="verified">Verified</SelectItem>
-              <SelectItem value="pending">Pending</SelectItem>
-            </SelectContent>
-          </Select>
-
-          {!showClassification && (
-            <Select value={state.jury} onValueChange={(v) => setParam("jury", v)}>
-              <SelectTrigger className="bg-charcoal border-gold/20 text-white">
-                <SelectValue placeholder="Jury status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Any jury status</SelectItem>
-                <SelectItem value="nominated">Nominated</SelectItem>
-                <SelectItem value="verified">Verified</SelectItem>
-                <SelectItem value="shortlisted">Shortlisted</SelectItem>
-                <SelectItem value="jury_reviewed">Jury reviewed</SelectItem>
-                <SelectItem value="laureate">Laureate</SelectItem>
-              </SelectContent>
-            </Select>
-          )}
         </div>
 
         <div className="flex items-center justify-between text-xs text-white/60">
-          <span>
-            Showing <span className="text-gold font-medium">{filteredCount}</span> of {total} nominees
-          </span>
           {activeCount > 0 && (
             <Button
               size="sm"

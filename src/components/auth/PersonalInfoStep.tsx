@@ -346,9 +346,7 @@ export function PersonalInfoStep({ accountType, data, onChange, onNext, onBack }
                 className="pl-10"
               />
             </div>
-            {data.referralCode && (
-              <p className="text-xs text-primary">🎁 You'll receive bonus AGC credits!</p>
-            )}
+
           </div>
         </CardContent>
       </Card>

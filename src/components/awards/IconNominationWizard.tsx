@@ -1,3 +1,4 @@
+import { PROGRAMME } from "@/config/programme";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, ChevronDown, Download, FileText, Loader2, Send, ShieldCheck, Sparkles } from "lucide-react";
@@ -865,7 +866,7 @@ export function IconNominationWizard({
             "NRRC identity & duplicate verification (5–10 business days)",
             "Nominee acceptance",
             "NRRC dossier preparation & EDI Matrix assessment",
-            "Judges Arena (27 Independent Judges, 9 Specialist Panels)",
+            `${PROGRAMME.independentJudges} independent judges`,
             "Grand Jury voting",
             "Governance ratification",
             "Certificate & Digital Badge released immediately on ratification",

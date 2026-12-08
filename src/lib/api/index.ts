@@ -21,7 +21,7 @@ export { paymentsApi } from "./payments.api";
 export {
   publicApi, awardSeasonsApi, chaptersApi, nrcApi, partnersApi,
   csrApi, globalGrantsApi, digitalVoicesApi, mediaApi,
-  eventsApi, ticketsApi, walletApi, certificatesApi, grievancesApi,
+  eventsApi, walletApi, certificatesApi, grievancesApi,
   notificationsApi, analyticsApi, settingsApi, auditLogsApi, voteIntegrityApi,
 } from "./stubs";
 

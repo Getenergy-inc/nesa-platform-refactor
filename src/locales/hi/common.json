@@ -33,11 +33,9 @@
   },
   "actions": {
     "nominate": "नामांकित करें",
-    "vote": "वोट करें",
     "donate": "दान करें",
     "watchNow": "अभी देखें",
     "learnMore": "और जानें",
-    "getTickets": "टिकट प्राप्त करें",
     "viewDetails": "विवरण देखें",
     "submit": "जमा करें",
     "cancel": "रद्द करें",

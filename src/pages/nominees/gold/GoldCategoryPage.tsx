@@ -1,3 +1,5 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -13,7 +15,7 @@ import { useResolveNomineeMedia } from "@/hooks/useNomineeMedia";
 import { cn } from "@/lib/utils";
 import { HonoureeImage } from "@/components/honourees/HonoureeImage";
 
-type Sort = "votes" | "newest" | "trending" | "az";
+type Sort = "newest" | "az";
 
 const PAGE_SIZE = 9;
 
@@ -25,7 +27,7 @@ export default function GoldCategoryPage() {
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [country, setCountry] = useState("all");
-  const [sort, setSort] = useState<Sort>("votes");
+  const [sort, setSort] = useState<Sort>("az");
   const [page, setPage] = useState(1);
 
   const countries = useMemo(() => {
@@ -50,7 +52,6 @@ export default function GoldCategoryPage() {
           n.discipline.toLowerCase().includes(q),
       );
     }
-    if (sort === "votes" || sort === "trending") r.sort((a, b) => b.votes - a.votes);
     else if (sort === "az") r.sort((a, b) => a.name.localeCompare(b.name));
     return r;
   }, [category, filter, country, search, sort]);
@@ -59,9 +60,9 @@ export default function GoldCategoryPage() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const featured = [...category.nominees].sort((a, b) => b.votes - a.votes).slice(0, 3);
+  const featured = [...category.nominees].sort((a, b) => a.name.localeCompare(b.name)).slice(0, 3);
   const relatedCategories = GOLD_CATEGORIES.filter((c) => c.slug !== category.slug);
-  const canonical = `https://nesaafrica.lovable.app/nominees/gold-special-recognition/${category.slug}`;
+  const canonical = `${SITE_ORIGIN}/nominees/gold-special-recognition/${category.slug}`;
   const seoMap: Record<string, string> = {
     "sports-for-education": "Sports for Education Nominees | NESA Africa 2026",
     "music-for-education": "Music for Education Nominees | NESA Africa 2026",
@@ -134,7 +135,7 @@ export default function GoldCategoryPage() {
                 </div>
               </div>
               <div className="flex flex-wrap justify-center gap-3">
-                <a href="#vote">
+                <a href="#nominee-profiles">
                   <Button size="lg" className="bg-gold hover:bg-gold/90 text-charcoal font-bold rounded-full px-7 gap-2 shadow-lg shadow-gold/20">
                     <Vote className="w-4 h-4" /> Learn More
                   </Button>
@@ -188,7 +189,6 @@ export default function GoldCategoryPage() {
                       <HonoureeImage slug={n.slug} name={n.name} fallbackImage={n.image} flag={n.flag} imgClassName="transition-transform duration-700 group-hover:scale-110" />
                       <div className="absolute inset-0 bg-gradient-to-t from-charcoal-light via-transparent to-transparent" />
                       <Badge className="absolute top-3 right-3 bg-gold text-charcoal border-0 font-bold text-[10px]">
-                        ★ Top Voted
                       </Badge>
                     </div>
                     <div className="p-4">
@@ -206,7 +206,7 @@ export default function GoldCategoryPage() {
           )}
 
           {/* Discovery filters */}
-          <div id="vote" className="bg-charcoal-light/60 border border-gold/10 rounded-2xl p-4 mb-6 flex flex-col md:flex-row gap-3 scroll-mt-24">
+          <div id="nominee-profiles" className="bg-charcoal-light/60 border border-gold/10 rounded-2xl p-4 mb-6 flex flex-col md:flex-row gap-3 scroll-mt-24">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gold" />
               <Input
@@ -230,8 +230,6 @@ export default function GoldCategoryPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="votes">Most Voted</SelectItem>
-                <SelectItem value="trending">Trending</SelectItem>
                 <SelectItem value="newest">Newest</SelectItem>
                 <SelectItem value="az">A → Z</SelectItem>
               </SelectContent>
@@ -242,8 +240,7 @@ export default function GoldCategoryPage() {
           {pageItems.length === 0 ? (
             <div className="text-center py-16 text-ivory/60">
               <Users className="w-12 h-12 mx-auto text-gold/30 mb-3" />
-              No nominees match your filters.
-            </div>
+              {NO_AUTHORISED_RECORDS}</div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {pageItems.map((n, i) => (
@@ -277,7 +274,7 @@ export default function GoldCategoryPage() {
                     <p className="text-sm text-ivory/70 line-clamp-3 mb-4 flex-1">{n.summary}</p>
 
                     <div className="flex gap-2">
-                      <Link to={`/nominees/gold-special-recognition/${category.slug}/${n.slug}#vote`} className="flex-1">
+                      <Link to={`/nominees/gold-special-recognition/${category.slug}/${n.slug}#nominee-profiles`} className="flex-1">
                         <Button size="sm" className="w-full bg-gold hover:bg-gold/90 text-charcoal font-bold gap-1.5">
                           <Vote className="w-3.5 h-3.5" /> Learn More
                         </Button>
@@ -326,7 +323,7 @@ export default function GoldCategoryPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-display text-base font-bold text-ivory group-hover:text-gold transition-colors">{c.title}</h3>
-                    <p className="text-xs text-ivory/55 line-clamp-1">{c.nominees.length} nominees</p>
+
                   </div>
                   <ChevronRight className="w-4 h-4 text-gold/60 group-hover:translate-x-1 transition-transform" />
                 </Link>

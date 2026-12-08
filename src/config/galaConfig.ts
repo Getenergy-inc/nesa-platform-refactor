@@ -20,78 +20,7 @@ export interface TicketTier {
   maxPerOrder: number;
 }
 
-export const TICKET_TIERS: TicketTier[] = [
-  {
-    id: 'GENERAL',
-    name: 'General Admission',
-    price: 30,
-    currency: 'USD',
-    description: 'Standard gala entry',
-    seatingNote: 'General seating area',
-    features: [
-      'Gala entry',
-      'General seating',
-      'Instant QR e-ticket',
-      'Digital receipt',
-    ],
-    maxPerOrder: 10,
-  },
-  {
-    id: 'PREMIUM',
-    name: 'Premium Seat',
-    price: 60,
-    currency: 'USD',
-    description: 'Enhanced gala experience',
-    seatingNote: 'Priority mid-front seating',
-    features: [
-      'Gala entry',
-      'Priority seating',
-      'Welcome drink',
-      'Instant QR e-ticket',
-      'Digital receipt',
-    ],
-    maxPerOrder: 8,
-  },
-  {
-    id: 'VIP',
-    name: 'VIP Seat',
-    price: 120,
-    currency: 'USD',
-    description: 'VIP privileges & front-row access',
-    seatingNote: 'VIP front-row seating',
-    features: [
-      'Gala entry',
-      'VIP front-row seating',
-      'VIP lounge access',
-      'Complimentary bar',
-      'Red carpet photo',
-      'Instant QR e-ticket',
-      'Digital receipt',
-    ],
-    maxPerOrder: 6,
-  },
-  {
-    id: 'VVIP',
-    name: 'VVIP / Platinum Seat',
-    price: 200,
-    currency: 'USD',
-    description: 'Platinum experience with exclusive perks',
-    seatingNote: 'VVIP Platinum front-row reserved',
-    features: [
-      'Gala entry',
-      'VVIP Platinum reserved seating',
-      'Exclusive Platinum lounge',
-      'Gourmet dinner experience',
-      'Unlimited premium bar',
-      'Backstage tour',
-      'Nominee meet & greet',
-      'Luxury gift collection',
-      'Instant QR e-ticket',
-      'Digital receipt',
-    ],
-    maxPerOrder: 4,
-  },
-];
+export const TICKET_TIERS: TicketTier[] = [];
 
 // ============== DONATION CAUSES ==============
 
@@ -211,16 +140,8 @@ export interface FAQItem {
 
 export const GALA_FAQS: FAQItem[] = [
   {
-    question: 'Will I receive my ticket immediately?',
-    answer: 'Yes — QR e-ticket instantly after successful payment.',
-  },
-  {
     question: 'Can I donate monthly?',
     answer: 'Yes — choose Monthly continuous donation and select your cause.',
-  },
-  {
-    question: 'Is AGC a cryptocurrency? Can I withdraw it?',
-    answer: 'No — AGC is non-tradeable and used only inside the ecosystem. No withdrawals.',
   },
 ];
 
@@ -229,19 +150,15 @@ export const GALA_FAQS: FAQItem[] = [
 export const AGC_DISCLOSURE = {
   title: 'GFAwzip Wallet Disclosure',
   points: [
-    'AGC is not a tradeable coin.',
-    'The GFAwzip Wallet is a payment channel used only for authorised transactions (tickets, merchandise, donations, sponsorship and membership dues). It holds no voting credits.',
-    'No cash-out. No withdrawals. No ticket payout.',
+    'The GFAwzip Wallet is a payment channel used only for authorised transactions (merchandise, donations, sponsorship and membership dues).',
+    'No cash-out. No withdrawals.',
   ],
 };
 
 // ============== CHECKOUT INFO ==============
 
 export const CHECKOUT_INFO = {
-  ticketDeliverables: [
-    'Receipt',
-    'QR e-ticket (instant)',
-  ],
+  ticketDeliverables: [],
   donationDeliverables: [
     'Receipt/confirmation',
   ],

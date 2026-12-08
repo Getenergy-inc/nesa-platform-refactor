@@ -1,3 +1,5 @@
+import { NO_RECIPIENT_LIST, PUBLICATION_PENDING } from "@/config/programme";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -34,7 +36,7 @@ import {
   type IconSubcategorySlug,
 } from "@/data/iconAward";
 
-const CANONICAL = "https://nesaafrica.lovable.app/awards/africa-education-icon";
+const CANONICAL = `${SITE_ORIGIN}/awards/africa-education-icon`;
 
 const PATHWAY_ICONS: Record<IconSubcategorySlug, typeof ScrollText> = {
   "literary-new-curriculum-advocate": ScrollText,
@@ -45,9 +47,9 @@ const PATHWAY_ICONS: Record<IconSubcategorySlug, typeof ScrollText> = {
 const SELECTION_STEPS = [
   { n: 1, title: "Nomination", body: "Public, peer, and institutional nominations open across all three subcategories." },
   { n: 2, title: "Verification", body: "Nominee Research and Review Corps (NRRC) verifies records, evidence, and longevity of impact." },
-  { n: 3, title: "Classification", body: "Each verified nominee is sorted into one of three classifications." },
+  { n: 3, title: "Classification", body: PUBLICATION_PENDING },
   { n: 4, title: "Jury Review", body: "Independent continental jury evaluates lifetime contribution against rubric." },
-  { n: 5, title: "Shortlist", body: "Final shortlist published for public transparency — no public voting on Icon." },
+  { n: 5, title: "Recognition decision", body: NO_RECIPIENT_LIST },
   { n: 6, title: "Laureate Reveal", body: "Nine laureates honoured at the NESA-Africa 2026 Gala — one per subcategory × classification." },
 ];
 
@@ -87,7 +89,6 @@ export default function AfricaEducationIconPage() {
           titleHighlight="2006–2026"
           subtitle="Recognising the enduring contribution of Africa's Education Enablers. Honouring individuals whose sustained work has helped shape education, opportunity and learning across Africa."
           stats={[
-            { value: total, label: "Verified Nominees" },
             { value: ICON_SUBCATEGORIES.length, label: "Subcategories" },
             { value: ICON_CLASSIFICATIONS.length, label: "Classifications" },
             { value: 9, label: "Final Laureates" },
@@ -295,9 +296,8 @@ export default function AfricaEducationIconPage() {
                   Verified Icons in the Hall
                 </h2>
                 <p className="mt-3 text-white/65">
-                  A glimpse of the {total}+ verified nominees across all pathways. Open the full
-                  Hall to browse by pathway, classification, region, or country.
-                </p>
+                  {NO_RECIPIENT_LIST}
+              </p>
               </div>
               <Button
                 asChild

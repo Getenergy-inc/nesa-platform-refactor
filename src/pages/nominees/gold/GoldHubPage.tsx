@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -16,7 +17,7 @@ const HERO_STATS = [
 ];
 
 export default function GoldHubPage() {
-  const canonical = "https://nesaafrica.lovable.app/nominees/gold-special-recognition";
+  const canonical = `${SITE_ORIGIN}/nominees/gold-special-recognition`;
   const totalNominees = GOLD_CATEGORIES.reduce((sum, c) => sum + c.nominees.length, 0);
 
   return (
@@ -37,7 +38,7 @@ export default function GoldHubPage() {
             "@type": "CollectionPage",
             name: "Influencers Education Impact Award Nominees",
             url: canonical,
-            mainEntity: { "@type": "ItemList", numberOfItems: totalNominees },
+            mainEntity: { "@type": "ItemList",  },
           })}
         </script>
       </Helmet>
@@ -141,9 +142,7 @@ export default function GoldHubPage() {
                     <div className="absolute top-3 left-3 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-charcoal/80 backdrop-blur border border-gold/40">
                       <cat.icon className="w-5 h-5 text-gold" />
                     </div>
-                    <Badge className="absolute top-3 right-3 bg-gold text-charcoal border-0 font-bold text-[10px]">
-                      {cat.nominees.length} Nominees
-                    </Badge>
+
                   </div>
 
                   <div className="p-5">
@@ -156,7 +155,7 @@ export default function GoldHubPage() {
 
                     <div className="flex items-center gap-2 mb-4 text-xs text-ivory/50">
                       <Users className="w-3.5 h-3.5 text-gold/70" />
-                      <span>{cat.nominees.length} nominees · {cat.filters.length - 1} sub-tracks</span>
+
                     </div>
 
                     <div className="flex flex-col sm:flex-row gap-2">
@@ -165,7 +164,7 @@ export default function GoldHubPage() {
                           Explore Nominees <ArrowRight className="w-3.5 h-3.5" />
                         </Button>
                       </Link>
-                      <Link to={`/nominees/gold-special-recognition/${cat.slug}#vote`} className="flex-1">
+                      <Link to={`/nominees/gold-special-recognition/${cat.slug}#nominee-profiles`} className="flex-1">
                         <Button size="sm" variant="outline" className="w-full border-gold/40 text-gold hover:bg-gold/10 gap-1.5">
                           <Vote className="w-3.5 h-3.5" /> Learn More
                         </Button>

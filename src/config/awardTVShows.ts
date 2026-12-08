@@ -69,7 +69,7 @@ export const awardTVShows: AwardTVShow[] = [
     videoUrl: "https://www.youtube.com/embed/nQCXDX_X3rs",
     duration: "3 hours",
     episodes: 20,
-    features: ["NRRC-verified nominees", "Impact stories", "Certificate ceremonies"],
+    features: ["Impact stories", "Certificate ceremonies"],
     socialLinks: sharedSocialLinks,
   },
   {

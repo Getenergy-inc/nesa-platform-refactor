@@ -1,3 +1,4 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -46,7 +47,6 @@ import {
   type FamilyNarrowing,
 } from "@/config/nominate2026/familyNarrowing";
 
-import { supabase } from "@/integrations/supabase/client";
 import { OfficialNominationForm } from "@/components/nominate/OfficialNominationForm";
 import { NominationGuide2026 } from "@/components/nominate/NominationGuide2026";
 import { getMasterAwards, MASTER_COUNTS } from "@/config/awardMaster2026";
@@ -534,42 +534,10 @@ function ProcessDiagram() {
 /* ────────────────────────────────────────────────────────────────────────── */
 
 function ExistingNomineesBand() {
-  const [count, setCount] = useState<number | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const { count: c } = await supabase
-        .from("nominees")
-        .select("id", { count: "exact", head: true });
-      if (!cancelled) setCount(typeof c === "number" ? c : 0);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   return (
     <section className="border-b border-gold/10 py-10">
       <div className="container mx-auto max-w-4xl px-4 text-center">
-        {count === null ? (
-          <p className="text-sm text-foreground/60">Loading verified nominees…</p>
-        ) : count === 0 ? (
-          <p className="text-base text-foreground/80">
-            No nominees have been verified yet for the 2026 cycle —{" "}
-            <Link to="#directory" className="text-gold underline-offset-2 hover:underline">
-              be the first to nominate
-            </Link>
-            .
-          </p>
-        ) : (
-          <p className="text-base text-foreground/80">
-            <span className="font-playfair text-2xl text-gold">{count}</span>{" "}
-            verified nominees across 22 categories.{" "}
-            <Link to="/nominees" className="text-gold underline-offset-2 hover:underline">
-              Browse the directory →
-            </Link>
-          </p>
-        )}
+        <p className="text-base text-foreground/80">{NO_AUTHORISED_RECORDS}</p>
       </div>
     </section>
   );

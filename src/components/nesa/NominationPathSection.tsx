@@ -1,3 +1,5 @@
+import { NO_PUBLIC_VOTING } from "@/config/programme";
+import { OFFICIAL_NOMINATION_FORM_URL } from "@/config/nomination/officialGoogleForm";
 import { Award, Vote, Users, Check, ArrowRight, Shield, Coins } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -21,7 +23,7 @@ export function NominationPathSection() {
         "Long-term Impact",
         "Legacy Recognition"
       ],
-      cta: { label: "Nominate an Icon", href: "/nominate?tier=icon" },
+      cta: { label: "Nominate an Icon", href: OFFICIAL_NOMINATION_FORM_URL },
       secondaryCta: null,
       accentColor: "bg-blue-600",
     },
@@ -37,8 +39,8 @@ export function NominationPathSection() {
         "Explore Recognition during official independent jury review windows",
         "Winners protected by integrity controls"
       ],
-      cta: { label: "Nominate for Voting Categories", href: "/nominate?tier=voting" },
-      secondaryCta: { label: "Learn How Voting Works", href: "/about-agc" },
+      cta: { label: "Open the Official Nomination Form", href: OFFICIAL_NOMINATION_FORM_URL },
+      secondaryCta: { label: "How Recognition Works", href: "/how-it-works" },
       accentColor: "bg-gold",
     },
     {
@@ -52,7 +54,7 @@ export function NominationPathSection() {
         "No public voting",
         "Verification and governance checks"
       ],
-      cta: { label: "Submit Platinum Nomination", href: "/nominate?tier=platinum" },
+      cta: { label: "Submit Platinum Nomination", href: OFFICIAL_NOMINATION_FORM_URL },
       secondaryCta: null,
       accentColor: "bg-slate-500",
     },

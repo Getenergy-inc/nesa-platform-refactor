@@ -1,4 +1,4 @@
-import { Play, Vote, Calendar, Tv, ArrowRight, Radio, Clock, Sparkles } from "lucide-react";
+import { Play, Calendar, Tv, ArrowRight, Radio, Clock, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,6 @@ export function WhatsLiveSection() {
   const events = buildScheduledEvents(currentEdition.displayYear, DEFAULT_SCHEDULE_TEMPLATE);
 
   const nextShow = getNextUpcoming(events.tvShows);
-  const nextVoting = getNextUpcoming(events.votingWindows);
   const nextGala = getNextUpcoming([...events.galas, ...events.legacy]);
 
   const liveCards = [
@@ -43,17 +42,8 @@ export function WhatsLiveSection() {
       borderColor: "border-gold/20 hover:border-gold/40",
     },
     {
-      icon: Vote,
-      label: t("landing.whatsLive.nextVotingWindow"),
-      event: nextVoting,
-      href: "/awards/gold-blue-garnet",
-      gradient: "from-blue-500/20 to-blue-600/10",
-      iconColor: "text-blue-400",
-      borderColor: "border-blue-500/20 hover:border-blue-500/40",
-    },
-    {
       icon: Calendar,
-      label: t("landing.whatsLive.nextGalaEvent"),
+      label: "Online Recognition Programme",
       event: nextGala,
       href: "/media/gala",
       gradient: "from-purple-500/20 to-purple-600/10",
@@ -85,7 +75,7 @@ export function WhatsLiveSection() {
           </Link>
         </div>
 
-        <div className="grid sm:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 gap-4">
           {liveCards.map((card, index) => (
             <motion.div
               key={card.label}

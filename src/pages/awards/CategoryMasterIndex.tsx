@@ -1,3 +1,5 @@
+import { NO_PUBLIC_VOTING } from "@/config/programme";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -50,7 +52,7 @@ import {
 
 type SortKey = "default" | "az" | "za";
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 
 const GROUP_ICON: Record<CategoryGroup, React.ComponentType<{ className?: string }>> = {
   blue_garnet: Trophy,
@@ -86,7 +88,7 @@ const PATHWAY_CARDS: Array<{
     title: "Blue Garnet Awards",
     tagline: "Competitive Excellence Recognition",
     description:
-      "The competitive, voting-enabled track. NRRC eligibility, jury shortlist, then a final jury score.",
+      NO_PUBLIC_VOTING,
     qualifies:
       "NGOs, CSR programs, EduTech, STEM, Media, Creative Arts and State leadership.",
     cta: "Explore Blue Garnet",
@@ -569,7 +571,7 @@ export default function CategoryMasterIndex() {
                   funds visibility, ceremonies and programme delivery.
                 </p>
                 <p className="text-xs text-foreground/55 italic">
-                  Sponsorship does not influence nominations, judging, voting, finalists or winners.
+                  Nomination is free. Sponsorship, donations, endorsements and media participation do not influence recognition decisions.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 md:flex-col md:items-end">

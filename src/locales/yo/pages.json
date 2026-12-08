@@ -17,7 +17,6 @@
         "refer": "Tọ́ka Sí",
         "nominate": "Yàn",
         "vision": "Ìran 2035",
-        "tickets": "Tíkẹ́tì",
         "watch": "Wo"
       }
     },
@@ -49,7 +48,6 @@
       "tagline": "Olùkọ́ rẹ. Olùdásílẹ̀ ilé-ìwé rẹ. Olórí NGO rẹ. Onímọ̀-ìpilẹ̀ṣẹ̀ rẹ.",
       "valueProposition": "Káàkiri Áfríkà àti diaspora, àwọn olùṣe ìyípadà ń yí ẹ̀kọ́ padà nípa agbawi, ìpilẹ̀ṣẹ̀, ìṣètò owó, àwọn ohun amayederun, ìtọ́sọ́nà, ìmọ̀-ẹ̀rọ, ètò ìjọba, iṣẹ́ àdúgbò, àti ipa àjọṣe. NESA-Africa ń pèsè pèpéle fún àwọn ènìyàn láti gbà, ṣe ayẹyẹ, kí wọ́n sì gbé àwọn ènìyàn àti ìdásílẹ̀ tó ń mú ẹ̀kọ́ tẹ̀síwájú káàkiri Áfríkà ga. Yàn olùṣe ìyípadà lónìí kí o sì gba àwọn èérún ìdìbò AGC láti ṣètìlẹ́yìn fún àwọn àyànfẹ́ rẹ nígbà tí ìdìbò bá ṣí.",
       "nominateNow": "Yàn Olùṣe Ìyípadà",
-      "voteWithAGC": "Gba Àwọn Èérún Ìdìbò AGC",
       "watchLive": "Wo Láàyè",
       "trophyCaption": "Ọlá Ẹ̀kọ́ Gíga Jùlọ ní Áfríkà",
       "winnersCaption": "Ayẹyẹ Àwọn Olùṣe Ìyípadà Ẹ̀kọ́",
@@ -64,8 +62,7 @@
       "title": "Àwọn Ìṣẹ̀lẹ̀ àti Ìdìbò Tí Ń Bọ̀",
       "viewCalendar": "Wo Kàlẹ́ndà Kíkún",
       "nextTVShow": "Ètò TV Tí Ń Bọ̀",
-      "nextVotingWindow": "Fèrèsé Ìdìbò Tí Ń Bọ̀",
-      "nextGalaEvent": "Àsè Tí Ń Bọ̀",
+      "nextGalaEvent": "Online Recognition Programme",
       "comingSoon": "Yóò kéde laipẹ"
     },
     "howItWorksVisual": {
@@ -87,39 +84,6 @@
       "agcNote": "Participation happens through nominations and verified evidence during official windows.",
       "learnMore": "Kọ́ Síwájú Nípa Ìlànà"
     },
-    "voteWithAGC": {
-      "badge": "Ìkópa Ọ̀mọ̀wé Tí A Ṣètò",
-      "title": "Ìkópa Afrigold",
-      "titleAccent": "Kírẹ́dítì (AGC)",
-      "description": "Ìkópa rẹ ń fún ọ ní Kírẹ́dítì Afrigold (AGCc) — kírẹ́dítì ìkópa tí a ṣètò láti ṣe àtìlẹ́yìn fún àwọn tí a yàn Wúrà àti Blue Garnet.",
-      "joinTitle": "Darapọ̀ & Kópa",
-      "joinDesc": "Ṣẹ̀dá àkọọ́lẹ̀ rẹ kí o sì kópa nípasẹ̀ ìyàn, ìtọ́kasí àti àwọn iṣẹ́ ojoojúmọ́.",
-      "earnTitle": "Gba Ìlà Ìdìbò",
-      "earnDesc": "Ìkópa rẹ ṣí àwọn ìlà ìdìbò AGC.",
-      "voteTitle": "Dìbò Nígbà Fèrèsé",
-      "voteDesc": "Lo AGC rẹ nígbà fèrèsé ìdìbò ìpìlẹ̀.",
-      "impactTitle": "Ipa Ẹ̀kọ́",
-      "impactDesc": "A kéde àwọn olùborí owó sì ń lọ sí àwọn iṣẹ́ Tún Ilé-ìwé Mi Kọ́ Áfríkà.",
-      "nominationAmount": "+2 AGCc",
-      "nominationLabel": "Ìyàn Tí A Ti Fìdí Rẹ̀ Múlẹ̀",
-      "signInAmount": "+1 AGCc",
-      "signInLabel": "Wọlé Ojoojúmọ́",
-      "firstReferralAmount": "+3 AGC",
-      "firstReferralLabel": "Ìtọ́kasí Àkọ́kọ́",
-      "secondReferralAmount": "+1 AGC",
-      "secondReferralLabel": "Ìtọ́kasí Kejì",
-      "watchTVAmount": "+1 AGCc",
-      "watchTVLabel": "Wo NESA TV",
-      "signupAmount": "+2 AGCc",
-      "signupLabel": "Forúkọsílẹ̀ & Ṣe Ìdánilójú",
-      "conversionNote": "10 AGCc = 1 AGC — AGCc yípadà fúnra rẹ̀ sí AGC. 1 Ìdìbò = 1 AGC.",
-      "goldPoint": "Ìwé-ẹ̀rí Wúrà: ìkópa gbogbo ènìyàn 100%",
-      "blueGarnetPoint": "Blue Garnet: Ìwọ̀n àpapọ̀ onídàájọ́ àti gbogbo ènìyàn",
-      "auditPoint": "Gbogbo ìdìbò tí a kọ sílẹ̀ pẹ̀lú àbùdá ìṣàyẹ̀wò kíkún",
-      "learnAboutAGC": "Kọ́ Nípa AGC",
-      "goToVoting": "Lọ sí Ìdìbò",
-      "disclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
-    },
     "integrity": {
       "badge": "Ìṣàkóso àti Ìmọ́tótó",
       "title": "Ààbò àti Ìmọ́lẹ̀",
@@ -134,12 +98,11 @@
       "sponsorsDesc": "Àwọn alágbàṣe kò lè ní ipa lórí àwọn olùborí.",
       "auditTrail": "Àbùdá Ìṣàyẹ̀wò Kíkún",
       "verifiedCredentials": "Àwọn Ẹ̀rí Tí A Fìdí Rẹ̀ Múlẹ̀",
-      "secureVoting": "Ìdìbò Aláàbò",
-      "agcDisclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
+      "secureVoting": "Independent judging",
+      "agcDisclaimer": "No public voting in 2026."
     },
     "quickActions": {
       "nominate": "Yàn",
-      "vote": "Dìbò",
       "music": "Orin",
       "donate": "Fúnni"
     },
@@ -170,11 +133,9 @@
       "votingBadge": "Ìdìbò Gbogbo Ènìyàn",
       "votingTitle": "Blue Garnet & Wúrà",
       "votingSubtitle": "Ìdíje Ọdọọdún",
-      "votingFeature1": "Gba ìlà ìdìbò nípasẹ̀ ìkópa",
+      "votingFeature1": "No public voting in 2026.",
       "votingFeature2": "Dìbò pẹ̀lú AGC nígbà fèrèsé ìpìlẹ̀",
-      "votingFeature3": "Ìwọ̀n onídàájọ́ + gbogbo ènìyàn (Blue Garnet)",
-      "votingCta": "Yàn fún Ìdìbò",
-      "votingSecondaryCta": "Bí Ìdìbò Ṣe Ń Ṣiṣẹ́",
+      "votingFeature3": "No public voting in 2026.",
       "platinumBadge": "Àyàn Ọ̀jọ̀gbọ́n",
       "platinumTitle": "Ìwé-ẹ̀rí Platinum",
       "platinumSubtitle": "Ìmọ̀ràn Tí Ó Dá Lórí Ẹ̀tọ́",
@@ -248,7 +209,7 @@
       },
       "blueGarnet": {
         "title": "Ẹ̀bùn Blue Garnet",
-        "description": "Ọlá gíga jùlọ — 60% àwọn onídàájọ́, 40% ìdìbò gbogbo ènìyàn. Àwọn olùborí 9 ní Gala."
+        "description": "2026 recognition decisions are in progress. No recipient list has been published."
       }
     },
     "learnMore": "Kọ́ Síwájú",
@@ -350,78 +311,17 @@
       "page": "Ojú-ìwé {{current}} nínú {{total}}"
     }
   },
-  "vote": {
-    "title": "Dìbò fún Ìfẹ́",
-    "description": "Dìbò fún àwọn akíkanjú ẹ̀kọ́ Áfríkà",
-    "votingOpen": "Ìdìbò Ti Ṣí",
-    "votingClosed": "Ìdìbò Ti Pa",
-    "voteNow": "Dìbò Báyìí",
-    "yourVote": "Ìdìbò Rẹ Ṣe Pàtàkì",
-    "meta": {
-      "title": "Dìbò fún Àwọn Tí A Yàn | {{editionName}}",
-      "description": "Dìbò fún àwọn tí ń yí ẹ̀kọ́ padà nínú àwọn ẹ̀bùn {{editionName}}."
-    },
-    "hero": {
-      "badge": "Ìdìbò Gbogbo Ènìyàn",
-      "title": "Dìbò fún Àwọn Akíkanjú",
-      "titleAccent": "Ẹ̀kọ́ Áfríkà",
-      "description": "Ìdìbò rẹ ń ṣe ìrànlọ́wọ́ láti mọ̀ àwọn tí ń yí ẹ̀kọ́ padà ní gbogbo kọ́ntínẹ́ntì."
-    },
-    "filters": {
-      "searchPlaceholder": "Wá àwọn tí a yàn...",
-      "allCategories": "Gbogbo Ẹ̀ka",
-      "allRegions": "Gbogbo Ẹkùn"
-    },
-    "regions": {
-      "westAfrica": "Ìwọ̀ Oòrùn Áfríkà",
-      "eastAfrica": "Ìlà Oòrùn Áfríkà",
-      "southernAfrica": "Gúúsù Áfríkà",
-      "northAfrica": "Àríwá Áfríkà",
-      "centralAfrica": "Àárín Áfríkà"
-    },
-    "stats": {
-      "totalNominees": "Àpapọ̀ Àwọn Tí A Yàn",
-      "categories": "Ẹ̀ka",
-      "totalVotes": "Àpapọ̀ Ìdìbò",
-      "yourVotes": "Ìdìbò Rẹ"
-    },
-    "loading": "Ó ń gbé àwọn tí a yàn karí...",
-    "empty": {
-      "title": "A kò Rí Àwọn Tí A Yàn",
-      "description": "Gbìyànjú láti ṣàtúnṣe àwọn àṣàyàn rẹ.",
-      "noApproved": "Kò sí àwọn tí a fọwọ́ sí fún ìdìbò.",
-      "clearFilters": "Pa Àwọn Àṣàyàn Rẹ́"
-    },
-    "tabs": {
-      "all": "Gbogbo"
-    },
-    "cta": {
-      "title": "Ṣé O Mọ̀ Ẹnìkan Tí Ń Ṣe Ìyàtọ̀?",
-      "description": "Ìyàn ni ìgbésẹ̀ àkọ́kọ́ láti mọ̀ àwọn akíkanjú ẹ̀kọ́.",
-      "nominateButton": "Yan Olùyípadà"
-    },
-    "actions": {
-      "vote": "Dìbò",
-      "voted": "Ti Dìbò",
-      "voting": "Ó ń dìbò...",
-      "loginToVote": "Wọlé láti dìbò",
-      "alreadyVoted": "O ti dìbò fún ẹni tí a yàn yìí tẹ́lẹ̀",
-      "voteClosed": "Ìdìbò ti pa lọ́wọ́lọ́wọ́",
-      "voteSuccess": "A ti kọ ìdìbò sílẹ̀ dáadáa!",
-      "voteFailed": "Ìdìbò kùnà. Gbìyànjú lẹ́ẹ̀kan síi."
-    }
-  },
   "results": {
     "title": "Àwọn Èsì",
-    "winners": "Àwọn Olùborí",
-    "finalists": "Àwọn Tó Dé Ìparí",
+    "winners": "Recognition Recipients",
+    "finalists": "Under review—publication pending.",
     "allResults": "Gbogbo Èsì"
   },
   "media": {
     "title": "Ibùdó Àwọn Mídíà",
     "nesaTV": "NESA Áfríkà TV",
     "webinars": "Àwọn Ẹ̀kọ́ Orí Ayelujara",
-    "gala": "Àsè Ẹ̀bùn",
+    "gala": "Online Recognition Programme",
     "shows": "Àwọn Ètò"
   },
   "contact": {
@@ -560,18 +460,6 @@
         ],
         "cta": "Yàn Aàmì"
       },
-      "voting": {
-        "badge": "Ìdìbò Gbogbo Ènìyàn",
-        "title": "Blue Garnet àti Wúrà",
-        "subtitle": "Ìdíje Ọdọọdún",
-        "features": [
-          "Gba àmì ìdìbò nípasẹ̀ ìkópa",
-          "Dìbò pẹ̀lú AGC nígbà àwọn fèrèsé ìjọba",
-          "Ìwọ̀n adájọ́ + gbogbo ènìyàn"
-        ],
-        "cta": "Yàn fún Ìdìbò",
-        "secondaryCta": "Báwo ni Ó Ṣe Ń Ṣiṣẹ́"
-      },
       "platinum": {
         "badge": "Ìyàn Àwọn Amọ̀ran",
         "title": "Ìwé-Ẹ̀rí Platinum",
@@ -617,8 +505,8 @@
       },
       "voting": {
         "title": "Ìdìbò Gbogbo Ènìyàn",
-        "subtitle": "Fún Àwọn Olùdìbò",
-        "description": "Àwọn àmì ìkópa AGC, fèrèsé ìdìbò Wúrà àti Blue Garnet.",
+        "subtitle": "Independent judging",
+        "description": "No public voting in 2026.",
         "badge": "Ìgbésẹ̀ 4"
       }
     }
@@ -686,7 +574,7 @@
       "africa": "Áfríkà",
       "diaspora": "Àwọn tó ń gbé lóde",
       "icon": "Aàmì",
-      "voting": "Ìdìbò",
+      "voting": "Gold-Blue Garnet",
       "expert": "Amọ̀ran"
     },
     "sortOptions": {

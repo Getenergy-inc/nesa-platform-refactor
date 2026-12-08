@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Building2, ExternalLink, Globe2, Info, Tag } from "lucide-react";
 import { Helmet } from "react-helmet-async";
@@ -47,7 +48,7 @@ export default function ProspectiveOrgPage() {
           name="description"
           content={`${record.name} — NESA-Africa 2026 prospective partner under ${primary.code}. ${primary.title}.`}
         />
-        <link rel="canonical" href={`https://nesaafrica.lovable.app/partners/prospects/${record.slug}`} />
+        <link rel="canonical" href={`${SITE_ORIGIN}/partners/prospects/${record.slug}`} />
       </Helmet>
 
       <Breadcrumbs

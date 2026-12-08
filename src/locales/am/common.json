@@ -33,11 +33,9 @@
   },
   "actions": {
     "nominate": "ይሰይሙ",
-    "vote": "ድምጽ ይስጡ",
     "donate": "ልገሳ ያድርጉ",
     "watchNow": "አሁን ይመልከቱ",
     "learnMore": "ተጨማሪ ይወቁ",
-    "getTickets": "ትኬቶችን ያግኙ",
     "viewDetails": "ዝርዝሮችን ይመልከቱ",
     "submit": "ያስገቡ",
     "cancel": "ይሰርዙ",

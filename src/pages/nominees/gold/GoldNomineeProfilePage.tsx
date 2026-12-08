@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -23,7 +24,7 @@ export default function GoldNomineeProfilePage() {
   const heroImage = media.image ?? nominee.image;
   const ogImage = media.og ?? heroImage;
   const imageAlt = media.alt ?? nominee.name;
-  const canonical = `https://nesaafrica.lovable.app/nominees/gold-special-recognition/${category.slug}/${nominee.slug}`;
+  const canonical = `${SITE_ORIGIN}/nominees/gold-special-recognition/${category.slug}/${nominee.slug}`;
   const related = category.nominees.filter((n) => n.slug !== nominee.slug).slice(0, 3);
   const sameCountry = getGoldCategory(category.slug)?.nominees.filter(
     (n) => n.slug !== nominee.slug && n.country === nominee.country,

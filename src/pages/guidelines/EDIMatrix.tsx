@@ -82,7 +82,7 @@ const BLUE_GARNET_EDI = {
 const PLATINUM_EDI = {
   title: "Platinum — Institutional Leadership",
   subtitle: "6 categories · NRRC verification · No public voting",
-  description: "Recognition-only track for institutional and governance contributions. Evaluated by the Nomination Review Committee (NRRC) against verified contribution thresholds.",
+  description: "Recognition-only track for institutional and governance contributions. Evaluated by the Nominee Research Corps against verified contribution thresholds.",
   thresholds: {
     core: { count: 7, renominations: 100 },
     standard: { count: 10, renominations: 200 },

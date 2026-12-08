@@ -422,7 +422,7 @@ export const CANONICAL_TIERS: RecognitionTier[] = [
   {
     key: "icon",
     name: "Africa Education Icon Award",
-    positioning: "Competitive, judge-reviewed lifetime achievement recognition. Nine Laureates per cycle, drawn from 27 Grand Jury finalists across three lifetime pathways and three classifications. Rolling 20-year window; can be won only once in a lifetime.",
+    positioning: "Lifetime recognition for Education Enablers.",
     forms: "1 (3 pathways × 3 classifications)",
     governancePath: "NRRC → EDI → Judges → Grand Jury → Governance",
     flagship: true,

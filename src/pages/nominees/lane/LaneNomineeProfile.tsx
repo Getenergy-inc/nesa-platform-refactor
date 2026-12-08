@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 /**
  * LaneNomineeProfile — shared extended nominee profile for the award lanes.
  * Route: /nominees/lane/:lane/:slug
@@ -32,7 +33,7 @@ import { LaneNomineeCard } from "./LaneGalleryPage";
 import { NomineeProfileGovernance } from "@/components/nominees/NomineeProfileGovernance";
 import { PUBLIC_ACTIONS_2026 } from "@/config/publicActions2026";
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 
 function extractYouTubeId(url?: string | null): string | undefined {
   if (!url) return undefined;
@@ -163,9 +164,7 @@ export default function LaneNomineeProfile() {
                     <Trophy className="h-4 w-4 text-gold/70" /> {lane.tier}
                   </p>
                   {profile.nrc_verified && (
-                    <Badge className="border-0 bg-gold/15 text-gold">
-                      <ShieldCheck className="mr-1 h-3 w-3" /> NRRC verified
-                    </Badge>
+                    null
                   )}
                   {profile.website && (
                     <a

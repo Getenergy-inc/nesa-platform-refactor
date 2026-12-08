@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -26,7 +27,7 @@ import { NomineeAvatar } from "@/components/nominees/NomineeAvatar";
 import { AwardResearchContext } from "@/components/awards/AwardResearchContext";
 import { CATEGORY_TO_REGISTRY } from "@/config/recognition/categoryAlias";
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 const BRAND_TAGLINE = BRAND.programmeTagline;
 
 interface Nominee {

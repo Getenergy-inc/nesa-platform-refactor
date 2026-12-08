@@ -26,13 +26,6 @@ const campaigns: Campaign[] = [
     badge: "Platinum",
   },
   {
-    name: "Gold Certificate Voting",
-    startDate: new Date("2026-08-15"),
-    endDate: new Date("2026-09-15"),
-    color: "bg-gold",
-    badge: "Gold",
-  },
-  {
     name: "Blue Garnet Review",
     startDate: new Date("2026-09-16"),
     endDate: new Date(PROGRAMME_END_DATE),

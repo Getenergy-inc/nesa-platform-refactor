@@ -1,3 +1,4 @@
+import { NO_RECIPIENT_LIST, NO_PUBLIC_VOTING } from "@/config/programme";
 // Shared premium award-page section library.
 // Visual standard: Africa Education Icon Award 2006–2026 (/awards/africa-education-icon).
 // Used by every Tier / Pillar / Category page so the system feels unified.
@@ -667,7 +668,7 @@ export function SubcategoryPathways({
 
               {s.voteSplit && (
                 <p className="mt-2 text-[11px] text-white/55">
-                  <span className="text-white/75">{s.voteSplit}</span>
+                  <span className="text-white/75">{NO_PUBLIC_VOTING}</span>
                 </p>
               )}
 
@@ -724,7 +725,7 @@ const DEFAULT_STEPS = [
   { icon: FileCheck, title: "Nominate", body: "Submit a nomination through the official form." },
   { icon: ShieldCheck, title: "Evidence Review", body: "NRRC verifies records, references, and supporting evidence." },
   { icon: CheckCircle2, title: "Category Verification", body: "Nominee is classified, sorted, and confirmed against eligibility." },
-  { icon: Eye, title: "Shortlist / Hall of Fame", body: "Verified nominees appear in the public Hall of Fame preview." },
+  { icon: Eye, title: "Recognition Recipients", body: NO_RECIPIENT_LIST },
   { icon: Gavel, title: "Jury & Public Participation", body: "Where applicable, jury reviews and public participation contribute to the outcome." },
   { icon: Trophy, title: "Recognition", body: "Honourees receive certificates, awards, or continental laureate status." },
 ];

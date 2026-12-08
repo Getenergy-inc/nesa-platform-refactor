@@ -17,7 +17,6 @@
         "refer": "Rejelea",
         "nominate": "Pendekeza",
         "vision": "Maono 2035",
-        "tickets": "Tiketi",
         "watch": "Tazama"
       }
     },
@@ -49,7 +48,6 @@
       "tagline": "Mshauri wako. Mwanzilishi wa shule yako. Kiongozi wa NGO yako. Mvumbuzi wako.",
       "valueProposition": "Kote Afrika na diaspora, wabadilishaji wanabadilisha elimu kupitia utetezi, uvumbuzi, ufadhili, miundombinu, ushauri, teknolojia, sera, hatua za jamii na athari za kijamii. NESA-Africa inawapa umma jukwaa la kutambua, kusherehekea na kuinua watu na taasisi zinazoendeleza elimu kote Afrika. Pendekeza mbadilishaji leo na upate pointi za kupiga kura za AGC kuwasaidia wapendekezwa wako pendwa wakati upigaji kura utafunguliwa.",
       "nominateNow": "Pendekeza Mbadilishaji",
-      "voteWithAGC": "Pata Pointi za Kura za AGC",
       "watchLive": "Tazama Moja kwa Moja",
       "trophyCaption": "Heshima ya Juu Zaidi ya Elimu Afrika",
       "winnersCaption": "Kusherehekea Wabadilishaji wa Elimu",
@@ -64,8 +62,7 @@
       "title": "Matukio na Kura Zijazo",
       "viewCalendar": "Tazama Kalenda Kamili",
       "nextTVShow": "Kipindi cha TV Kijacho",
-      "nextVotingWindow": "Dirisha la Kura Lijalo",
-      "nextGalaEvent": "Sherehe Ijayo",
+      "nextGalaEvent": "Online Recognition Programme",
       "comingSoon": "Itatangazwa hivi karibuni"
     },
     "howItWorksVisual": {
@@ -87,39 +84,6 @@
       "agcNote": "Participation happens through nominations and verified evidence during official windows.",
       "learnMore": "Jifunze Zaidi Kuhusu Mchakato"
     },
-    "voteWithAGC": {
-      "badge": "Ushiriki wa Kiraia Uliopangwa",
-      "title": "Ushiriki wa Afrigold",
-      "titleAccent": "Mkopo (AGC)",
-      "description": "Ushiriki wako unakupa Mikopo ya Afrigold (AGCc) — mikopo iliyopangwa ya ushiriki kusaidia watahiniwa wa Dhahabu na Blue Garnet.",
-      "joinTitle": "Jiunge na Shiriki",
-      "joinDesc": "Unda akaunti yako na shiriki kupitia mapendekezo, rufaa na shughuli za kila siku.",
-      "earnTitle": "Pata Pointi za Kura",
-      "earnDesc": "Ushiriki wako unafungua pointi za kura AGC.",
-      "voteTitle": "Pigia Kura Wakati wa Madirisha",
-      "voteDesc": "Tumia AGC yako wakati wa madirisha rasmi ya kura.",
-      "impactTitle": "Athari ya Kielimu",
-      "impactDesc": "Washindi wanatangazwa na fedha zinaenda kwa miradi ya Jenga Upya Shule Yangu Afrika.",
-      "nominationAmount": "+2 AGCc",
-      "nominationLabel": "Pendekezo Lililothibitishwa",
-      "signInAmount": "+1 AGCc",
-      "signInLabel": "Kuingia Kila Siku",
-      "firstReferralAmount": "+3 AGC",
-      "firstReferralLabel": "Rufaa ya Kwanza",
-      "secondReferralAmount": "+1 AGC",
-      "secondReferralLabel": "Rufaa ya Pili",
-      "watchTVAmount": "+1 AGCc",
-      "watchTVLabel": "Tazama NESA TV",
-      "signupAmount": "+2 AGCc",
-      "signupLabel": "Jiandikishe na Thibitisha",
-      "conversionNote": "10 AGCc = 1 AGC — AGCc inabadilika moja kwa moja kuwa AGC. 1 Kura = 1 AGC.",
-      "goldPoint": "Cheti cha Dhahabu: ushiriki wa umma 100%",
-      "blueGarnetPoint": "Blue Garnet: Uzito wa pamoja wa jaji na umma",
-      "auditPoint": "Kura zote zinarekodiwa na ukaguzi kamili",
-      "learnAboutAGC": "Jifunze Kuhusu AGC",
-      "goToVoting": "Nenda Kupiga Kura",
-      "disclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
-    },
     "integrity": {
       "badge": "Utawala na Uadilifu",
       "title": "Kinga na Uwazi",
@@ -134,12 +98,11 @@
       "sponsorsDesc": "Wadhamini hawawezi kushawishi washindi.",
       "auditTrail": "Ukaguzi Kamili",
       "verifiedCredentials": "Vyeti Vilivyothibitishwa",
-      "secureVoting": "Kura Salama",
-      "agcDisclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
+      "secureVoting": "Independent judging",
+      "agcDisclaimer": "No public voting in 2026."
     },
     "quickActions": {
       "nominate": "Pendekeza",
-      "vote": "Pigia Kura",
       "music": "Muziki",
       "donate": "Changia"
     },
@@ -170,11 +133,9 @@
       "votingBadge": "Kura ya Umma",
       "votingTitle": "Blue Garnet na Dhahabu",
       "votingSubtitle": "Mashindano ya Kila Mwaka",
-      "votingFeature1": "Pata pointi za kura kupitia ushiriki",
+      "votingFeature1": "No public voting in 2026.",
       "votingFeature2": "Piga kura kwa AGC wakati wa madirisha rasmi",
-      "votingFeature3": "Uzito wa jaji + umma (Blue Garnet)",
-      "votingCta": "Pendekeza kwa Kura",
-      "votingSecondaryCta": "Jinsi Kura Inavyofanya Kazi",
+      "votingFeature3": "No public voting in 2026.",
       "platinumBadge": "Uchaguzi wa Wataalam",
       "platinumTitle": "Cheti cha Platinum",
       "platinumSubtitle": "Utambuzi wa Ustahiki",
@@ -248,7 +209,7 @@
       },
       "blueGarnet": {
         "title": "Tuzo ya Blue Garnet",
-        "description": "Heshima ya juu zaidi — 60% jaji, 40% kura ya umma. Washindi 9 kwenye Gala."
+        "description": "2026 recognition decisions are in progress. No recipient list has been published."
       }
     },
     "learnMore": "Jifunze Zaidi",
@@ -350,78 +311,17 @@
       "page": "Ukurasa {{current}} wa {{total}}"
     }
   },
-  "vote": {
-    "title": "Pigia Kura Ubora",
-    "description": "Pigia kura mashujaa wa elimu wa Afrika",
-    "votingOpen": "Kura Imefunguliwa",
-    "votingClosed": "Kura Imefungwa",
-    "voteNow": "Pigia Kura Sasa",
-    "yourVote": "Kura Yako Inajalisha",
-    "meta": {
-      "title": "Pigia Kura Waliopendekezwa | {{editionName}}",
-      "description": "Pigia kura wabadilishaji wa elimu katika tuzo za {{editionName}}."
-    },
-    "hero": {
-      "badge": "Kura ya Umma",
-      "title": "Pigia Kura Mashujaa wa",
-      "titleAccent": "Elimu wa Afrika",
-      "description": "Kura yako inasaidia kutambua wanaobadilisha elimu kote barani."
-    },
-    "filters": {
-      "searchPlaceholder": "Tafuta waliopendekezwa...",
-      "allCategories": "Makundi Yote",
-      "allRegions": "Mikoa Yote"
-    },
-    "regions": {
-      "westAfrica": "Afrika Magharibi",
-      "eastAfrica": "Afrika Mashariki",
-      "southernAfrica": "Kusini mwa Afrika",
-      "northAfrica": "Afrika Kaskazini",
-      "centralAfrica": "Afrika ya Kati"
-    },
-    "stats": {
-      "totalNominees": "Jumla ya Waliopendekezwa",
-      "categories": "Makundi",
-      "totalVotes": "Jumla ya Kura",
-      "yourVotes": "Kura Zako"
-    },
-    "loading": "Inapakia waliopendekezwa...",
-    "empty": {
-      "title": "Hakuna Waliopendekezwa Waliopatikana",
-      "description": "Jaribu kurekebisha vichujio vyako.",
-      "noApproved": "Hakuna waliopendekezwa walioidhinishwa kwa kura.",
-      "clearFilters": "Futa Vichujio"
-    },
-    "tabs": {
-      "all": "Wote"
-    },
-    "cta": {
-      "title": "Unajua Mtu Anayefanya Tofauti?",
-      "description": "Mapendekezo ni hatua ya kwanza ya kutambua mashujaa wa elimu.",
-      "nominateButton": "Pendekeza Mbadilishaji"
-    },
-    "actions": {
-      "vote": "Pigia Kura",
-      "voted": "Umepigia Kura",
-      "voting": "Inapigia kura...",
-      "loginToVote": "Ingia ili kupiga kura",
-      "alreadyVoted": "Tayari umempigia kura mpendekezwa huyu",
-      "voteClosed": "Kura imefungwa kwa sasa",
-      "voteSuccess": "Kura imerekodiwa kwa mafanikio!",
-      "voteFailed": "Kura imeshindwa. Jaribu tena."
-    }
-  },
   "results": {
     "title": "Matokeo",
-    "winners": "Washindi",
-    "finalists": "Waliofika Fainali",
+    "winners": "Recognition Recipients",
+    "finalists": "Under review—publication pending.",
     "allResults": "Matokeo Yote"
   },
   "media": {
     "title": "Kituo cha Vyombo vya Habari",
     "nesaTV": "NESA Afrika TV",
     "webinars": "Webina",
-    "gala": "Sherehe ya Tuzo",
+    "gala": "Online Recognition Programme",
     "shows": "Vipindi"
   },
   "contact": {
@@ -560,18 +460,6 @@
         ],
         "cta": "Teua Ikoni"
       },
-      "voting": {
-        "badge": "Kura ya Umma",
-        "title": "Blue Garnet na Dhahabu",
-        "subtitle": "Mashindano ya Kila Mwaka",
-        "features": [
-          "Pata pointi za kupiga kura kupitia kushiriki",
-          "Piga kura kwa AGC wakati wa madirisha rasmi",
-          "Uzani wa jopo + umma"
-        ],
-        "cta": "Teua kwa Kupiga Kura",
-        "secondaryCta": "Jinsi Inavyofanya Kazi"
-      },
       "platinum": {
         "badge": "Uchaguzi wa Wataalamu",
         "title": "Cheti cha Platinamu",
@@ -617,8 +505,8 @@
       },
       "voting": {
         "title": "Kura ya Umma",
-        "subtitle": "Kwa Wapiga Kura",
-        "description": "Pointi za ushiriki wa AGC, madirisha ya kura ya Dhahabu na Blue Garnet.",
+        "subtitle": "Independent judging",
+        "description": "No public voting in 2026.",
         "badge": "Hatua ya 4"
       }
     }
@@ -686,7 +574,7 @@
       "africa": "Afrika",
       "diaspora": "Diaspora",
       "icon": "Ikoni",
-      "voting": "Kura",
+      "voting": "Gold-Blue Garnet",
       "expert": "Mtaalamu"
     },
     "sortOptions": {

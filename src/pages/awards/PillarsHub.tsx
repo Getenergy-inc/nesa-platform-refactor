@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // /awards/pillars — overview of the 7 NESA-Africa recognition pillars.
 
 import { Link } from "react-router-dom";
@@ -9,7 +10,7 @@ import { PILLARS } from "@/data/pillars";
 import { PillarFooterNote } from "@/components/awards/pillars/PillarFooterNote";
 import { trackEvent } from "@/lib/analytics";
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 
 export default function PillarsHub() {
   return (

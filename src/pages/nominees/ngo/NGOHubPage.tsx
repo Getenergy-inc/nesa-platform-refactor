@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
@@ -14,7 +15,7 @@ import {
   getNGOsByRegion,
 } from "@/data/ngoEducationAfrica";
 
-const URL = "https://nesaafrica.lovable.app/nominees/best-ngo-contribution-to-education";
+const URL = `${SITE_ORIGIN}/nominees/best-ngo-contribution-to-education`;
 
 export default function NGOHubPage() {
   const stats = getNGOStats();
@@ -65,10 +66,8 @@ export default function NGOHubPage() {
             {/* Stats */}
             <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { label: "Total NGOs", value: stats.total, icon: Users },
                 { label: "Regions", value: 5, icon: MapPin },
                 { label: "Impact Pillars", value: 3, icon: Sparkles },
-                { label: "Verified", value: stats.verified, icon: ShieldCheck },
               ].map((s) => (
                 <Card key={s.label} className="border-gold/10 bg-white/5 p-5">
                   <s.icon className="mb-2 h-5 w-5 text-gold" />
@@ -139,7 +138,7 @@ export default function NGOHubPage() {
         {/* Featured */}
         <section className="container mx-auto px-4 py-16">
           <h2 className="font-serif text-3xl font-bold text-white mb-2">Featured Verified NGOs</h2>
-          <p className="text-white/60 mb-8">Pre-verified from the NESA-Africa nominee register.</p>
+          <p className="text-white/60 mb-8">Nominee Profiles and Review Status.</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {featured.map((n) => (
               <NGOCardMini key={n.id} nominee={n} />

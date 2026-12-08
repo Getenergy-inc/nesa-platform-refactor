@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState, useEffect } from "react";
 import { getMasterNomineeBySlug, type MasterNominee } from "@/lib/nomineeMasterData";
 import { enrichNomineeGeography, standardiseCountry } from "@/lib/directory/nomineeEnrichment";
@@ -330,7 +331,7 @@ export default function NomineeProfile() {
       <Helmet>
         <title>{`${nominee.name} | NESA-Africa Nominee`}</title>
         <meta name="description" content={`${nominee.name} – Nominated for ${nominee.awardTitle} in ${nominee.subcategoryTitle}. Explore their impact on African education.`} />
-        <link rel="canonical" href={`https://nesaafrica.lovable.app/nominees/${encodeURIComponent(nominee.slug)}`} />
+        <link rel="canonical" href={`${SITE_ORIGIN}/nominees/${encodeURIComponent(nominee.slug)}`} />
         <meta property="og:title" content={`${nominee.name} | NESA-Africa Nominee`} />
         <meta property="og:description" content={`Nominated for ${nominee.awardTitle}. Discover their education impact.`} />
         <meta property="og:type" content="profile" />
@@ -342,7 +343,7 @@ export default function NomineeProfile() {
             "@type": isOrganization(nominee.name) ? "Organization" : "Person",
             name: nominee.name,
             description: nominee.achievement || `Nominee for ${nominee.awardTitle}`,
-            url: `https://nesaafrica.lovable.app/nominees/${encodeURIComponent(nominee.slug)}`,
+            url: `${SITE_ORIGIN}/nominees/${encodeURIComponent(nominee.slug)}`,
             image: resolved.imageUrl || undefined,
             address: nominee.country ? { "@type": "PostalAddress", addressCountry: nominee.country } : undefined,
             award: nominee.awardTitle,
@@ -421,16 +422,6 @@ export default function NomineeProfile() {
                 <div className="flex flex-wrap gap-2">
                   <Badge className="bg-gold/15 text-gold border-0 font-medium">{pathway}</Badge>
                   <Badge variant="outline" className="border-emerald-500/20 text-emerald-400">Existing Nominee</Badge>
-                  {blueGarnet && (
-                    <Badge className="bg-blue-600/20 text-blue-400 border-0">
-                      <ThumbsUp className="w-3 h-3 mr-1" />Voting Open
-                    </Badge>
-                  )}
-                  {renominationCount > 0 && (
-                    <Badge variant="outline" className="border-gold/20 text-gold/70">
-                      <RotateCcw className="w-3 h-3 mr-1" />{renominationCount} Re-nomination{renominationCount > 1 ? "s" : ""}
-                    </Badge>
-                  )}
                 </div>
 
                 {/* Quick Achievement */}

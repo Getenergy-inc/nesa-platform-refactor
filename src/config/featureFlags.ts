@@ -1,3 +1,5 @@
+import { PROGRAMME } from "@/config/programme";
+
 // NESA-Africa 2026 Feature Flags
 // Central switchboard for gating features during the 60→38 page refactor.
 //
@@ -8,11 +10,9 @@
 /**
  * Public award voting for the 2026 season.
  *
- * 2026 policy: NO public award voting. All /vote* routes redirect to the
- * Recognition hub, MainNav omits Vote CTAs, and voting components archived
- * (not deleted) for potential post-2026 seasons.
+ * 2026 policy: no public award voting.
  */
-export const PUBLIC_AWARD_VOTING = false;
+export const PUBLIC_AWARD_VOTING = PROGRAMME.publicVoting;
 
 /**
  * Redirect target for archived voting routes while PUBLIC_AWARD_VOTING is off.

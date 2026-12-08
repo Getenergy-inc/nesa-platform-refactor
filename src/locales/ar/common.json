@@ -33,11 +33,9 @@
   },
   "actions": {
     "nominate": "ترشيح",
-    "vote": "تصويت",
     "donate": "تبرع",
     "watchNow": "شاهد الآن",
     "learnMore": "اعرف المزيد",
-    "getTickets": "احصل على تذاكر",
     "viewDetails": "عرض التفاصيل",
     "submit": "إرسال",
     "cancel": "إلغاء",

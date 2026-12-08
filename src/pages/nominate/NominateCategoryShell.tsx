@@ -1,3 +1,5 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
+import { PROGRAMME } from "@/config/programme";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
@@ -177,7 +179,7 @@ export default function NominateCategoryShell({ fixedTier, fixedCategory }: Prop
                 title={judged ? "Independently judged" : "Non-competitive"}
                 body={
                   judged
-                    ? "Verified dossiers advance to 27 independent judges and the Grand Jury before Governance ratification."
+                    ? `${PROGRAMME.independentJudges} independent judges`
                     : "No judges, no public voting, no ranking. Multiple nominees may be recognised."
                 }
               />
@@ -366,13 +368,13 @@ export default function NominateCategoryShell({ fixedTier, fixedCategory }: Prop
           <SectionHeading
             index={6}
             title="Existing nominees"
-            subtitle="Verified nominees in this category, once accepted by the Nominee Research and Review Corps."
+            subtitle="Nominee Profiles and Review Status"
           />
           <div className="rounded-2xl border border-gold/25 bg-[#15181f] p-10 text-center">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 text-gold">
               <Bird className="h-6 w-6" />
             </div>
-            <h3 className="font-playfair text-xl text-gold">No Verified Nominees Yet</h3>
+            <h3 className="font-playfair text-xl text-gold">{NO_AUTHORISED_RECORDS}</h3>
             <p className="mx-auto mt-2 max-w-md text-sm text-foreground/70">
               This category is newly open for nominations. Once nominees are accepted and verified
               by the Nominee Research and Review Corps, their profiles will appear here.

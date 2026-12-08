@@ -17,7 +17,6 @@
         "refer": "إحالة",
         "nominate": "ترشيح",
         "vision": "رؤية 2035",
-        "tickets": "التذاكر",
         "watch": "مشاهدة"
       }
     },
@@ -49,7 +48,6 @@
       "tagline": "معلمك. مؤسس مدرستك. قائد منظمتك غير الربحية. مبتكرك.",
       "valueProposition": "في جميع أنحاء أفريقيا والشتات، يُحدث صُنّاع التغيير تحولًا في التعليم من خلال المناصرة والابتكار والتمويل والبنية التحتية والإرشاد والتكنولوجيا والسياسات والعمل المجتمعي والأثر الاجتماعي. تُتيح نيسا-أفريقيا للجمهور منصةً للاعتراف بالأشخاص والمؤسسات الذين يُطوّرون التعليم في أفريقيا والاحتفاء بهم وتعزيز صوتهم. رشّح صانع تغيير اليوم واكسب نقاط تصويت AGC لدعم مرشحيك المفضلين عند فتح باب التصويت.",
       "nominateNow": "رشّح صانع تغيير",
-      "voteWithAGC": "اكسب نقاط تصويت AGC",
       "watchLive": "شاهد مباشرة",
       "trophyCaption": "أعلى تكريم تعليمي في أفريقيا",
       "winnersCaption": "الاحتفاء بصُنّاع التغيير في التعليم",
@@ -64,8 +62,7 @@
       "title": "الأحداث والتصويت القادمة",
       "viewCalendar": "عرض التقويم الكامل",
       "nextTVShow": "البرنامج التلفزيوني التالي",
-      "nextVotingWindow": "نافذة التصويت التالية",
-      "nextGalaEvent": "الحفل التالي",
+      "nextGalaEvent": "Online Recognition Programme",
       "comingSoon": "سيُعلن لاحقًا"
     },
     "howItWorksVisual": {
@@ -87,39 +84,6 @@
       "agcNote": "Participation happens through nominations and verified evidence during official windows.",
       "learnMore": "تعرف على المزيد حول العملية"
     },
-    "voteWithAGC": {
-      "badge": "مشاركة مدنية منظمة",
-      "title": "مشاركة أفريجولد",
-      "titleAccent": "كريدت (AGC)",
-      "description": "مشاركتك تكسبك رصيد أفريجولد (AGCc) — أرصدة مشاركة منظمة لدعم مرشحي الذهب وبلو جارنت.",
-      "joinTitle": "انضم وشارك",
-      "joinDesc": "أنشئ حسابك وشارك من خلال الترشيحات والإحالات والأنشطة اليومية.",
-      "earnTitle": "اكسب نقاط التصويت",
-      "earnDesc": "مشاركتك تفتح نقاط تصويت AGC — أرصدة منظمة للمشاركة العامة.",
-      "voteTitle": "صوت خلال النوافذ",
-      "voteDesc": "استخدم AGC الخاص بك خلال نوافذ التصويت الرسمية لدعم مرشحي الذهب وبلو جارنت.",
-      "impactTitle": "التأثير التعليمي",
-      "impactDesc": "يتم الإعلان عن الفائزين وتتدفق أموال الإرث إلى مشاريع إعادة بناء مدرستي أفريقيا.",
-      "nominationAmount": "+2 AGCc",
-      "nominationLabel": "ترشيح موثق",
-      "signInAmount": "+1 AGCc",
-      "signInLabel": "تسجيل دخول يومي",
-      "firstReferralAmount": "+3 AGC",
-      "firstReferralLabel": "الإحالة الأولى",
-      "secondReferralAmount": "+1 AGC",
-      "secondReferralLabel": "الإحالة الثانية",
-      "watchTVAmount": "+1 AGCc",
-      "watchTVLabel": "شاهد NESA TV",
-      "signupAmount": "+2 AGCc",
-      "signupLabel": "التسجيل والتحقق",
-      "conversionNote": "10 AGCc = 1 AGC — يتم تحويل AGCc تلقائيًا إلى AGC للتصويت. 1 صوت = 1 AGC.",
-      "goldPoint": "شهادة الذهب: 100% مشاركة عامة",
-      "blueGarnetPoint": "بلو جارنت: ترجيح مشترك للجنة والعامة",
-      "auditPoint": "جميع الأصوات مسجلة مع مسار تدقيق كامل",
-      "learnAboutAGC": "تعرف على AGC",
-      "goToVoting": "اذهب إلى التصويت",
-      "disclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
-    },
     "integrity": {
       "badge": "الحوكمة والنزاهة",
       "title": "جدران الحماية والشفافية",
@@ -134,12 +98,11 @@
       "sponsorsDesc": "لا يمكن للرعاة والمؤيدين التأثير على الفائزين.",
       "auditTrail": "مسار تدقيق كامل",
       "verifiedCredentials": "أوراق اعتماد موثقة",
-      "secureVoting": "تصويت آمن",
-      "agcDisclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
+      "secureVoting": "Independent judging",
+      "agcDisclaimer": "No public voting in 2026."
     },
     "quickActions": {
       "nominate": "رشح",
-      "vote": "صوت",
       "music": "موسيقى",
       "donate": "تبرع"
     },
@@ -170,11 +133,9 @@
       "votingBadge": "التصويت العام",
       "votingTitle": "بلو جارنت والذهب",
       "votingSubtitle": "مسابقة سنوية",
-      "votingFeature1": "اكسب نقاط التصويت من خلال المشاركة",
+      "votingFeature1": "No public voting in 2026.",
       "votingFeature2": "صوت بـ AGC خلال النوافذ الرسمية",
-      "votingFeature3": "ترجيح لجنة + عام (بلو جارنت)",
-      "votingCta": "رشح للتصويت",
-      "votingSecondaryCta": "كيف يعمل التصويت",
+      "votingFeature3": "No public voting in 2026.",
       "platinumBadge": "اختيار الخبراء",
       "platinumTitle": "شهادة البلاتين",
       "platinumSubtitle": "تقدير قائم على الجدارة",
@@ -248,7 +209,7 @@
       },
       "blueGarnet": {
         "title": "جائزة الجارنت الأزرق",
-        "description": "أعلى تكريم — 60% لجنة تحكيم، 40% تصويت عام. 9 فائزين يُعلن عنهم في الحفل."
+        "description": "2026 recognition decisions are in progress. No recipient list has been published."
       }
     },
     "learnMore": "اعرف المزيد",
@@ -350,78 +311,17 @@
       "page": "صفحة {{current}} من {{total}}"
     }
   },
-  "vote": {
-    "title": "صوت للتميز",
-    "description": "أدلِ بصوتك لأبطال التعليم في أفريقيا",
-    "votingOpen": "التصويت مفتوح",
-    "votingClosed": "التصويت مغلق",
-    "voteNow": "صوت الآن",
-    "yourVote": "صوتك مهم",
-    "meta": {
-      "title": "صوت للمرشحين | {{editionName}}",
-      "description": "أدلِ بصوتك لصانعي التغيير التعليمي المتميزين في جوائز {{editionName}}."
-    },
-    "hero": {
-      "badge": "التصويت العام",
-      "title": "صوت لأبطال",
-      "titleAccent": "التعليم في أفريقيا",
-      "description": "يساعد صوتك في التعرف على الأفراد والمنظمات المتميزة التي تحول التعليم عبر القارة والاحتفاء بها."
-    },
-    "filters": {
-      "searchPlaceholder": "ابحث عن المرشحين...",
-      "allCategories": "جميع الفئات",
-      "allRegions": "جميع المناطق"
-    },
-    "regions": {
-      "westAfrica": "غرب أفريقيا",
-      "eastAfrica": "شرق أفريقيا",
-      "southernAfrica": "جنوب أفريقيا",
-      "northAfrica": "شمال أفريقيا",
-      "centralAfrica": "وسط أفريقيا"
-    },
-    "stats": {
-      "totalNominees": "إجمالي المرشحين",
-      "categories": "الفئات",
-      "totalVotes": "إجمالي الأصوات",
-      "yourVotes": "أصواتك"
-    },
-    "loading": "جاري تحميل المرشحين...",
-    "empty": {
-      "title": "لم يتم العثور على مرشحين",
-      "description": "حاول تعديل المرشحات لرؤية المزيد من النتائج.",
-      "noApproved": "لا يوجد مرشحون معتمدون متاحون للتصويت حاليًا.",
-      "clearFilters": "مسح المرشحات"
-    },
-    "tabs": {
-      "all": "الكل"
-    },
-    "cta": {
-      "title": "هل تعرف شخصًا يصنع فرقًا؟",
-      "description": "الترشيحات هي الخطوة الأولى للتعرف على صانعي التغيير في التعليم في أفريقيا.",
-      "nominateButton": "رشح صانع تغيير"
-    },
-    "actions": {
-      "vote": "صوت",
-      "voted": "تم التصويت",
-      "voting": "جاري التصويت...",
-      "loginToVote": "يرجى تسجيل الدخول للتصويت",
-      "alreadyVoted": "لقد صوتت بالفعل لهذا المرشح",
-      "voteClosed": "التصويت مغلق حاليًا",
-      "voteSuccess": "تم التصويت بنجاح!",
-      "voteFailed": "فشل التصويت. يرجى المحاولة مرة أخرى."
-    }
-  },
   "results": {
     "title": "النتائج",
-    "winners": "الفائزون",
-    "finalists": "المتأهلون للنهائيات",
+    "winners": "Recognition Recipients",
+    "finalists": "Under review—publication pending.",
     "allResults": "جميع النتائج"
   },
   "media": {
     "title": "مركز الإعلام",
     "nesaTV": "NESA أفريقيا TV",
     "webinars": "الندوات عبر الإنترنت",
-    "gala": "حفل الجوائز",
+    "gala": "Online Recognition Programme",
     "shows": "العروض"
   },
   "contact": {
@@ -560,18 +460,6 @@
         ],
         "cta": "رشح أيقونة"
       },
-      "voting": {
-        "badge": "تصويت عام",
-        "title": "بلو غارنيت والذهبية",
-        "subtitle": "مسابقة سنوية",
-        "features": [
-          "اكسب نقاط تصويت من خلال المشاركة",
-          "صوت باستخدام AGC خلال النوافذ الرسمية",
-          "ترجيح لجنة التحكيم + العام"
-        ],
-        "cta": "رشح للتصويت",
-        "secondaryCta": "كيف يعمل التصويت"
-      },
       "platinum": {
         "badge": "اختيار الخبراء",
         "title": "شهادة البلاتين",
@@ -617,8 +505,8 @@
       },
       "voting": {
         "title": "التصويت العام",
-        "subtitle": "للناخبين",
-        "description": "نقاط مشاركة AGC ونوافذ تصويت الذهبية والبلو غارنيت.",
+        "subtitle": "Independent judging",
+        "description": "No public voting in 2026.",
         "badge": "الخطوة 4"
       }
     }
@@ -686,7 +574,7 @@
       "africa": "أفريقيا",
       "diaspora": "الشتات",
       "icon": "أيقونة",
-      "voting": "تصويت",
+      "voting": "Gold-Blue Garnet",
       "expert": "خبير"
     },
     "sortOptions": {

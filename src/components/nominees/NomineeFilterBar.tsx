@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-export type NomineeSort = "votes" | "newest" | "name";
+export type NomineeSort = "reviews" | "newest" | "name";
 
 interface Props {
   search: string;
@@ -53,7 +53,7 @@ export function NomineeFilterBar({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="votes">Most Voted</SelectItem>
+            <SelectItem value="reviews">Review order</SelectItem>
             <SelectItem value="newest">Newest</SelectItem>
             <SelectItem value="name">A → Z</SelectItem>
           </SelectContent>
@@ -61,7 +61,7 @@ export function NomineeFilterBar({
       </div>
 
       <div className="flex items-center justify-between text-xs text-ivory/60">
-        <span>{totalCount.toLocaleString()} nominees</span>
+
         {hasFilters && (
           <Button variant="ghost" size="sm" onClick={onClear} className="text-gold hover:text-gold/80 h-7 gap-1">
             <X className="w-3 h-3" /> Clear

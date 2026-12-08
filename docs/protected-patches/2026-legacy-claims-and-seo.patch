@@ -1,0 +1,176 @@
+diff --git a/src/pages/judges/JudgesDirectory.tsx b/src/pages/judges/JudgesDirectory.tsx
+index 5c4fce6..e36c4ab 100644
+--- a/src/pages/judges/JudgesDirectory.tsx
++++ b/src/pages/judges/JudgesDirectory.tsx
+@@ -1,3 +1,4 @@
++import { SITE_ORIGIN } from "@/config/siteOrigin";
+ import { useEffect, useMemo, useState } from "react";
+ import { Helmet } from "react-helmet-async";
+ import { Link } from "react-router-dom";
+@@ -147,7 +148,7 @@ export default function JudgesDirectory() {
+           name="description"
+           content="Independent experts evaluating NESA-Africa 2026 nominees under published rubrics, conflict-of-interest controls, and continental governance oversight."
+         />
+-        <link rel="canonical" href="https://nesaafrica.lovable.app/judges/directory" />
++        <link rel="canonical" href={`${SITE_ORIGIN}/judges/directory`} />
+       </Helmet>
+ 
+       <div className="min-h-screen bg-charcoal text-white">
+diff --git a/src/pages/judges/JudgeProfile.tsx b/src/pages/judges/JudgeProfile.tsx
+index 950c2bd..f5e2fbe 100644
+--- a/src/pages/judges/JudgeProfile.tsx
++++ b/src/pages/judges/JudgeProfile.tsx
+@@ -1,3 +1,4 @@
++import { SITE_ORIGIN } from "@/config/siteOrigin";
+ import { useEffect, useState } from "react";
+ import { Helmet } from "react-helmet-async";
+ import { Link, useParams } from "react-router-dom";
+@@ -94,7 +95,7 @@ export default function JudgeProfile() {
+             `${judge.full_name} serves on the NESA-Africa 2026 independent jury panel.`
+           }
+         />
+-        <link rel="canonical" href={`https://nesaafrica.lovable.app/judges/directory/${judge.slug}`} />
++        <link rel="canonical" href={`${SITE_ORIGIN}/judges/directory/${judge.slug}`} />
+         <meta property="og:title" content={`${judge.full_name} — NESA-Africa Judge`} />
+         {judge.photo_url && <meta property="og:image" content={judge.photo_url} />}
+         <script type="application/ld+json">
+diff --git a/src/components/arena/ArenaSeo.tsx b/src/components/arena/ArenaSeo.tsx
+index 97f9a31..2414547 100644
+--- a/src/components/arena/ArenaSeo.tsx
++++ b/src/components/arena/ArenaSeo.tsx
+@@ -1,3 +1,4 @@
++import { SITE_ORIGIN } from "@/config/siteOrigin";
+ import { Helmet } from "react-helmet-async";
+ import { useLocation } from "react-router-dom";
+ 
+@@ -9,7 +10,7 @@ import { useLocation } from "react-router-dom";
+  * shared links render with the same institutional arena branding.
+  */
+ 
+-const SITE_URL = "https://nesaafrica.lovable.app";
++const SITE_URL = SITE_ORIGIN;
+ const ARENA_OG_IMAGE = `${SITE_URL}/og-image.png`;
+ const SUITE = "NESA-Africa 2026";
+ 
+@@ -17,7 +18,7 @@ export type ArenaWorkspace = "NRRC Arena" | "Judges Arena";
+ 
+ const WORKSPACE_DESCRIPTION: Record<ArenaWorkspace, string> = {
+   "NRRC Arena":
+-    "Secure Nomination Review Committee workspace for NESA-Africa 2026 — verification queues, evidence review and audited handovers.",
++    "Secure Nominee Research Corps workspace for NESA-Africa 2026 — verification queues, evidence review and audited handovers.",
+   "Judges Arena":
+     "Secure judging workspace for NESA-Africa 2026 — private deliberation, EDI Matrix scoring and fully audited decisions.",
+ };
+diff --git a/src/components/judge/JuryStatsGrid.tsx b/src/components/judge/JuryStatsGrid.tsx
+index 2fb0f5b..374ac71 100644
+--- a/src/components/judge/JuryStatsGrid.tsx
++++ b/src/components/judge/JuryStatsGrid.tsx
+@@ -13,7 +13,7 @@ interface JuryStatsGridProps {
+ export function JuryStatsGrid({ stats, isLoading, daysRemaining }: JuryStatsGridProps) {
+   const statItems = [
+     { 
+-      label: "Assigned Finalists", 
++      label: "Assignments", 
+       value: stats?.total ?? 0, 
+       icon: Trophy, 
+       color: "text-gold" 
+diff --git a/src/pages/GovernancePage.tsx b/src/pages/GovernancePage.tsx
+index 898e4f5..d79a398 100644
+--- a/src/pages/GovernancePage.tsx
++++ b/src/pages/GovernancePage.tsx
+@@ -1,3 +1,4 @@
++import { PROGRAMME, TERMINOLOGY } from "@/config/programme";
+ import { Helmet } from "react-helmet-async";
+ import { Badge } from "@/components/ui/badge";
+ import {
+@@ -47,9 +48,9 @@ const sections: Section[] = [
+   {
+     id: "independent-verification",
+     icon: Shield,
+-    title: "Independent Verification (NRRC)",
++    title: TERMINOLOGY.nomineeResearchCorps,
+     content: [
+-      "27 Nomination Review Committee (NRRC) members verify every nomination against an 18-point rubric.",
++      `${PROGRAMME.nomineeResearchCorps}-member ${TERMINOLOGY.nomineeResearchCorps}`,
+       "2-of-3 quorum rule: two independent reviewers must agree for approval or rejection.",
+       "72-hour SLA per reviewer, with automatic escalation to NRRC Lead after 96 hours.",
+       "All state changes are recorded in an append-only audit log.",
+@@ -71,7 +72,7 @@ const sections: Section[] = [
+     icon: Scale,
+     title: "Judge Independence",
+     content: [
+-      "27-member jury panel selected through a rigorous application, OTP-secured onboarding and reference check.",
++      `${PROGRAMME.independentJudges} independent judges`,
+       "Judges sign an independence undertaking and operate under a chair-led, panel-blinded scoring process.",
+       "Blue Garnet Final Score = (0.40 × Public Score) + (0.60 × Jury Score), computed deterministically.",
+       "All jury scores are locked upon submission and cannot be retrospectively altered.",
+@@ -94,7 +95,7 @@ const sections: Section[] = [
+     content: [
+       "Sponsors, partners, donors and endorsers have zero access to nomination, judging or jury data.",
+       "Category sponsorship supports visibility and programme delivery only — it does not influence award results.",
+-      "Sponsorship, partnership, donations, endorsements and visibility opportunities do not influence nominees, judges, finalists, laureate selection, or winners.",
++      "Nomination is free. Sponsorship, donations, endorsements and media participation do not influence recognition decisions.",
+     ],
+   },
+   {
+diff --git a/src/pages/nrc/NRCMembers.tsx b/src/pages/nrc/NRCMembers.tsx
+index c3b6a44..53a725f 100644
+--- a/src/pages/nrc/NRCMembers.tsx
++++ b/src/pages/nrc/NRCMembers.tsx
+@@ -200,7 +200,7 @@ function NRCMembersContent() {
+           <div>
+             <h2 className="font-display text-2xl font-bold">Hybrid NRRC Members</h2>
+             <p className="text-muted-foreground">
+-              Manage the 27-member Nomination Review Committee (Hybrid Model: core + volunteer support)
++              Nominee Research Corps
+             </p>
+           </div>
+ 
+diff --git a/src/pages/nrc/dashboard/NRCDashboardHome.tsx b/src/pages/nrc/dashboard/NRCDashboardHome.tsx
+index 062c157..30cd8ac 100644
+--- a/src/pages/nrc/dashboard/NRCDashboardHome.tsx
++++ b/src/pages/nrc/dashboard/NRCDashboardHome.tsx
+@@ -103,7 +103,7 @@ function DashboardContent() {
+           <div>
+             <h1 className="text-2xl font-bold font-display">Dashboard Overview</h1>
+             <p className="text-sm text-muted-foreground">
+-              NESA Africa 2026 — Nomination Review Committee
++              NESA Africa 2026 — Nominee Research Corps
+             </p>
+           </div>
+           <div className="flex gap-2">
+diff --git a/src/pages/about/Governance.tsx b/src/pages/about/Governance.tsx
+index 02a08ed..63ecc64 100644
+--- a/src/pages/about/Governance.tsx
++++ b/src/pages/about/Governance.tsx
+@@ -25,7 +25,7 @@ const firewalls = [
+     icon: Lock,
+     title: "Stage Locking",
+     description: "Every significant status change records the responsible user, date and time, previous status, new status, supporting evidence and reason.",
+-    details: ["Nominations stage-gated", "Voting windows enforced", "Results sealed until ceremony"],
++    details: ["Nominations stage-gated", "Results sealed until ceremony"],
+   },
+   {
+     icon: Eye,
+diff --git a/src/pages/judges/JudgesArenaLanding.tsx b/src/pages/judges/JudgesArenaLanding.tsx
+index 6563bfc..475c38c 100644
+--- a/src/pages/judges/JudgesArenaLanding.tsx
++++ b/src/pages/judges/JudgesArenaLanding.tsx
+@@ -23,7 +23,7 @@ const WORKFLOW = [
+   { icon: ShieldCheck,  label: "NRRC Initial Review" },
+   { icon: CheckCircle2, label: "Nominee Acceptance" },
+   { icon: ShieldCheck,  label: "NRRC Full Verification" },
+-  { icon: Users,        label: "Verified Nominee Pool" },
++  { icon: Users,        label: "Nominee profiles" },
+   { icon: Scale,        label: "Specialist Panel Screening" },
+   { icon: Award,        label: "Three Finalists per Group" },
+   { icon: Vote,         label: "Decision Ballot" },
+@@ -178,7 +178,7 @@ export default function JudgesArenaLanding() {
+             },
+             {
+               title: "NRRC Verification Before Judging",
+-              body: "The Nominee Research and Review Corps completes identity, duplicate, eligibility, evidence and pathway verification. Only NRRC-Verified nominees ever reach the judges.",
++              body: "The NRC conducts preliminary research, identity/contact checks, consent verification, interviews, evidence review, profile preparation and dossier organisation.",
+             },
+             {
+               title: "Independent judging structure",

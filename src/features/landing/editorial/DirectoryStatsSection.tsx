@@ -1,3 +1,4 @@
+import { PROGRAMME, NO_PUBLIC_VOTING, TERMINOLOGY } from "@/config/programme";
 // Homepage — "Africa's Education Impact Directory" + live stat counters.
 // Counts follow the useGlobalTeamStats contract: null renders an em dash,
 // a genuine database zero renders "0".
@@ -22,7 +23,7 @@ export function DirectoryStatsSection() {
             Africa&apos;s Education Impact Directory
           </h2>
           <p className="ed-section-sub">
-            Four recognition tiers · 22 main awards · 90 subcategories · Nine Icon NRRC members · Nine independent Icon judges · Up to nine Africa Education Icons · Nomination is free · No public or AGC voting in 2026.
+            {PROGRAMME.tierCount} recognition tiers · {PROGRAMME.awardCount} main awards · {PROGRAMME.subcategoryCount} subcategories · {PROGRAMME.nomineeResearchCorps} {TERMINOLOGY.nomineeResearchCorps} members · {PROGRAMME.independentJudges} independent judges · Up to {PROGRAMME.maximumIcons} Africa Education Icons · Nomination is free · {NO_PUBLIC_VOTING}
           </p>
         </div>
 

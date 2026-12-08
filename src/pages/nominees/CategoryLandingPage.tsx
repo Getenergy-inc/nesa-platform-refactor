@@ -1,3 +1,5 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState } from "react";
 import { useParams, Navigate, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -40,7 +42,7 @@ export default function CategoryLandingPage() {
   const [activeSub, setActiveSub] = useState<string>("");
   const [search, setSearch] = useState("");
   const [country, setCountry] = useState("all");
-  const [sort, setSort] = useState<NomineeSort>("votes");
+  const [sort, setSort] = useState<NomineeSort>("reviews");
   const [page, setPage] = useState(1);
 
   const categoryData = useMemo(() => {
@@ -88,7 +90,7 @@ export default function CategoryLandingPage() {
     }
     if (country !== "all") r = r.filter((n) => n.country === country);
 
-    if (sort === "votes") r.sort((a, b) => Number(b.nrcVerified ?? false) - Number(a.nrcVerified ?? false) || a.name.localeCompare(b.name));
+    if (sort === "reviews") r.sort((a, b) => Number(b.nrcVerified ?? false) - Number(a.nrcVerified ?? false) || a.name.localeCompare(b.name));
     else if (sort === "name") r.sort((a, b) => a.name.localeCompare(b.name));
     else r.sort((a, b) => a.name.localeCompare(b.name));
 
@@ -116,9 +118,9 @@ export default function CategoryLandingPage() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const hasFilters = !!search || country !== "all" || sort !== "votes";
+  const hasFilters = !!search || country !== "all" || sort !== "reviews";
 
-  const canonical = `https://nesaafrica.lovable.app/nominees/category/${categorySlug}`;
+  const canonical = `${SITE_ORIGIN}/nominees/category/${categorySlug}`;
   const activeSubName =
     activeSub && categoryData.subcategories.find((s) => s.slug === activeSub)?.name;
 
@@ -128,7 +130,7 @@ export default function CategoryLandingPage() {
         <title>{`${categoryData.name} Nominees — NESA-Africa 2026`}</title>
         <meta
           name="description"
-          content={`Explore ${categoryData.nominees.length} nominees in the ${categoryData.name} category at NESA-Africa 2026. Vote, share, and celebrate education changemakers.`}
+          content="Nominee Profiles and Review Status"
         />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content={`${categoryData.name} — NESA-Africa Nominees`} />
@@ -164,7 +166,7 @@ export default function CategoryLandingPage() {
 
           <CategoryHero
             title={categoryData.name}
-            description={`${categoryData.nominees.length} nominees across ${categoryData.subcategories.length} subcategories advancing Education for All.`}
+            description="Nominee Profiles and Review Status"
             nomineeCount={categoryData.nominees.length}
             countryCount={categoryData.countries.length}
             subcategoryCount={categoryData.subcategories.length}
@@ -194,7 +196,7 @@ export default function CategoryLandingPage() {
             }}
           />
 
-          {/* Featured spotlight (top 3 by votes within current filter scope) */}
+          {/* Featured spotlight (current filter scope) */}
           {!activeSub && (
             <FeaturedNomineeSpotlight
               nominees={[...categoryData.nominees].sort((a, b) => Number(b.nrcVerified ?? false) - Number(a.nrcVerified ?? false) || a.name.localeCompare(b.name))}
@@ -210,7 +212,7 @@ export default function CategoryLandingPage() {
             countries={categoryData.countries}
             sort={sort}
             onSortChange={(v) => { setSort(v); resetPagination(); }}
-            onClear={() => { setSearch(""); setCountry("all"); setSort("votes"); resetPagination(); }}
+            onClear={() => { setSearch(""); setCountry("all"); setSort("reviews"); resetPagination(); }}
             hasFilters={hasFilters}
             totalCount={filtered.length}
           />
@@ -219,8 +221,7 @@ export default function CategoryLandingPage() {
           {pageItems.length === 0 ? (
             <div className="text-center py-16 text-ivory/60">
               <Users className="w-12 h-12 mx-auto text-gold/30 mb-3" />
-              No nominees match your filters.
-            </div>
+              {NO_AUTHORISED_RECORDS}</div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {pageItems.map((n, i) => (

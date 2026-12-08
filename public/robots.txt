@@ -125,4 +125,4 @@ Disallow: /earn-voting-coins
 Disallow: /volunteer-bod
 Disallow: /language
 
-Sitemap: https://nesaafrica.lovable.app/sitemap.xml
+Sitemap: https://nesa.africa/sitemap.xml

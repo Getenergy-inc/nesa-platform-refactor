@@ -1,3 +1,4 @@
+import { NO_PUBLIC_VOTING } from "@/config/programme";
 import { FileText, UserPlus, ShieldCheck, Trophy, Sparkles } from "lucide-react";
 
 interface AwardOverviewHowToProps {
@@ -37,7 +38,7 @@ const STEPS = [
   {
     icon: Trophy,
     title: "Recognition path",
-    body: "Verified nominees advance to public endorsement and jury review, culminating at the December 2026 Gala.",
+    body: NO_PUBLIC_VOTING,
   },
 ] as const;
 

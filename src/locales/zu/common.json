@@ -33,11 +33,9 @@
   },
   "actions": {
     "nominate": "Qoka",
-    "vote": "Vota",
     "donate": "Nikela",
     "watchNow": "Bukela Manje",
     "learnMore": "Funda Kabanzi",
-    "getTickets": "Thola Amathikithi",
     "viewDetails": "Buka Imininingwane",
     "submit": "Thumela",
     "cancel": "Khansela",

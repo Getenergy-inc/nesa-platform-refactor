@@ -172,12 +172,7 @@ export function CategoryPictureCatalogue({
             <Heading className="font-serif text-2xl md:text-4xl font-bold leading-tight text-foreground">
               {brandName}
             </Heading>
-            <p className="mt-2 max-w-3xl text-sm md:text-base text-muted-foreground">
-              {total} nominee{total === 1 ? "" : "s"} across {data.subs.length}{" "}
-              subcategor{data.subs.length === 1 ? "y" : "ies"} and {regionOptions.length}{" "}
-              region{regionOptions.length === 1 ? "" : "s"} — {verified} NRRC-verified so far.
-              Counts update live from the public nominee register.
-            </p>
+
           </div>
           <Button
             size="lg"
@@ -264,9 +259,7 @@ export function CategoryPictureCatalogue({
               <div key={region}>
                 <div className="mb-4 flex items-baseline gap-3 border-b border-border pb-2">
                   <h3 className="font-serif text-lg md:text-xl text-foreground">{region}</h3>
-                  <span className="text-xs text-muted-foreground">
-                    {rows.length} nominee{rows.length === 1 ? "" : "s"}
-                  </span>
+
                 </div>
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                   {rows.map((n) => {

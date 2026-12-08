@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ChevronRight, ShieldCheck, ArrowRight, Users, Sparkles } from "lucide-react";
@@ -19,7 +20,7 @@ import { useCategoryHeroStats } from "@/components/awards/branded/useCategoryHer
 import { AwardResearchContext } from "@/components/awards/AwardResearchContext";
 
 
-const CANONICAL_ORIGIN = "https://nesaafrica.lovable.app";
+const CANONICAL_ORIGIN = SITE_ORIGIN;
 const PARENT_TIER_HREF = "/awards/influencer-education-impact";
 
 function subcategoryPath(slug: string) {

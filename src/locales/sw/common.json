@@ -33,11 +33,9 @@
   },
   "actions": {
     "nominate": "Teua",
-    "vote": "Piga Kura",
     "donate": "Changia",
     "watchNow": "Tazama Sasa",
     "learnMore": "Jifunze Zaidi",
-    "getTickets": "Pata Tiketi",
     "viewDetails": "Tazama Maelezo",
     "submit": "Wasilisha",
     "cancel": "Ghairi",

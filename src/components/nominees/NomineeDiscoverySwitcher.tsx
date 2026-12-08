@@ -165,9 +165,7 @@ export function NomineeDiscoverySwitcher() {
                         <ArrowRight className="w-4 h-4 text-gold/60 group-hover:translate-x-0.5 transition-transform" />
                       </div>
                       <p className="text-[11px] text-ivory/55 italic mb-2">{r.tagline}</p>
-                      <span className="text-[10px] uppercase tracking-wider text-gold/70">
-                        {count.toLocaleString()} nominees
-                      </span>
+
                     </Link>
                   );
                 })}
@@ -193,9 +191,7 @@ export function NomineeDiscoverySwitcher() {
                         {style.label} Awards
                       </h3>
                       <p className="text-[11px] text-ivory/60 leading-relaxed mb-2 line-clamp-2">{description}</p>
-                      <span className="text-[10px] uppercase tracking-wider text-gold/70">
-                        {count.toLocaleString()} nominees
-                      </span>
+
                     </Link>
                   );
                 })}
@@ -222,7 +218,7 @@ export function NomineeDiscoverySwitcher() {
                       >
                         <div>
                           <h3 className="font-display text-sm font-bold text-ivory group-hover:text-gold transition-colors">{c.name}</h3>
-                          <p className="text-[10px] text-ivory/55">{c.count.toLocaleString()} nominees</p>
+
                         </div>
                         <ArrowRight className="w-4 h-4 text-gold/60 group-hover:translate-x-0.5 transition-transform" />
                       </Link>

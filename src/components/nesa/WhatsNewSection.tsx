@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Calendar, ArrowRight, Bell, Sparkles, Users, Trophy, Tv } from "lucide-react";
+import { Calendar, ArrowRight, Bell, Sparkles, Users, Tv } from "lucide-react";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,6 @@ interface UpdateItem {
 function buildUpdates(awardYear: number): UpdateItem[] {
   const events = buildScheduledEvents(awardYear, DEFAULT_SCHEDULE_TEMPLATE);
   const platinumShow = events.tvShows.find(e => e.id === "platinum-show");
-  const goldVoting = events.votingWindows.find(e => e.id === "gold-voting");
   const ceremonyYear = awardYear; // 2026 single-year cycle
 
   return [
@@ -35,17 +34,6 @@ function buildUpdates(awardYear: number): UpdateItem[] {
       href: "/nominees",
       badge: "Live",
       badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
-    },
-    {
-      id: "2",
-      type: "voting",
-      icon: Trophy,
-      title: `Gold Review Opens ${goldVoting?.date.toLocaleDateString("en-US", { month: "short", day: "numeric" }) ?? "Apr 10"}`,
-      description: `Independent jury review for Gold Certificate nominees begins ${goldVoting?.date.toLocaleDateString("en-US", { month: "long", year: "numeric" }) ?? `April ${ceremonyYear}`}.`,
-      date: goldVoting?.date.toISOString().split("T")[0] ?? `${ceremonyYear}-04-10`,
-      href: "/vote?tier=gold",
-      badge: "Upcoming",
-      badgeColor: "bg-gold/20 text-gold border-gold/30",
     },
     {
       id: "3",

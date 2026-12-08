@@ -104,9 +104,7 @@ export function AfricaRegionExplorer() {
                   />
                 </div>
                 <p className="mt-2 text-sm font-medium text-ivory leading-tight">{r.label}</p>
-                <p className="text-[11px] text-ivory/55 mt-0.5">
-                  {count.toLocaleString()} nominee{count === 1 ? "" : "s"}
-                </p>
+
               </button>
             </motion.li>
           );

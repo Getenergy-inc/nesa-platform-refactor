@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // AwardLandingPagesIndex — visual index of the 18 award category
 // pages (Icon 1 · Influencer 1 · Platinum 7 · Gold-Blue Garnet 9).
 // URL: /recognition/pages
@@ -47,7 +48,7 @@ export default function AwardLandingPagesIndex() {
           name="description"
           content="Browse all 18 NESA-Africa 2026 award category pages — Africa Education Icon, Influencer Education Impact, Platinum and Gold-Blue Garnet — each with its own story, pathways and tailored nomination form."
         />
-        <link rel="canonical" href="https://nesaafrica.lovable.app/recognition/pages" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/recognition/pages`} />
       </Helmet>
 
       <div className="min-h-screen bg-charcoal text-white">

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -75,7 +76,7 @@ export default function SponsorsHub() {
           name="description"
           content="Discover NESA Africa's strategic partners, corporate sponsors, NGO allies, media partners and global development partners powering education impact across Africa."
         />
-        <link rel="canonical" href="https://nesaafrica.lovable.app/sponsors" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/sponsors`} />
       </Helmet>
 
       {/* HERO */}

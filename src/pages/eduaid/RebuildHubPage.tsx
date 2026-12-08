@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // Rebuild My School Africa — EduAid-Africa Special Needs School Intervention
 // Public-facing landing & conversion page for /eduaid-africa/rebuild-my-school
 
@@ -204,7 +205,7 @@ export default function RebuildHubPage() {
           property="og:description"
           content="Support special needs education across Africa through school nominations, regional verification, grant-service review, EduTourism 2027 commissioning interest, and Rebuild My School Africa donation or pledge support."
         />
-        <link rel="canonical" href="https://nesaafrica.lovable.app/eduaid-africa/rebuild-my-school" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/eduaid-africa/rebuild-my-school`} />
       </Helmet>
 
       <div className="min-h-screen bg-charcoal pb-20">

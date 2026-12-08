@@ -164,8 +164,7 @@ Recommended by (consent given to share)
 
 What this means
 This message is a courtesy awareness notice. It is NOT an approval,
-finalist selection, or winner notification. Our Nominations Review
-Committee (NRC) will evaluate the submission and any supporting evidence
+finalist selection, or winner notification. Our Nominee Research Corps (NRC) will evaluate the submission and any supporting evidence
 on merit.
 
 If you would like to provide additional evidence, clarify details, or

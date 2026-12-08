@@ -1,3 +1,5 @@
+import { PUBLICATION_PENDING } from "@/config/programme";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -25,7 +27,7 @@ export default function NGONomineeProfile() {
 
   const region = getNGORegionMeta(ngo.region);
   const sub = getNGOSubcategoryMeta(ngo.subcategory);
-  const URL = `https://nesaafrica.lovable.app/nominees/best-ngo-contribution-to-education/profile/${ngo.slug}`;
+  const URL = `${SITE_ORIGIN}/nominees/best-ngo-contribution-to-education/profile/${ngo.slug}`;
   const related = getNGOsByRegion(ngo.region).filter((n) => n.slug !== ngo.slug).slice(0, 3);
 
   return (
@@ -65,7 +67,7 @@ export default function NGONomineeProfile() {
               <div className="flex flex-wrap gap-2 mb-4">
                 {ngo.verificationStatus === "verified" ? (
                   <Badge className="bg-emerald-500/15 text-emerald-300 border-emerald-500/30">
-                    <ShieldCheck className="mr-1 h-3 w-3" /> Verified Nominee
+                    {PUBLICATION_PENDING}
                   </Badge>
                 ) : (
                   <Badge variant="outline" className="border-amber-500/30 text-amber-300">

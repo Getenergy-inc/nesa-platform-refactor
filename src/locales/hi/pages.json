@@ -17,7 +17,6 @@
         "refer": "रेफर करें",
         "nominate": "नामांकित करें",
         "vision": "विजन 2035",
-        "tickets": "टिकट",
         "watch": "देखें"
       }
     },
@@ -49,7 +48,6 @@
       "tagline": "आपके गुरु। आपके स्कूल संस्थापक। आपके एनजीओ नेता। आपके नवप्रवर्तक।",
       "valueProposition": "अफ्रीका और प्रवासी समुदाय में, परिवर्तनकारी लोग वकालत, नवाचार, वित्तपोषण, बुनियादी ढाँचे, मार्गदर्शन, प्रौद्योगिकी, नीति, सामुदायिक कार्रवाई और सामाजिक प्रभाव के माध्यम से शिक्षा को बदल रहे हैं। NESA-Africa जनता को अफ्रीका भर में शिक्षा को आगे बढ़ाने वाले लोगों और संस्थानों को पहचानने, सम्मानित करने और बढ़ावा देने का मंच देता है। आज एक परिवर्तनकारी को नामांकित करें और मतदान शुरू होने पर अपने पसंदीदा नामांकित व्यक्तियों का समर्थन करने के लिए AGC वोटिंग पॉइंट्स अर्जित करें।",
       "nominateNow": "एक परिवर्तनकारी को नामांकित करें",
-      "voteWithAGC": "AGC वोटिंग पॉइंट्स अर्जित करें",
       "watchLive": "लाइव देखें",
       "trophyCaption": "अफ्रीका का सर्वोच्च शिक्षा सम्मान",
       "winnersCaption": "शिक्षा परिवर्तनकारियों का उत्सव",
@@ -64,8 +62,7 @@
       "title": "आगामी कार्यक्रम और मतदान",
       "viewCalendar": "पूरा कैलेंडर देखें",
       "nextTVShow": "अगला टीवी शो",
-      "nextVotingWindow": "अगली मतदान विंडो",
-      "nextGalaEvent": "अगला गाला",
+      "nextGalaEvent": "Online Recognition Programme",
       "comingSoon": "जल्द ही घोषणा की जाएगी"
     },
     "howItWorksVisual": {
@@ -87,39 +84,6 @@
       "agcNote": "Participation happens through nominations and verified evidence during official windows.",
       "learnMore": "प्रक्रिया के बारे में और जानें"
     },
-    "voteWithAGC": {
-      "badge": "संरचित नागरिक भागीदारी",
-      "title": "अफ्रीगोल्ड भागीदारी",
-      "titleAccent": "क्रेडिट (AGC)",
-      "description": "आपकी भागीदारी अफ्रीगोल्ड क्रेडिट (AGCc) अर्जित करती है — गोल्ड और ब्लू गार्नेट नामांकितों का समर्थन करने के लिए संरचित भागीदारी क्रेडिट।",
-      "joinTitle": "जुड़ें और भाग लें",
-      "joinDesc": "अपना खाता बनाएं और भाग लें।",
-      "earnTitle": "मतदान अंक अर्जित करें",
-      "earnDesc": "आपकी भागीदारी AGC मतदान अंक खोलती है।",
-      "voteTitle": "विंडो के दौरान वोट करें",
-      "voteDesc": "आधिकारिक मतदान विंडो के दौरान अपने AGC का उपयोग करें।",
-      "impactTitle": "शैक्षिक प्रभाव",
-      "impactDesc": "विजेताओं की घोषणा होती है और धन स्कूल परियोजनाओं में जाता है।",
-      "nominationAmount": "+2 AGCc",
-      "nominationLabel": "सत्यापित नामांकन",
-      "signInAmount": "+1 AGCc",
-      "signInLabel": "दैनिक साइन-इन",
-      "firstReferralAmount": "+3 AGC",
-      "firstReferralLabel": "पहला रेफरल",
-      "secondReferralAmount": "+1 AGC",
-      "secondReferralLabel": "दूसरा रेफरल",
-      "watchTVAmount": "+1 AGCc",
-      "watchTVLabel": "NESA TV देखें",
-      "signupAmount": "+2 AGCc",
-      "signupLabel": "साइनअप और सत्यापन",
-      "conversionNote": "10 AGCc = 1 AGC — AGCc स्वचालित रूप से AGC में बदलता है। 1 वोट = 1 AGC।",
-      "goldPoint": "गोल्ड प्रमाणपत्र: 100% सार्वजनिक भागीदारी",
-      "blueGarnetPoint": "ब्लू गार्नेट: जूरी और सार्वजनिक संयुक्त भार",
-      "auditPoint": "सभी वोट पूर्ण ऑडिट ट्रेल के साथ दर्ज",
-      "learnAboutAGC": "AGC के बारे में जानें",
-      "goToVoting": "मतदान पर जाएं",
-      "disclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
-    },
     "integrity": {
       "badge": "शासन और सत्यनिष्ठा",
       "title": "फायरवॉल और पारदर्शिता",
@@ -134,12 +98,11 @@
       "sponsorsDesc": "प्रायोजक विजेताओं को प्रभावित नहीं कर सकते।",
       "auditTrail": "पूर्ण ऑडिट ट्रेल",
       "verifiedCredentials": "सत्यापित प्रमाण पत्र",
-      "secureVoting": "सुरक्षित मतदान",
-      "agcDisclaimer": "The GFAwzip Wallet is a payment channel only — no voting credits, no cash-out, no payouts."
+      "secureVoting": "Independent judging",
+      "agcDisclaimer": "No public voting in 2026."
     },
     "quickActions": {
       "nominate": "नामांकित करें",
-      "vote": "वोट करें",
       "music": "संगीत",
       "donate": "दान करें"
     },
@@ -170,11 +133,9 @@
       "votingBadge": "सार्वजनिक मतदान",
       "votingTitle": "ब्लू गार्नेट और गोल्ड",
       "votingSubtitle": "वार्षिक प्रतियोगिता",
-      "votingFeature1": "भागीदारी से मतदान अंक अर्जित करें",
+      "votingFeature1": "No public voting in 2026.",
       "votingFeature2": "आधिकारिक विंडो में AGC से वोट करें",
-      "votingFeature3": "जूरी + सार्वजनिक भार (ब्लू गार्नेट)",
-      "votingCta": "मतदान के लिए नामांकित करें",
-      "votingSecondaryCta": "मतदान कैसे काम करता है",
+      "votingFeature3": "No public voting in 2026.",
       "platinumBadge": "विशेषज्ञ चयन",
       "platinumTitle": "प्लैटिनम प्रमाणपत्र",
       "platinumSubtitle": "योग्यता-आधारित मान्यता",
@@ -248,7 +209,7 @@
       },
       "blueGarnet": {
         "title": "ब्लू गार्नेट पुरस्कार",
-        "description": "सर्वोच्च सम्मान — 60% जूरी स्कोरिंग, 40% सार्वजनिक मतदान। लाइव गाला में 9 विजेताओं की घोषणा।"
+        "description": "2026 recognition decisions are in progress. No recipient list has been published."
       }
     },
     "learnMore": "और जानें",
@@ -350,78 +311,17 @@
       "page": "पृष्ठ {{current}} का {{total}}"
     }
   },
-  "vote": {
-    "title": "उत्कृष्टता के लिए वोट करें",
-    "description": "अफ्रीका के शिक्षा चैंपियनों के लिए अपना वोट दें",
-    "votingOpen": "वोटिंग खुली है",
-    "votingClosed": "वोटिंग बंद है",
-    "voteNow": "अभी वोट करें",
-    "yourVote": "आपका वोट मायने रखता है",
-    "meta": {
-      "title": "नामांकितों के लिए वोट करें | {{editionName}}",
-      "description": "{{editionName}} पुरस्कारों में उत्कृष्ट शिक्षा परिवर्तनकर्ताओं के लिए अपना वोट दें।"
-    },
-    "hero": {
-      "badge": "सार्वजनिक मतदान",
-      "title": "अफ्रीका के",
-      "titleAccent": "शिक्षा चैंपियनों के लिए वोट करें",
-      "description": "आपका वोट पूरे महाद्वीप में शिक्षा को बदलने वाले उत्कृष्ट व्यक्तियों और संगठनों को पहचानने और सम्मानित करने में मदद करता है।"
-    },
-    "filters": {
-      "searchPlaceholder": "नामांकित खोजें...",
-      "allCategories": "सभी श्रेणियां",
-      "allRegions": "सभी क्षेत्र"
-    },
-    "regions": {
-      "westAfrica": "पश्चिम अफ्रीका",
-      "eastAfrica": "पूर्वी अफ्रीका",
-      "southernAfrica": "दक्षिणी अफ्रीका",
-      "northAfrica": "उत्तरी अफ्रीका",
-      "centralAfrica": "मध्य अफ्रीका"
-    },
-    "stats": {
-      "totalNominees": "कुल नामांकित",
-      "categories": "श्रेणियां",
-      "totalVotes": "कुल वोट",
-      "yourVotes": "आपके वोट"
-    },
-    "loading": "नामांकित लोड हो रहे हैं...",
-    "empty": {
-      "title": "कोई नामांकित नहीं मिला",
-      "description": "अधिक परिणाम देखने के लिए अपने फ़िल्टर समायोजित करने का प्रयास करें।",
-      "noApproved": "वर्तमान में वोटिंग के लिए कोई स्वीकृत नामांकित उपलब्ध नहीं है।",
-      "clearFilters": "फ़िल्टर साफ़ करें"
-    },
-    "tabs": {
-      "all": "सभी"
-    },
-    "cta": {
-      "title": "किसी को जानते हैं जो बदलाव ला रहा है?",
-      "description": "नामांकन अफ्रीका के शिक्षा परिवर्तनकर्ताओं को पहचानने का पहला कदम है।",
-      "nominateButton": "एक परिवर्तनकर्ता को नामांकित करें"
-    },
-    "actions": {
-      "vote": "वोट करें",
-      "voted": "वोट किया",
-      "voting": "वोट हो रहा है...",
-      "loginToVote": "कृपया वोट करने के लिए लॉगिन करें",
-      "alreadyVoted": "आपने पहले ही इस नामांकित के लिए वोट कर दिया है",
-      "voteClosed": "वोटिंग वर्तमान में बंद है",
-      "voteSuccess": "वोट सफलतापूर्वक डाला गया!",
-      "voteFailed": "वोट डालने में विफल। कृपया पुनः प्रयास करें।"
-    }
-  },
   "results": {
     "title": "परिणाम",
-    "winners": "विजेता",
-    "finalists": "फाइनलिस्ट",
+    "winners": "Recognition Recipients",
+    "finalists": "Under review—publication pending.",
     "allResults": "सभी परिणाम"
   },
   "media": {
     "title": "मीडिया हब",
     "nesaTV": "NESA अफ्रीका TV",
     "webinars": "वेबिनार",
-    "gala": "पुरस्कार गाला",
+    "gala": "Online Recognition Programme",
     "shows": "शो"
   },
   "contact": {
@@ -560,18 +460,6 @@
         ],
         "cta": "एक प्रतीक नामांकित करें"
       },
-      "voting": {
-        "badge": "सार्वजनिक मतदान",
-        "title": "ब्लू गार्नेट और गोल्ड",
-        "subtitle": "वार्षिक प्रतियोगिता",
-        "features": [
-          "भागीदारी से मतदान अंक अर्जित करें",
-          "आधिकारिक खिड़कियों के दौरान AGC से वोट करें",
-          "जूरी + सार्वजनिक भार"
-        ],
-        "cta": "मतदान के लिए नामांकित करें",
-        "secondaryCta": "यह कैसे काम करता है"
-      },
       "platinum": {
         "badge": "विशेषज्ञ चयन",
         "title": "प्लैटिनम प्रमाणपत्र",
@@ -617,8 +505,8 @@
       },
       "voting": {
         "title": "सार्वजनिक मतदान",
-        "subtitle": "मतदाताओं के लिए",
-        "description": "AGC भागीदारी क्रेडिट, गोल्ड और ब्लू गार्नेट मतदान खिड़कियां।",
+        "subtitle": "Independent judging",
+        "description": "No public voting in 2026.",
         "badge": "चरण 4"
       }
     }
@@ -686,7 +574,7 @@
       "africa": "अफ्रीका",
       "diaspora": "प्रवासी",
       "icon": "प्रतीक",
-      "voting": "मतदान",
+      "voting": "Gold-Blue Garnet",
       "expert": "विशेषज्ञ"
     },
     "sortOptions": {

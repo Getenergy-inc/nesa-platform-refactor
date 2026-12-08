@@ -1,10 +1,11 @@
+import { OFFICIAL_NOMINATION_FORM_URL } from "@/config/nomination/officialGoogleForm";
 /**
  * Nominee Category Registry — single source of truth for tier + CTA logic.
  * Used by /nominees, landing page category rails, category landing pages,
  * profile pages, sliders, and discovery surfaces.
  *
  * Tier Identity System (NESA-Africa multi-tier recognition ecosystem):
- *   - blue_garnet      → premium voting-enabled awards (Vote CTA)
+ *   - blue_garnet      → Gold-Blue Garnet recognition
  *   - platinum         → elite institutional recognition (Re-nominate)
  *   - legacy_icon      → heritage hall-of-fame icon awards (Re-nominate)
  *   - influencer_impact→ creator / social-impact recognition (Re-nominate)
@@ -41,7 +42,7 @@ export interface NomineeCategoryConfig {
  * substring-insensitive against the runtime categorySlug.
  *
  * Order of precedence inside getCategoryTier():
- *   1. blue_garnet  (active voting wins over all overlaps)
+ *   1. blue_garnet
  *   2. legacy_icon  (heritage hall-of-fame)
  *   3. influencer_impact
  *   4. platinum
@@ -119,7 +120,7 @@ export function getSecondaryCta(slug: string): SecondaryCTA {
 }
 
 export function getSecondaryCtaLabel(slug: string): string {
-  return getSecondaryCta(slug) === "vote" ? "Vote" : "Recommend Again";
+  return "Open the Official Nomination Form";
 }
 
 /**
@@ -128,9 +129,7 @@ export function getSecondaryCtaLabel(slug: string): string {
  *   - renominate → /nominate?category={slug}
  */
 export function getSecondaryCtaHref(slug: string): string {
-  return getSecondaryCta(slug) === "vote"
-    ? `/vote?category=${encodeURIComponent(slug)}`
-    : `/nominate?category=${encodeURIComponent(slug)}`;
+  return OFFICIAL_NOMINATION_FORM_URL;
 }
 
 /**

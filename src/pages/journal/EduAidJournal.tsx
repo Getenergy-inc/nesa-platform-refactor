@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // EduAid-Africa Journal — the quarterly impact, evidence and policy hub.
 //
 // Data discipline (identical to the rest of the Education Social Impact
@@ -101,10 +102,10 @@ export default function EduAidJournal() {
           name="description"
           content="Quarterly impact, evidence and policy publication of EduAid-Africa. Explore verified school interventions, webinar reports, regional impact, policy columns, and the growing movement of Friends of EduAid-Africa."
         />
-        <link rel="canonical" href="https://nesaafrica.lovable.app/journal" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/journal`} />
         <meta property="og:title" content="EduAid-Africa Journal" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://nesaafrica.lovable.app/journal" />
+        <meta property="og:url" content={`${SITE_ORIGIN}/journal`} />
       </Helmet>
 
       {/* 1 — HERO */}

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { WhoCanBeEnablerSection } from "@/features/landing/editorial/WhoCanBeEnablerSection";
 import { DirectoryStatsSection } from "@/features/landing/editorial/DirectoryStatsSection";
 import "@/features/landing/editorial/editorial.css";
@@ -53,7 +54,7 @@ import { CERTIFICATE_RELEASE_LABEL, ICON_JUDGING_CLOSE_LABEL, NOMINATIONS_CLOSE_
 import { PROGRAMME_END_LONG_LABEL } from "@/config/programme";
 import { useTranslation } from "react-i18next";
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 
 const HERO_STATS = [
   { value: "4", label: "Award Tiers" },

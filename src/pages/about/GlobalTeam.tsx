@@ -1,3 +1,4 @@
+import { PROGRAMME } from "@/config/programme";
 // Meet Our Global Team — the people layer of NESA-Africa 2026.
 // Governance bodies, the volunteer/ambassador network, chapters and how to join.
 // Purely a navigational + narrative hub: every group links to its existing page.
@@ -51,7 +52,7 @@ const GOVERNANCE: TeamGroup[] = [
     eyebrow: "Adjudication",
     title: "Independent Judges",
     blurb:
-      "A firewalled jury of education leaders, academics and practitioners. Judges never see nominator identities, and Icon-tier decisions sit with a dedicated 27-judge panel.",
+      `${PROGRAMME.independentJudges} independent judges`,
     href: "/judges",
     cta: "Meet our judges",
   },

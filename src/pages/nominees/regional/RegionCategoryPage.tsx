@@ -1,3 +1,5 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -14,7 +16,7 @@ import { SubcategoryTabs, type SubcategoryTab } from "@/components/nominees/Subc
 import { classifyRegion, getRegionMeta, isValidRegionSlug } from "@/lib/regionClassifier";
 
 const PAGE_SIZE = 12;
-const BASE_URL = "https://nesaafrica.lovable.app";
+const BASE_URL = SITE_ORIGIN;
 
 export default function RegionCategoryPage({ region: regionProp }: { region?: string } = {}) {
   const params = useParams<{ region?: string; categorySlug: string; subcategorySlug?: string }>();
@@ -25,7 +27,7 @@ export default function RegionCategoryPage({ region: regionProp }: { region?: st
   const [activeSub, setActiveSub] = useState(subcategorySlug ?? "");
   const [search, setSearch] = useState("");
   const [country, setCountry] = useState("all");
-  const [sort, setSort] = useState<NomineeSort>("votes");
+  const [sort, setSort] = useState<NomineeSort>("reviews");
   const [page, setPage] = useState(1);
 
   if (!region || !isValidRegionSlug(region)) return <Navigate to="/nominees" replace />;
@@ -66,7 +68,7 @@ export default function RegionCategoryPage({ region: regionProp }: { region?: st
       r = r.filter((n) => n.name.toLowerCase().includes(q) || n.subcategoryName.toLowerCase().includes(q) || (n.country || "").toLowerCase().includes(q));
     }
     if (country !== "all") r = r.filter((n) => n.country === country);
-    if (sort === "votes") r.sort((a, b) => Number(b.nrcVerified ?? false) - Number(a.nrcVerified ?? false) || a.name.localeCompare(b.name));
+    if (sort === "reviews") r.sort((a, b) => Number(b.nrcVerified ?? false) - Number(a.nrcVerified ?? false) || a.name.localeCompare(b.name));
     else r.sort((a, b) => a.name.localeCompare(b.name));
     return r;
   }, [data, activeSub, search, country, sort]);
@@ -88,7 +90,7 @@ export default function RegionCategoryPage({ region: regionProp }: { region?: st
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const hasFilters = !!search || country !== "all" || sort !== "votes";
+  const hasFilters = !!search || country !== "all" || sort !== "reviews";
   const canonical = `${BASE_URL}/nominees/${region}/${categorySlug}`;
   const activeSubName = activeSub && data.subcategories.find((s) => s.slug === activeSub)?.name;
 
@@ -96,7 +98,7 @@ export default function RegionCategoryPage({ region: regionProp }: { region?: st
     <>
       <Helmet>
         <title>{`${data.name} in ${meta.name} | NESA-Africa Nominees`}</title>
-        <meta name="description" content={`${data.nominees.length} ${data.name} nominees from ${meta.name} across ${data.subcategories.length} subcategories. Vote and explore at NESA-Africa 2026.`} />
+        <meta name="description" content="Nominee Profiles and Review Status" />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content={`${data.name} — ${meta.name} | NESA-Africa`} />
         <meta property="og:url" content={canonical} />
@@ -122,7 +124,7 @@ export default function RegionCategoryPage({ region: regionProp }: { region?: st
           <CategoryHero
             eyebrow={`${meta.name} Award Category`}
             title={data.name}
-            description={`${data.nominees.length} ${meta.name} nominees across ${data.subcategories.length} subcategories advancing Education for All.`}
+            description="Nominee Profiles and Review Status"
             nomineeCount={data.nominees.length}
             countryCount={data.countries.length}
             subcategoryCount={data.subcategories.length}
@@ -138,7 +140,7 @@ export default function RegionCategoryPage({ region: regionProp }: { region?: st
             countries={data.countries}
             sort={sort}
             onSortChange={(v) => { setSort(v); setPage(1); }}
-            onClear={() => { setSearch(""); setCountry("all"); setSort("votes"); setPage(1); }}
+            onClear={() => { setSearch(""); setCountry("all"); setSort("reviews"); setPage(1); }}
             hasFilters={hasFilters}
             totalCount={filtered.length}
           />
@@ -146,8 +148,7 @@ export default function RegionCategoryPage({ region: regionProp }: { region?: st
           {pageItems.length === 0 ? (
             <div className="text-center py-16 text-ivory/60">
               <Users className="w-12 h-12 mx-auto text-gold/30 mb-3" />
-              No nominees match your filters.
-            </div>
+              {NO_AUTHORISED_RECORDS}</div>
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {pageItems.map((n, i) => (

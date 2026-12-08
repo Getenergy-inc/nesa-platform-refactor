@@ -171,7 +171,7 @@ export function ClassificationCard({
     >
       <div className="flex items-center justify-between mb-3">
         <Users className="h-5 w-5 text-gold/80" />
-        <span className="text-xs text-white/50">{count} nominees</span>
+
       </div>
       <h4 className="font-display text-lg font-semibold text-white group-hover:text-gold transition-colors">
         {classification.title}

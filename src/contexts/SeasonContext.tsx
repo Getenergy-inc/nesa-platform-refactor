@@ -1,3 +1,4 @@
+import { PROGRAMME } from "@/config/programme";
 import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -64,7 +65,9 @@ export function SeasonProvider({ children }: { children: ReactNode }) {
       if (stageError) throw stageError;
 
       // Build stages array
-      const stagesArray: StageStatus[] = (stageData || []).map((s) => ({
+      const stagesArray: StageStatus[] = (stageData || [])
+        .filter((s) => PROGRAMME.publicVoting || s.action !== "public_voting")
+        .map((s) => ({
         action: s.action as StageAction,
         isOpen: s.is_open,
         opensAt: s.opens_at,

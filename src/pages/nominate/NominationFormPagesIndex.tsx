@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // NominationFormPagesIndex — visual index of the 18 tailored nomination-form
 // landing pages (Icon 1 · Influencer 1 · Platinum 7 · Gold-Blue Garnet 9).
 // URL: /nominate/pages — each card deep-links to that page's #nominate form.
@@ -47,7 +48,7 @@ export default function NominationFormPagesIndex() {
           name="description"
           content="Open any of the 18 NESA-Africa 2026 nomination forms — one tailored form per award category, free to submit, verified by the Nominee Research and Review Corps (NRRC)."
         />
-        <link rel="canonical" href="https://nesaafrica.lovable.app/nominate/pages" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/nominate/pages`} />
       </Helmet>
 
       <div className="min-h-screen bg-charcoal text-white">

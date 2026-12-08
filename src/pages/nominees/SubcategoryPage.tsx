@@ -1,3 +1,5 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -21,7 +23,7 @@ export default function SubcategoryPage() {
 
   const [search, setSearch] = useState("");
   const [country, setCountry] = useState("all");
-  const [sort, setSort] = useState<NomineeSort>("votes");
+  const [sort, setSort] = useState<NomineeSort>("reviews");
   const [page, setPage] = useState(1);
 
   const data = useMemo(() => {
@@ -62,7 +64,7 @@ export default function SubcategoryPage() {
     }
     if (country !== "all") r = r.filter((n) => n.country === country);
 
-    if (sort === "votes") r.sort((a, b) => Number(b.nrcVerified ?? false) - Number(a.nrcVerified ?? false) || a.name.localeCompare(b.name));
+    if (sort === "reviews") r.sort((a, b) => Number(b.nrcVerified ?? false) - Number(a.nrcVerified ?? false) || a.name.localeCompare(b.name));
     else r.sort((a, b) => a.name.localeCompare(b.name));
 
     return r;
@@ -87,8 +89,8 @@ export default function SubcategoryPage() {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const hasFilters = !!search || country !== "all" || sort !== "votes";
-  const canonical = `https://nesaafrica.lovable.app/nominees/category/${categorySlug}/${subSlug}`;
+  const hasFilters = !!search || country !== "all" || sort !== "reviews";
+  const canonical = `${SITE_ORIGIN}/nominees/category/${categorySlug}/${subSlug}`;
 
   return (
     <>
@@ -96,7 +98,7 @@ export default function SubcategoryPage() {
         <title>{`${data.subcategoryName} — ${data.categoryName} | NESA-Africa`}</title>
         <meta
           name="description"
-          content={`${data.nominees.length} nominees in ${data.subcategoryName}, part of ${data.categoryName} at NESA-Africa 2026.`}
+          content="Nominee Profiles and Review Status"
         />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content={`${data.subcategoryName} — NESA-Africa`} />
@@ -126,7 +128,7 @@ export default function SubcategoryPage() {
           <CategoryHero
             eyebrow="Subcategory"
             title={data.subcategoryName}
-            description={`Part of ${data.categoryName}. ${data.nominees.length} nominees representing ${data.countries.length} countries.`}
+            description="Nominee Profiles and Review Status"
             nomineeCount={data.nominees.length}
             countryCount={data.countries.length}
           />
@@ -141,7 +143,7 @@ export default function SubcategoryPage() {
                 countries={data.countries}
                 sort={sort}
                 onSortChange={(v) => { setSort(v); setPage(1); }}
-                onClear={() => { setSearch(""); setCountry("all"); setSort("votes"); setPage(1); }}
+                onClear={() => { setSearch(""); setCountry("all"); setSort("reviews"); setPage(1); }}
                 hasFilters={hasFilters}
                 totalCount={filtered.length}
               />
@@ -149,8 +151,7 @@ export default function SubcategoryPage() {
               {pageItems.length === 0 ? (
                 <div className="text-center py-16 text-ivory/60">
                   <Users className="w-12 h-12 mx-auto text-gold/30 mb-3" />
-                  No nominees match your filters.
-                </div>
+                  {NO_AUTHORISED_RECORDS}</div>
               ) : (
                 <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   {pageItems.map((n, i) => (

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
@@ -21,7 +22,7 @@ import { SchoolSupportFundSection } from "@/components/impact/SchoolSupportFundS
 import { NomineeProfileGovernance } from "@/components/nominees/NomineeProfileGovernance";
 import { ExternalLink, MapPin, ShieldCheck, Trophy } from "lucide-react";
 
-const SITE = "https://nesaafrica.lovable.app";
+const SITE = SITE_ORIGIN;
 
 function extractYouTubeId(url?: string | null): string | undefined {
   if (!url) return undefined;
@@ -163,9 +164,7 @@ export default function NomineeCanonicalProfile() {
                   </Badge>
                 )}
                 {verified && (
-                  <Badge variant="outline" className="border-emerald-400/40 text-emerald-300">
-                    <ShieldCheck className="mr-1 h-3 w-3" /> NRRC verified
-                  </Badge>
+                  null
                 )}
               </div>
               <h1 className="mt-4 font-display text-3xl font-bold text-white md:text-4xl">

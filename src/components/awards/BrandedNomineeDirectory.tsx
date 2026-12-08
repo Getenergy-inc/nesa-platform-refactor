@@ -1,3 +1,4 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -208,7 +209,7 @@ export function BrandedNomineeDirectory({
             <p className="mt-2 text-white/70 max-w-2xl text-sm md:text-base">
               {description ??
                 (category?.description ||
-                  "Discover live nominees pulled directly from our verified database — updated as nominations and reviews progress.")}
+                  "Nominee Profiles and Review Status")}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -251,7 +252,7 @@ export function BrandedNomineeDirectory({
         ) : nominees.length === 0 ? (
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] py-12 text-center">
             <Award className={cn("mx-auto mb-3 h-10 w-10", t.accent)} />
-            <p className="text-white/80 font-medium">No verified nominees in this category yet.</p>
+            <p className="text-white/80 font-medium">{NO_AUTHORISED_RECORDS}</p>
             <p className="text-white/50 text-sm mt-1">
               Be the first to nominate a deserving leader.
             </p>
@@ -311,7 +312,7 @@ export function BrandedNomineeDirectory({
           <div className="mt-8 text-center">
             <Button asChild variant="outline" className={cn("rounded-full", t.border, t.accent, "hover:bg-white/5")}>
               <Link to={nomineesLink}>
-                See all {nominees.length} nominees
+                See all nominees
                 <ArrowRight className="ml-1.5 h-4 w-4" />
               </Link>
             </Button>

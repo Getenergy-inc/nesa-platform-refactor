@@ -50,7 +50,7 @@ export default function MeetOurGlobalTeam() {
       title: "Judges Arena",
       blurb: `${
         stats.judges !== null && stats.judges > 0 ? stats.judges : "Independent"
-      } independent judges reviewing NRRC-verified nominees and selecting the nine Africa Education Icon laureates.`,
+      } independent judges.`,
       href: "/judges",
     },
     {

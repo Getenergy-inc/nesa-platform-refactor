@@ -1,18 +1,17 @@
+import { OFFICIAL_NOMINATION_FORM_URL } from "@/config/nomination/officialGoogleForm";
 /**
  * Premium nominee card for the landing page showcase.
- * Displays profile, contribution, and Nominate / Recommend Again / Vote CTAs.
+ * Displays profile, contribution, and Nominate / Recommend Again CTAs.
  */
 
 import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MapPin, RotateCcw, Vote, ArrowRight } from "lucide-react";
+import { MapPin, RotateCcw, ArrowRight } from "lucide-react";
 import { NomineeAvatar } from "@/components/nominees/NomineeAvatar";
 import type { EnrichedDatabaseNominee } from "@/hooks/useNominees";
 import {
-  getCategoryTier,
-  getSecondaryCtaHref,
   getTierStyle,
 } from "@/config/nomineeCategories";
 
@@ -22,16 +21,11 @@ interface LandingNomineeCardProps {
   isBlueGarnet?: boolean;
 }
 
-export function LandingNomineeCard({ nominee, isBlueGarnet: isBlueGarnetProp }: LandingNomineeCardProps) {
+export function LandingNomineeCard({ nominee }: LandingNomineeCardProps) {
   const navigate = useNavigate();
   const isOrg = nominee.imageType === "logo";
-  const tier = getCategoryTier(nominee.categorySlug);
   const tierStyle = getTierStyle(nominee.categorySlug);
-  const isBlueGarnet = isBlueGarnetProp ?? tier === "blue_garnet";
   const profileHref = `/nominees/${encodeURIComponent(nominee.slug)}`;
-  const secondaryHref = isBlueGarnet
-    ? `/vote?nominee=${encodeURIComponent(nominee.slug)}`
-    : getSecondaryCtaHref(nominee.categorySlug);
 
   return (
     <Card
@@ -108,13 +102,7 @@ export function LandingNomineeCard({ nominee, isBlueGarnet: isBlueGarnetProp }: 
               onClick={(e) => e.stopPropagation()}
               className={`flex-1 h-9 rounded-full font-semibold text-xs sm:text-sm ${tierStyle.secondaryCtaClass}`}
             >
-              <Link to={secondaryHref}>
-                {isBlueGarnet ? (
-                  <><Vote className="w-3.5 h-3.5 sm:mr-1.5" /> <span className="hidden sm:inline">Vote</span><span className="sm:hidden">Vote</span></>
-                ) : (
-                  <><RotateCcw className="w-3.5 h-3.5 sm:mr-1.5" /> <span>Re-nom</span></>
-                )}
-              </Link>
+              <a href={OFFICIAL_NOMINATION_FORM_URL}><RotateCcw className="w-3.5 h-3.5 sm:mr-1.5" /> <span>Nominate</span></a>
             </Button>
           </div>
         </div>

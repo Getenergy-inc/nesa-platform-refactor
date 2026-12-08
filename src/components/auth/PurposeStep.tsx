@@ -241,9 +241,7 @@ export function PurposeStep({ accountType, formData, onChange, onNext, onBack }:
               className="pl-10"
             />
           </div>
-          {formData.referralCode && (
-            <p className="text-xs text-primary">🎁 You'll receive bonus AGC credits!</p>
-          )}
+
         </div>
       </div>
 

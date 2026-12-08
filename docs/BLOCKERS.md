@@ -1,7 +1,5 @@
 # Open blockers
 
-BLOCKER: Locate the standalone REQUIREMENTS.md and any original correction prompt referenced by the 29 October corrections. This audit uses the two located source documents and the approved facts supplied for this task.
-
 BLOCKER: Obtain the authoritative list of 90 named subcategories mapped to the 22 approved awards. The available registries disagree in scope and categorization and include legacy pathways and generated regional variants. Keep the baseline count and leave the approved-list export empty pending reconciliation. Existing nominations, eligibility and private research review stay on their current keys.
 
 BLOCKER: Phase 0 approval is recorded as BLOCKED. Independent security sign-off and exact written approval must be recorded through the existing protected process. Governance changes require approved roles, decisions, complaints, recusal and publication controls. Judges and judges-arena changes require the approved nine-judge scope, eligibility-gated dossiers and verified public roster/status copy. NRC changes require the approved public 27-member corps explanation, ethics, data handling, eligibility handoff and a public route that preserves the private workspace.
@@ -17,3 +15,11 @@ BLOCKER: Verify that any public nominee status and profiles are supported by con
 BLOCKER: Run approved checks in an isolated environment after the execution hold is lifted. GitHub Actions are disabled on this branch and runtime/build verification remains open.
 
 BLOCKER: Reconcile the remaining legacy timeline and award copy before release. The unresolved files include src/config/awards/tierCluster.ts, src/config/awards/subpageStory2026.ts, src/pages/awards/Winners.tsx and src/components/influencer-impact/ProjectTimelineSection.tsx. Their outdated dates occur alongside unconfirmed eligibility, outcome, sequence or venue claims.
+
+BLOCKER: Review and approve the protected-site diffs in docs/protected-patches/2026-legacy-claims-and-seo.patch and docs/protected-patches/2026-unreconciled-jury-display.patch. The judge canonicals, private arena metadata, governance claims, NRC wording and jury display remain pending in source.
+
+BLOCKER: Obtain approved localized replacements for the legacy strings removed across am, ar, fr, ha, hi, ig, pt, sw, yo, zh and zu. Shared English approved notices and publication placeholders remain where equivalent translated wording has not been reviewed.
+
+BLOCKER: Reconcile public records to the seven approved nomination stages from authoritative state and consent evidence before exposing any inferred publication labels, per-stage totals or recipient names.
+
+BLOCKER: Review runtime redirects, residual route and content cases, cached SEO, database-driven content, legacy API enforcement, transactional automations and historical payment handling in an authorized environment. Static frontend retirement does not establish production backend or email configuration.

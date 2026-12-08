@@ -19,7 +19,6 @@ import {
   Sparkles,
   Users,
   BookOpen,
-  Vote,
   ShieldCheck,
   ClipboardCheck,
   Map as MapIcon,
@@ -34,7 +33,6 @@ import { Button } from "@/components/ui/button";
 export type Phase =
   | "Nomination Opens Soon"
   | "Verification Ongoing"
-  | "Voting Opens Soon"
   | "Funding Portal Opens Soon"
   | "Fundraising Active"
   | "Intervention Pending"
@@ -55,13 +53,11 @@ export type LegacyRegion = {
   wallet: string;
   walletProgress: number;
   nominationStatus: Phase;
-  votingStatus: Phase;
   fundingStatus: Phase;
   metrics: { schools: string; specialNeeds: string; scholarships: string; goal: string };
   paths: {
     explore: string;
     nominate: string;
-    vote: string;
     donate: string;
     tourism: string;
     partner: string;
@@ -92,7 +88,6 @@ export const REGIONS: LegacyRegion[] = [
     wallet: "West Africa Legacy Wallet",
     walletProgress: 42,
     nominationStatus: "Nomination Opens Soon",
-    votingStatus: "Voting Opens Soon",
     fundingStatus: "Funding Portal Opens Soon",
     metrics: { schools: "120", specialNeeds: "18", scholarships: "250", goal: "$450K" },
     paths: pathsFor("west-africa"),
@@ -119,7 +114,6 @@ export const REGIONS: LegacyRegion[] = [
     wallet: "East Africa Legacy Wallet",
     walletProgress: 38,
     nominationStatus: "Nomination Opens Soon",
-    votingStatus: "Voting Opens Soon",
     fundingStatus: "Funding Portal Opens Soon",
     metrics: { schools: "95", specialNeeds: "14", scholarships: "200", goal: "$400K" },
     paths: pathsFor("east-africa"),
@@ -145,7 +139,6 @@ export const REGIONS: LegacyRegion[] = [
     wallet: "Central Africa Legacy Wallet",
     walletProgress: 28,
     nominationStatus: "Nomination Opens Soon",
-    votingStatus: "Voting Opens Soon",
     fundingStatus: "Funding Portal Opens Soon",
     metrics: { schools: "70", specialNeeds: "12", scholarships: "150", goal: "$300K" },
     paths: pathsFor("central-africa"),
@@ -170,7 +163,6 @@ export const REGIONS: LegacyRegion[] = [
     wallet: "Southern Africa Legacy Wallet",
     walletProgress: 44,
     nominationStatus: "Nomination Opens Soon",
-    votingStatus: "Voting Opens Soon",
     fundingStatus: "Funding Portal Opens Soon",
     metrics: { schools: "110", specialNeeds: "20", scholarships: "220", goal: "$420K" },
     paths: pathsFor("southern-africa"),
@@ -191,7 +183,6 @@ export const REGIONS: LegacyRegion[] = [
     wallet: "North Africa Legacy Wallet",
     walletProgress: 22,
     nominationStatus: "Nomination Opens Soon",
-    votingStatus: "Voting Opens Soon",
     fundingStatus: "Funding Portal Opens Soon",
     metrics: { schools: "60", specialNeeds: "10", scholarships: "140", goal: "$300K" },
     paths: pathsFor("north-africa"),
@@ -218,7 +209,6 @@ export const REGIONS: LegacyRegion[] = [
     wallet: "Indian Ocean Islands Legacy Wallet",
     walletProgress: 18,
     nominationStatus: "Nomination Opens Soon",
-    votingStatus: "Voting Opens Soon",
     fundingStatus: "Funding Portal Opens Soon",
     metrics: { schools: "40", specialNeeds: "15", scholarships: "120", goal: "$260K" },
     paths: pathsFor("indian-ocean-islands"),
@@ -240,7 +230,6 @@ export const REGIONS: LegacyRegion[] = [
     wallet: "African Diaspora Legacy Wallet",
     walletProgress: 33,
     nominationStatus: "Nomination Opens Soon",
-    votingStatus: "Voting Opens Soon",
     fundingStatus: "Funding Portal Opens Soon",
     metrics: { schools: "55", specialNeeds: "9", scholarships: "300", goal: "$500K" },
     paths: pathsFor("diaspora"),
@@ -262,7 +251,6 @@ export const REGIONS: LegacyRegion[] = [
     wallet: "Friends of Africa Global Legacy Wallet",
     walletProgress: 26,
     nominationStatus: "Nomination Opens Soon",
-    votingStatus: "Voting Opens Soon",
     fundingStatus: "Funding Portal Opens Soon",
     metrics: { schools: "65", specialNeeds: "11", scholarships: "280", goal: "$480K" },
     paths: pathsFor("friends-of-africa"),
@@ -273,7 +261,6 @@ function pathsFor(slug: string) {
   return {
     explore: `/region/${slug}`,
     nominate: `https://eduaid.africa/nominate-school?region=${slug}`,
-    vote: `/legacy/${slug}/vote`,
     donate: `/legacy/${slug}#donate`,
     tourism: `/eduaid/waiting-list?region=${slug}`,
     partner: `/partners?region=${slug}`,
@@ -283,7 +270,6 @@ function pathsFor(slug: string) {
 const PHASE_TONE: Record<Phase, string> = {
   "Nomination Opens Soon": "bg-gold/15 text-gold border-gold/40",
   "Verification Ongoing": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-  "Voting Opens Soon": "bg-gold/10 text-gold border-gold/30",
   "Funding Portal Opens Soon": "bg-ivory/10 text-ivory/85 border-ivory/20",
   "Fundraising Active": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
   "Intervention Pending": "bg-ivory/10 text-ivory/85 border-ivory/20",
@@ -371,7 +357,6 @@ function RegionCard({ region }: { region: LegacyRegion }) {
         {/* Status badges */}
         <div className="grid gap-1.5">
           <StatusBadge icon={School} label="Nomination" phase={region.nominationStatus} />
-          <StatusBadge icon={Vote} label="Voting" phase={region.votingStatus} />
           <StatusBadge icon={Wallet} label="Funding" phase={region.fundingStatus} />
         </div>
 
@@ -406,11 +391,6 @@ function RegionCard({ region }: { region: LegacyRegion }) {
             </Button>
           </a>
           <div className="grid grid-cols-2 gap-2">
-            <Link to={region.paths.vote}>
-              <Button variant="outline" size="sm" className="w-full border-gold/40 text-gold hover:bg-gold/10 rounded-full text-[11px]">
-                <Vote className="h-3 w-3 mr-1" /> Vote
-              </Button>
-            </Link>
             <Link to={region.paths.donate}>
               <Button variant="outline" size="sm" className="w-full border-gold/40 text-gold hover:bg-gold/10 rounded-full text-[11px]">
                 <HandCoins className="h-3 w-3 mr-1" /> Donate
@@ -442,9 +422,8 @@ export const FLOW_STEPS: { icon: React.ComponentType<{ className?: string }>; ti
   { icon: School, title: "Nominate a Special Needs School", copy: "Nominations open on EduAid.Africa for a defined campaign window." },
   { icon: ClipboardCheck, title: "Verify School Information", copy: "EduAid-Africa & RMSA review need level, evidence, location and relevance." },
   { icon: MapIcon, title: "Map School to Region", copy: "Each approved school is assigned to one of the eight legacy hubs." },
-  { icon: Vote, title: "Open Regional Voting", copy: "Communities, supporters, chapters and the jury review per region." },
   { icon: Coins, title: "Activate Regional Funding Portal", copy: "GFA Wzip Legacy Wallet opens for donations, CSR and crowdfunding." },
-  { icon: Award, title: "Select Intervention Beneficiaries", copy: "Selection blends verified need, voting outcome and funding readiness." },
+  { icon: Award, title: "Select Intervention Beneficiaries", copy: "Under review—publication pending." },
   { icon: Wrench, title: "Implement Legacy Project", copy: "Infrastructure, accessibility, assistive tech, teacher and learning support." },
   { icon: FileBarChart, title: "Publish Impact Report", copy: "Each region publishes donor records, media and final impact reports." },
 ];
@@ -469,7 +448,7 @@ export function RegionalLegacyEcosystem() {
             <span className="text-gold">2027 Special Needs School Legacy Projects</span>
           </h2>
           <p className="text-ivory/75 text-sm md:text-base leading-relaxed">
-            One Continent. Eight Legacy Regions. School nominations, regional voting,
+            One Continent. Eight Legacy Regions. School nominations,
             EduAid-Africa conferences, and Rebuild My School Africa interventions.
           </p>
         </motion.div>
@@ -526,7 +505,7 @@ export function RegionalLegacyEcosystem() {
             Regional School Nomination Flow
           </h3>
           <p className="text-center text-ivory/60 text-xs md:text-sm mb-6">
-            Region → Conference → Nomination → Voting → Funding → Intervention → Impact
+            Region → Conference → Nomination → Funding → Intervention → Impact
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {FLOW_STEPS.map((s, i) => (

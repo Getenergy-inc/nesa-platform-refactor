@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -29,7 +30,7 @@ export default function NGORegionalPage() {
   const r = region as NGORegion;
   const meta = getNGORegionMeta(r);
   const nominees = getNGOsByRegion(r);
-  const URL = `https://nesaafrica.lovable.app/nominees/best-ngo-contribution-to-education/${r}`;
+  const URL = `${SITE_ORIGIN}/nominees/best-ngo-contribution-to-education/${r}`;
 
   const filtered = useMemo(() => {
     const term = q.toLowerCase().trim();

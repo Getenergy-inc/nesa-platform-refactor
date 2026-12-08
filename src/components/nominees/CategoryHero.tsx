@@ -1,3 +1,4 @@
+import { OFFICIAL_NOMINATION_FORM_URL } from "@/config/nomination/officialGoogleForm";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Trophy, Users, ArrowRight, Sparkles } from "lucide-react";
@@ -19,9 +20,6 @@ export function CategoryHero({
   eyebrow = "Award Category",
   title,
   description,
-  nomineeCount,
-  countryCount,
-  subcategoryCount,
   voteHref = "/awards/gold-blue-garnet",
   nominateHref = "/nominate",
 }: Props) {
@@ -59,46 +57,12 @@ export function CategoryHero({
           {description}
         </p>
 
-        {/* Stat row */}
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 mb-7 text-sm">
-          <div className="flex items-center gap-2 text-ivory/85">
-            <Users className="w-4 h-4 text-gold" />
-            <span className="font-display text-xl text-gold font-bold">
-              {nomineeCount.toLocaleString()}
-            </span>
-            <span className="text-ivory/60">nominees</span>
-          </div>
-          {subcategoryCount !== undefined && subcategoryCount > 0 && (
-            <>
-              <span className="w-1 h-1 rounded-full bg-gold/40" />
-              <div className="flex items-center gap-2 text-ivory/85">
-                <span className="font-display text-xl text-gold font-bold">{subcategoryCount}</span>
-                <span className="text-ivory/60">subcategories</span>
-              </div>
-            </>
-          )}
-          {countryCount !== undefined && countryCount > 0 && (
-            <>
-              <span className="w-1 h-1 rounded-full bg-gold/40" />
-              <div className="flex items-center gap-2 text-ivory/85">
-                <span className="font-display text-xl text-gold font-bold">{countryCount}</span>
-                <span className="text-ivory/60">countries</span>
-              </div>
-            </>
-          )}
-        </div>
-
         <div className="flex flex-wrap justify-center gap-3">
-          <Link to={voteHref}>
-            <Button size="lg" className="bg-gold hover:bg-gold/90 text-charcoal font-bold rounded-full px-7 gap-2 shadow-lg shadow-gold/20">
-              <Trophy className="w-4 h-4" /> Learn More
-            </Button>
-          </Link>
-          <Link to={nominateHref}>
+          <a href={OFFICIAL_NOMINATION_FORM_URL}>
             <Button size="lg" variant="outline" className="border-gold/40 text-gold hover:bg-gold/10 rounded-full px-7 gap-2 bg-charcoal/40 backdrop-blur">
               Nominate <ArrowRight className="w-4 h-4" />
             </Button>
-          </Link>
+          </a>
         </div>
       </div>
     </motion.section>

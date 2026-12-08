@@ -1,3 +1,5 @@
+import { NO_PUBLIC_VOTING, TERMINOLOGY } from "@/config/programme";
+import { OFFICIAL_NOMINATION_FORM_URL } from "@/config/nomination/officialGoogleForm";
 import { Award, Vote, Users, Check, ArrowRight, Trophy, Star, Shield, Globe, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -21,18 +23,18 @@ export function NominationPathsCards() {
       title: t("nominationPaths.paths.icon.title"),
       subtitle: t("nominationPaths.paths.icon.subtitle", { year: currentEdition.displayYear }),
       features: t("nominationPaths.paths.icon.features", { returnObjects: true }) as string[],
-      cta: { label: t("nominationPaths.paths.icon.cta"), href: "/nominate?tier=icon" },
+      cta: { label: t("nominationPaths.paths.icon.cta"), href: OFFICIAL_NOMINATION_FORM_URL },
       accent: "blue",
       image: iconImg,
     },
     {
       icon: Vote,
-      badge: t("nominationPaths.paths.voting.badge"),
-      title: t("nominationPaths.paths.voting.title"),
-      subtitle: t("nominationPaths.paths.voting.subtitle"),
-      features: t("nominationPaths.paths.voting.features", { returnObjects: true }) as string[],
-      cta: { label: t("nominationPaths.paths.voting.cta"), href: "/nominate?tier=voting" },
-      secondaryCta: { label: t("nominationPaths.paths.voting.secondaryCta"), href: "/about-agc" },
+      badge: NO_PUBLIC_VOTING,
+      title: TERMINOLOGY.goldBlueGarnet,
+      subtitle: "",
+      features: [] as string[],
+      cta: { label: "Open the Official Nomination Form", href: OFFICIAL_NOMINATION_FORM_URL },
+      secondaryCta: { label: "How Recognition Works", href: "/how-it-works" },
       accent: "gold",
       featured: true,
       image: nomVotingImg,
@@ -43,7 +45,7 @@ export function NominationPathsCards() {
       title: t("nominationPaths.paths.platinum.title"),
       subtitle: t("nominationPaths.paths.platinum.subtitle"),
       features: t("nominationPaths.paths.platinum.features", { returnObjects: true }) as string[],
-      cta: { label: t("nominationPaths.paths.platinum.cta"), href: "/nominate?tier=platinum" },
+      cta: { label: t("nominationPaths.paths.platinum.cta"), href: OFFICIAL_NOMINATION_FORM_URL },
       accent: "slate",
       image: nomPlatinumImg,
     },
@@ -219,7 +221,6 @@ function RegionNominateStrip() {
           <Globe className="h-4 w-4 text-gold" />
           {t("nominationPaths.nominateByRegion")}
           <span className="ml-2 px-2 py-0.5 rounded-full bg-gold/15 text-gold text-xs font-bold">
-            {totalCount.toLocaleString()} {t("nominationPaths.nominees")}
           </span>
         </div>
       </div>
@@ -227,12 +228,12 @@ function RegionNominateStrip() {
       <div className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
         <Link to="/nominate">
           <Button variant="outline" size="sm" className="border-gold/30 text-gold hover:bg-gold/10 hover:border-gold/50 rounded-full gap-1.5 font-medium">
-            <span>🌍</span> {t("nominationPaths.allAfrica")} <CountBadge count={totalCount} variant="gold" />
+            <span>🌍</span> {t("nominationPaths.allAfrica")}
           </Button>
         </Link>
         <Link to="/nominate?region=nigeria">
           <Button variant="outline" size="sm" className="border-gold/30 text-gold hover:bg-gold/10 hover:border-gold/50 rounded-full gap-1.5 font-medium">
-            🇳🇬 {t("nominationPaths.nigeria")} <CountBadge count={nigeriaCount} variant="gold" />
+            🇳🇬 {t("nominationPaths.nigeria")}
           </Button>
         </Link>
         {africanRegions.map((region) => (

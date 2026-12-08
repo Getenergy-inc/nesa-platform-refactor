@@ -89,11 +89,9 @@
   },
   "actions": {
     "nominate": "Nominate",
-    "vote": "Vote",
     "donate": "Donate",
     "watchNow": "Watch Now",
     "learnMore": "Learn More",
-    "getTickets": "Get Tickets",
     "viewDetails": "View Details",
     "submit": "Submit",
     "cancel": "Cancel",

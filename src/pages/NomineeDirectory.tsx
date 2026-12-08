@@ -54,7 +54,7 @@ export default function NomineeDirectory() {
     <>
       <Helmet>
         <title>NESA-Africa 2026 Nominee Directory | Education Impact</title>
-        <meta name="description" content="Explore NESA Africa 2026 Award nominees across 14 categories, 15 regions (8 Africa + 7 Global), and 3 subcategories. Discover and support education champions across Africa." />
+        <meta name="description" content="Nominee Profiles and Review Status" />
       </Helmet>
 
       <div className="min-h-screen bg-charcoal">
@@ -74,7 +74,6 @@ export default function NomineeDirectory() {
                   </Badge>
                   <Badge variant="outline" className="border-emerald-500/30 text-emerald-400 text-xs">
                     <Sparkles className="w-3 h-3 mr-1" />
-                    {stats.totalNominees.toLocaleString()} Nominees
                   </Badge>
                 </div>
               </div>
@@ -185,7 +184,7 @@ export default function NomineeDirectory() {
                     className={`h-7 text-xs ${category === "all" ? "bg-gold/20 text-gold" : "text-ivory/40 hover:text-ivory"}`}
                     onClick={() => updateFilter("category", "all")}
                   >
-                    All ({stats.loadedNominees})
+                    All
                   </Button>
                   {categories.map(c => (
                     <Button
@@ -205,7 +204,7 @@ export default function NomineeDirectory() {
           <div className="mt-4 flex items-center justify-between">
             <p className="text-ivory/40 text-sm">
               Showing <span className="text-gold font-medium">{paginated.length}</span> of{" "}
-              <span className="text-ivory/60">{filtered.length.toLocaleString()}</span> nominees
+              Nominee Profiles and Review Status
               <span className="text-ivory/30 ml-2">• 2026 Season</span>
             </p>
           </div>

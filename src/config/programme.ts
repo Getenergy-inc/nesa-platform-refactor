@@ -198,3 +198,9 @@ export const ONLINE_GALA = {
 export const PROGRAMME_PUBLIC_NOTICE = `The NESA-Africa 2026 Online Recognition Programme is scheduled for ${PROGRAMME_END_LABEL}. Live participation is by invitation and operational approval. Public viewing information will be released after approval and technical testing.`;
 
 export const LEGACY_WINDOW_LABEL = "December 2026 – December 2027";
+
+export const NO_PUBLIC_VOTING = "No public voting in 2026.";
+export const NO_RECIPIENT_LIST = "2026 recognition decisions are in progress. No recipient list has been published.";
+export const PUBLICATION_PENDING = "Under review—publication pending.";
+export const NO_AUTHORISED_RECORDS = "No authorised records are available in this section yet.";
+export const FUTURE_PROGRAMME_NOTICE = "This page describes a proposed future programme evolution. The 2026 recognition process has no public voting. Future rules will apply only after formal approval and publication.";

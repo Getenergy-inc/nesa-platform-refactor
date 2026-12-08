@@ -210,11 +210,7 @@ function CategoryCard({ cat, index }: { cat: CategoryEntry; index: number }) {
 
       <div className="flex items-center gap-2 text-[11px] text-ivory/60 mb-4">
         <Users className="w-3.5 h-3.5 text-gold/70" />
-        <span>
-          {isEmpty
-            ? "Accepting nominations"
-            : `${cat.count.toLocaleString()} ${cat.count === 1 ? "nominee" : "nominees"}`}
-        </span>
+        <span>Nominee Profiles and Review Status</span>
       </div>
 
       {cat.topNominees.length > 0 ? (

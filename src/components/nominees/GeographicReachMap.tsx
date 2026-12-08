@@ -138,7 +138,7 @@ export function GeographicReachMap({ counts, loading }: GeographicReachMapProps)
               <div className="ed-geo-detail-head">
                 <MapPin className="ed-geo-detail-icon" aria-hidden />
                 <strong>{activeRegion.name}</strong>
-                <span className="ed-geo-count">{countFor(activeRegion.name)} nominees</span>
+
               </div>
               <p className="ed-geo-detail-countries">
                 {activeRegion.countries.slice(0, 6).join(" · ")}

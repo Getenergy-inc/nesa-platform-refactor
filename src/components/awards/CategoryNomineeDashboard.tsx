@@ -1,3 +1,5 @@
+import { OFFICIAL_NOMINATION_FORM_URL } from "@/config/nomination/officialGoogleForm";
+import { NO_AUTHORISED_RECORDS, PUBLIC_NOMINATION_STATUSES } from "@/config/programme";
 /**
  * CategoryNomineeDashboard — ONE reusable, category-slug-parameterised nominee
  * dashboard used across every real award category page.
@@ -5,34 +7,22 @@
  * - Reads live data from the public `public_nominees` view joined to the real
  *   `subcategories` / `categories` rows (existing public RLS, no new policies).
  * - Shows every real subcategory as a filter tab, including empty ones.
- * - Live per-subcategory counters queried at render time (no cache).
- * - "Nominate for this category" opens the existing nomination form inline in a
- *   modal, pre-scoped to the category (subcategory picked inside the form),
- *   behind the existing nominations StageGate.
+ * - The nomination CTA uses the official form behind the existing StageGate.
  */
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Loader2, Search, Sparkles, Users } from "lucide-react";
+import { Search, Sparkles, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { StageGate } from "@/components/StageGate";
-import { GoogleFormDisplay } from "@/components/nominate/GoogleFormDisplay";
-import { NativeCategoryNominationForm } from "@/components/awards/NativeCategoryNominationForm";
 import { InitialsAvatar } from "@/components/influencer-impact/InitialsAvatar";
 import { NomineeMediaImage } from "@/components/nominees/NomineeMediaImage";
 import { useNomineeMediaResolver } from "@/hooks/useNomineeMediaSourcing";
 
-import { resolveAwardForm } from "@/config/nomination/resolveAwardForm";
 import { getCategoryDisplayName } from "@/config/categoryDisplayBrand";
 import { cn } from "@/lib/utils";
 
@@ -69,13 +59,11 @@ export function CategoryNomineeDashboard({
 }: Props) {
   const [activeSub, setActiveSub] = useState<string>("all");
   const [query, setQuery] = useState("");
-  const [formOpen, setFormOpen] = useState(false);
   const { resolve } = useNomineeMediaResolver();
 
 
   const { data, isLoading } = useQuery({
     queryKey: ["category-nominee-dashboard", categorySlug],
-    // Live counters: always re-query on mount, never serve stale numbers.
     staleTime: 0,
     gcTime: 0,
     refetchOnMount: "always",
@@ -121,15 +109,6 @@ export function CategoryNomineeDashboard({
     },
   });
 
-  const counts = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const n of data?.nominees ?? []) {
-      if (!n.subcategory_id) continue;
-      map.set(n.subcategory_id, (map.get(n.subcategory_id) ?? 0) + 1);
-    }
-    return map;
-  }, [data]);
-
   const visible = useMemo(() => {
     const all = data?.nominees ?? [];
     const bySub = activeSub === "all" ? all : all.filter((n) => n.subcategory_id === activeSub);
@@ -143,14 +122,6 @@ export function CategoryNomineeDashboard({
 
   const brandName = getCategoryDisplayName(categorySlug, data?.category.name ?? "");
   const Heading = headingLevel;
-  const awardForm = data
-    ? resolveAwardForm(data.category.slug, data.category.name)
-    : undefined;
-  const googleFormReady =
-    !!awardForm &&
-    awardForm.status === "Active" &&
-    Boolean(awardForm.formEmbedUrl) &&
-    Boolean(awardForm.formPublicUrl);
 
   if (isLoading) {
     return (
@@ -169,7 +140,6 @@ export function CategoryNomineeDashboard({
 
   if (!data) return null;
 
-  const total = data.nominees.length;
 
   return (
     <section
@@ -190,34 +160,18 @@ export function CategoryNomineeDashboard({
             <Heading className="font-playfair text-2xl md:text-4xl font-bold text-white leading-tight">
               {brandName}
             </Heading>
-            <p className="mt-2 text-sm md:text-base text-white/65 max-w-3xl">
-              {total} nominee{total === 1 ? "" : "s"} across {data.subs.length}{" "}
-              subcategor{data.subs.length === 1 ? "y" : "ies"} — counts update live from the
-              verified nominee register.
-            </p>
+            <details className="mt-2 text-sm text-white/70">
+              <summary className="cursor-pointer">Nominee Profiles and Review Status</summary>
+              <ul className="ml-5 mt-2 list-disc">
+                {PUBLIC_NOMINATION_STATUSES.map((label) => <li key={label}>{label}</li>)}
+              </ul>
+            </details>
           </div>
-          <Button
-            size="lg"
+          <StageGate action="nominations"><Button asChild size="lg"
             className="bg-gold text-charcoal hover:bg-gold/90 rounded-full font-semibold shrink-0"
-            onClick={() => setFormOpen(true)}
           >
-            Nominate for this category
-          </Button>
-        </div>
-
-        {/* Counters */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          <span className="rounded-full border border-gold/40 bg-gold/10 px-3 py-1.5 text-xs font-semibold text-gold">
-            Total · {total}
-          </span>
-          {data.subs.map((s) => (
-            <span
-              key={`stat-${s.id}`}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white/70"
-            >
-              {s.name} · {counts.get(s.id) ?? 0}
-            </span>
-          ))}
+            <a href={OFFICIAL_NOMINATION_FORM_URL}>Open the Official Nomination Form</a>
+          </Button></StageGate>
         </div>
 
         {/* Search */}
@@ -247,10 +201,9 @@ export function CategoryNomineeDashboard({
                 : "border-gold/25 bg-white/[0.03] text-white/75 hover:bg-white/[0.08]",
             )}
           >
-            All ({total})
+            All
           </button>
           {data.subs.map((s) => {
-            const c = counts.get(s.id) ?? 0;
             const active = activeSub === s.id;
             return (
               <button
@@ -266,7 +219,7 @@ export function CategoryNomineeDashboard({
                     : "border-gold/25 bg-white/[0.03] text-white/75 hover:bg-white/[0.08]",
                 )}
               >
-                {s.name} ({c})
+                {s.name}
               </button>
             );
           })}
@@ -279,14 +232,11 @@ export function CategoryNomineeDashboard({
             <p className="text-white/85 font-medium">
               {query.trim()
                 ? "No nominees match your search — try a different name or organization."
-                : "No nominees yet in this subcategory — be the first to nominate"}
+                : NO_AUTHORISED_RECORDS}
             </p>
-            <Button
-              className="mt-5 rounded-full bg-gold text-charcoal hover:bg-gold/90"
-              onClick={() => setFormOpen(true)}
-            >
-              Nominate now
-            </Button>
+            <StageGate action="nominations"><Button asChild className="mt-5 rounded-full bg-gold text-charcoal hover:bg-gold/90">
+              <a href={OFFICIAL_NOMINATION_FORM_URL}>Open the Official Nomination Form</a>
+            </Button></StageGate>
           </div>
         ) : (
           <div className="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
@@ -346,42 +296,6 @@ export function CategoryNomineeDashboard({
         )}
       </div>
 
-      {/* Inline nomination modal — existing wizard/form, pre-scoped to category */}
-      <Dialog open={formOpen} onOpenChange={setFormOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-charcoal border-gold/30">
-          <DialogHeader>
-            <DialogTitle className="font-playfair text-gold text-xl md:text-2xl">
-              Nominate — {data.category.name}
-            </DialogTitle>
-          </DialogHeader>
-          <StageGate action="nominations">
-            {googleFormReady && awardForm ? (
-              <GoogleFormDisplay
-                title={awardForm.name}
-                status={awardForm.status}
-                formPublicUrl={awardForm.formPublicUrl}
-                formEmbedUrl={awardForm.formEmbedUrl}
-                gmail={awardForm.gmail}
-              />
-            ) : awardForm ? (
-              <NativeCategoryNominationForm form={awardForm} />
-            ) : (
-              <div className="rounded-xl border border-gold/25 bg-white/[0.03] p-5 text-white/80">
-                <p className="text-sm mb-4">
-                  The dedicated nomination form for this category opens on the main
-                  nomination page.
-                </p>
-                <Button asChild className="bg-gold text-charcoal hover:bg-gold/90">
-                  <Link to={`/nominate?category=${encodeURIComponent(data.category.slug)}`}>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin hidden" />
-                    Start nomination
-                  </Link>
-                </Button>
-              </div>
-            )}
-          </StageGate>
-        </DialogContent>
-      </Dialog>
     </section>
   );
 }

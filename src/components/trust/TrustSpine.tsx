@@ -64,7 +64,7 @@ export function GovernanceNote({ className }: { className?: string }) {
       className={className}
     >
       NESA-Africa is governed by an independent Board, a separate Awards Council
-      and an arms-length Nomination Review Committee. Judging panels are
+      and an arms-length Nominee Research Corps. Judging panels are
       conflict-of-interest screened and bound by published rubrics.
     </TrustCard>
   );
