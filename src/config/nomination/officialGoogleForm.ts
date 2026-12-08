@@ -1,8 +1,9 @@
+import { NOMINATION_FORM_URL } from "@/config/programme";
 // Official NESA-Africa 2026 nomination Google Form — the single destination
-// for every public nomination button and CTA. Change the link here only.
+// for every public nomination button and CTA.
 
 export const OFFICIAL_NOMINATION_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSeBqubtaJlGCsc6n_NUuL3j_o2DVPWhIrq8ifm7-W3Vn1GxtQ/viewform";
+  NOMINATION_FORM_URL ?? "https://docs.google.com/forms/d/e/1FAIpQLSeBqubtaJlGCsc6n_NUuL3j_o2DVPWhIrq8ifm7-W3Vn1GxtQ/viewform";
 
 export const OFFICIAL_NOMINATION_FORM_EMBED_URL = `${OFFICIAL_NOMINATION_FORM_URL}?embedded=true`;
 

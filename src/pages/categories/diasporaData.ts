@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 // Diaspora Education Impact — 2026 nominee data
 // One Platinum category, 8 geographic regions.
 // Identity consent and media consent are tracked independently.
@@ -143,7 +144,7 @@ export const THRESHOLD_ROWS: Array<{ criterion: string; threshold: string }> = [
 export const TIMELINE_ROWS = [
   { step: "Nominations open", date: "6 September – 21 November 2026", what: "Submit nominee profiles and evidence via the online portal" },
   { step: "Verification", date: "September 2026", what: "SCEF regional panels validate submissions against the Platinum threshold" },
-  { step: "NESA-Africa Recognition Gala", date: "28 December 2026", what: "Certificates awarded; feature spotlight on NESA TV" },
+  { step: "NESA-Africa Recognition Gala", date: PROGRAMME_END_LABEL, what: "Certificates awarded; feature spotlight on NESA TV" },
 ];
 
 export const FAQS_SPECIFIC = [

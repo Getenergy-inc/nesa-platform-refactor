@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 /**
  * NESA-Africa 2026 — Pathway Pages Content Bible
  * Single source of truth for all 9 Blue Garnet + 7 Platinum detailed category pages.
@@ -147,7 +148,7 @@ export const TIMELINE_STAGES = [
 ];
 
 export const GALA_NOTE =
-  "The NESA-Africa 2026 Online Recognition Programme is scheduled for Monday 28 December 2026. Participation is optional and does not affect recognition.";
+  `The NESA-Africa 2026 Online Recognition Programme is scheduled for ${PROGRAMME_END_LABEL}. Participation is optional and does not affect recognition.`;
 
 export const RECOGNITION_PACKAGE: Record<AwardTier, string[]> = {
   "blue-garnet": [

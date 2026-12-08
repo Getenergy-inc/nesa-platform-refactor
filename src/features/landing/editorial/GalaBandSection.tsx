@@ -13,7 +13,7 @@ export function GalaBandSection() {
       <h2 id="ed-gala-heading">{t("landingLean.programme.title", "Online Recognition Programme")}</h2>
       <div className="ed-gala-date">{t("landingLean.programme.date", `Online Recognition Programme · ${PROGRAMME_END_LABEL} · Online only`)}</div>
       <div className="mt-6 flex justify-center">
-        <CountdownTimer targetDate={GALA_COUNTDOWN_TARGET} label={t("landingLean.programme.countdown", "Until the online programme begins")} />
+        <CountdownTimer targetDate={GALA_COUNTDOWN_TARGET} label={t("landingLean.programme.countdown", "Until programme day")} />
       </div>
       <p className="mx-auto mt-6 max-w-2xl text-white/70">{t("landingLean.programme.scope", "A focused online programme with about 20–30 invited live participants, principally recognising up to nine Africa Education Icons, supported by approved Certificates of Recognition, interviews, documentaries and education-impact media.")}</p>
       <p className="mx-auto mt-4 max-w-2xl text-white/70">{PROGRAMME_PUBLIC_NOTICE}</p>

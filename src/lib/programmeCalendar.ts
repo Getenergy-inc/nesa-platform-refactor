@@ -1,11 +1,13 @@
-import { PROGRAMME_END } from "@/config/programme";
+import { PROGRAMME_END_DATE, PROGRAMME_END_LABEL } from "@/config/programme";
 
 const icsDate = (date: Date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 const escapeIcs = (value: string) => value.replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
 
 /** Downloadable calendar event for the canonical online-only programme. */
 export function createProgrammeIcs(now = new Date()): string {
-  const end = new Date(PROGRAMME_END.getTime() + 2 * 60 * 60 * 1000);
+  const end = new Date(PROGRAMME_END_DATE);
+  end.setUTCDate(end.getUTCDate() + 1);
+  const allDayDate = (iso: string) => iso.slice(0, 10).replace(/-/g, "");
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -14,11 +16,11 @@ export function createProgrammeIcs(now = new Date()): string {
     "BEGIN:VEVENT",
     "UID:nesa-africa-online-programme-2026@scef",
     `DTSTAMP:${icsDate(now)}`,
-    `DTSTART:${icsDate(PROGRAMME_END)}`,
-    `DTEND:${icsDate(end)}`,
+    `DTSTART;VALUE=DATE:${allDayDate(PROGRAMME_END_DATE)}`,
+    `DTEND;VALUE=DATE:${allDayDate(end.toISOString())}`,
     `SUMMARY:${escapeIcs("NESA-Africa 2026 Online Recognition Programme")}`,
     `LOCATION:${escapeIcs("Online only")}`,
-    `DESCRIPTION:${escapeIcs("Online Recognition Programme · Monday 28 December 2026 · Online only")}`,
+    `DESCRIPTION:${escapeIcs(`Online Recognition Programme · ${PROGRAMME_END_LABEL} · Online only`)}`,
     "END:VEVENT",
     "END:VCALENDAR",
     "",

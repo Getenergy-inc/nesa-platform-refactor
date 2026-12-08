@@ -1,3 +1,4 @@
+import { PROGRAMME_END_SHORT_LABEL } from "@/config/programme";
 import { TierArtworkBand, SchoolSupportBanner } from "@/features/tiers/TierPageExtras";
 import { TierDecisionPath, TierRecognitionBullets } from "@/features/tiers/TierContent2026";
 import { useTranslation } from "react-i18next";
@@ -84,7 +85,7 @@ const TIMELINE = [
   { date: "After submission", label: "NRRC Verification & Dossiers" },
   { date: "After eligibility review", label: "Independent Icon Judging" },
   { date: "After judging", label: "Governance Ratification" },
-  { date: "28 Dec 2026", label: "Online Recognition Programme" },
+  { date: PROGRAMME_END_SHORT_LABEL, label: "Online Recognition Programme" },
 ];
 
 const FAQ = [

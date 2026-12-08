@@ -1,0 +1,44 @@
+# Changelog
+
+## NESA-Africa 2026 corrections
+
+The baseline audit records the pinned source before the presentation updates.
+
+| File | Change |
+| --- | --- |
+| src/config/programme.ts | Added the approved programme facts, 4 tiers and 22 awards with existing slugs, review vocabulary, status lists and flags. Kept existing public date exports as aliases and reused the canonical nomination close date. |
+| src/config/nomination/officialGoogleForm.ts | Read the validated environment override through the shared module and kept the existing form as the default. The embed and existing CTA routing continue to use the adapter. |
+| .env.example, src/vite-env.d.ts, docs/ENV-VARIABLES.md | Added and documented the name of the public nomination form setting. |
+| src/config/announcements.ts | Used shared constants for the programme date and nomination window. |
+| src/config/brandHierarchy.ts | Removed the stale date from the programme comment. Existing consumers use the shared labels. |
+| src/config/navigation.ts | Used the compact date label for the programme navigation link. |
+| src/config/pageFAQs.ts | Used the programme date constant in the online-programme answer. |
+| src/config/sponsorCategories.ts | Used the programme date constant and removed physical table, red-carpet and Lagos copy from the programme partnership description. |
+| src/config/schedule.ts | Used the shared date for the 2026 display timeline and award phase. Kept the fallback dates for other editions. |
+| src/content/capability2026.ts | Used the shared programme date in the capability statement, date card and online-programme text. |
+| src/content/contentBible2026/pathwayPages.ts | Used the shared date in the programme notice. |
+| src/data/masterTimeline2026.ts | Used the canonical date for both the recognition milestone and its live coverage. |
+| src/data/recognitionJourney2026.ts | Used the canonical date for the programme day's date boundaries. |
+| src/features/landing/editorial/GalaBandSection.tsx | Described the countdown target as the programme day while the start time is pending. |
+| src/features/landing/editorial/IconGovernanceNote.tsx | Used the programme date in the English fallback for the Icon announcement. |
+| src/locales/en/common.json | Made the English programme summary accept the shared date. |
+| src/lib/programmeCalendar.ts | Kept calendar export available as an all-day date entry while the time is pending. |
+| src/pages/gala/GalaConsolidated.tsx | Used the shared date in programme copy and metadata, and removed the unconfirmed start time from the fallback. |
+| src/pages/about/About.tsx | Used the shared date in the programme lede. |
+| src/pages/about/AboutCanonicalContent.tsx | Used the shared date in the programme card and removed the duplicate date from its caption. |
+| src/pages/about/AboutCycle2026.tsx | Used the shared date in programme stats, the phase window, metadata, FAQs and positioning copy. |
+| src/pages/about/AboutSharedBlocks.tsx | Used the compact date in the online-programme card. |
+| src/pages/about/Timeline.tsx | Used the shared date in the programme status label. |
+| src/pages/awards/AfricaEducationIconRefactored.tsx | Used the compact date in the Icon programme milestone. |
+| src/pages/categories/FaithCategoryPage.tsx | Used the shared date in the programme milestone. |
+| src/pages/categories/diasporaData.ts | Used the shared date in the programme milestone. |
+| src/pages/categories/internationalEducationData.ts | Used the shared date in the programme milestone. |
+| src/pages/GFAWzipLinks.tsx | Used the shared date in the programme link description. |
+| src/pages/Partners.tsx | Used the shared date in programme copy and metadata. |
+| src/pages/region/NigeriaChapterTrack.tsx | Used the shared date in the online-programme notice. |
+| src/components/dashboard/AnnouncementsPanel.tsx | Used the shared date in the programme announcement title. |
+| src/components/nesa/SupportExperienceSection.tsx | Used the shared date in the programme card. |
+| src/config/__tests__/programme.test.ts | Added unit coverage for the catalogue, policy flags, statuses, dates and form URL validation. |
+| src/config/__tests__/siteNavigation.test.ts, src/test/gala-countdown.test.ts, src/test/gala-date-2026.test.ts, src/test/lean-framework-2026.test.ts, src/test/online-gala-focus.test.ts, src/test/programme-calendar.test.ts, src/test/timeline-date-validation.test.ts | Updated date and calendar expectations for the approved programme facts. |
+
+The authoritative named subcategory mapping is pending. Legacy eligibility, nomination keys, private research review and the Phase 0 approval mechanism continue to govern their existing workflows. See [open blockers](BLOCKERS.md) for the remaining review and publication decisions.

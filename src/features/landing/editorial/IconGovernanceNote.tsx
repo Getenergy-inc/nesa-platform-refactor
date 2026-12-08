@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 import { useTranslation } from "react-i18next";
 
 export function IconGovernanceNote() {
@@ -9,7 +10,7 @@ export function IconGovernanceNote() {
           {t("tier1.governance.note", "Icons are assessed by nine independent judges using published criteria, after NRRC research and eligibility approval. There is no public voting. Sponsors, partners and donors have no role in judging.")}
         </p>
         <p className="text-sm font-semibold leading-relaxed text-gold">
-          {t("tier1.governance.announcement", "The Africa Education Icons of the Decade will be announced at the Online Recognition Programme on 28 December 2026.")}
+          {t("tier1.governance.announcement", `The Africa Education Icons of the Decade will be announced at the Online Recognition Programme on ${PROGRAMME_END_LABEL}.`)}
         </p>
       </div>
     </div>

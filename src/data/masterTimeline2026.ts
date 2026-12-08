@@ -7,7 +7,7 @@
 //  • Africa Education Icon nominations: 6 September – 6 October 2026.
 //  • Gold-Blue Garnet, Platinum & Influencer Education Impact:
 //    6 September – 21 November 2026.
-//  • Recognition Gala: 28 December 2026, Lagos — rescheduled on 9 November 2026.
+//  • Online Recognition Programme: see the shared programme date.
 //  • Retired terminology: "voting", "public vote", "winners" (outside the Icon
 //    judges-only internal ranking). Gold-Blue Garnet, Platinum and Influencer
 //    Education Impact are NRC-verified Certificates of Recognition.
@@ -26,7 +26,7 @@ import {
   ICON_WINDOW_LABEL,
   NOMINATIONS_OPEN_LABEL,
 } from "@/config/nominationWindows2026";
-import { PROGRAMME_END_LABEL } from "@/config/programme";
+import { PROGRAMME_END_DATE, PROGRAMME_END_LABEL } from "@/config/programme";
 
 export type MasterTimelineTrack =
   | "activation"
@@ -588,7 +588,7 @@ export const MASTER_TIMELINE_2026: MasterTimelineEntry[
   {
     id: "tv-show-3",
     dateLabel: PROGRAMME_END_LABEL,
-    startsAt: "2026-12-28T00:00:00Z",
+    startsAt: `${PROGRAMME_END_DATE}T00:00:00Z`,
     milestone: "TV Showcase 3 — Gala Live Coverage",
     activity: "Live broadcast of the Online Recognition Programme, principally recognising up to nine verified Africa Education Icons of the Decade.",
     outcome: "Continental live coverage",
@@ -598,7 +598,7 @@ export const MASTER_TIMELINE_2026: MasterTimelineEntry[
   {
     id: "recognition-gala",
     dateLabel: PROGRAMME_END_LABEL,
-    startsAt: "2026-12-28T00:00:00Z",
+    startsAt: `${PROGRAMME_END_DATE}T00:00:00Z`,
     milestone: "NESA-Africa 2026 Online Recognition Programme",
     activity:
       "Principally recognise up to nine verified Africa Education Icons of the Decade through approved documentary profiles, interviews and digital presentations. Online only; approximately 20–30 approved participants may join the live production.",

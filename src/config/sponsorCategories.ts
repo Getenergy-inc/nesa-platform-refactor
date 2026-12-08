@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 // NESA-Africa 2026 — Sponsorship Categories
 // Drives the Sponsor mega-dropdown, hub page and individual category pages.
 
@@ -46,7 +47,7 @@ export const SPONSOR_CATEGORIES: SponsorCategory[] = [
     shortLabel: "Blue Garnet Gala",
     tagline: "Headline Africa's premier education awards night.",
     description:
-      "Headline, table, red-carpet, broadcast and branding partnerships for the Online Recognition Programme — 28 December 2026, Lagos.",
+      `Broadcast and branding partnerships for the Online Recognition Programme · ${PROGRAMME_END_LABEL} · online only.`,
     icon: Sparkles,
     accent: "from-gold/30 via-gold/10 to-transparent",
     audience: "C-suite executives, ministers, philanthropists, media and dignitaries from 54 African countries",

@@ -2,9 +2,8 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowRight, CalendarDays, Crown, Radio, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ONLINE_GALA, PROGRAMME_END_LABEL, PROGRAMME_PUBLIC_NOTICE } from "@/config/programme";
+import { ONLINE_GALA, PROGRAMME_END_DATE, PROGRAMME_END_LABEL, PROGRAMME_PUBLIC_NOTICE } from "@/config/programme";
 import { downloadProgrammeCalendar } from "@/lib/programmeCalendar";
-import { PROGRAMME_END_DATE } from "@/config/programme";
 import { YOUTUBE_CHANNEL } from "@/lib/youtube";
 import { ProgrammeVideo2026 } from "@/components/nesa/ProgrammeVideo2026";
 import rawVideos from "@/data/videos.json";
@@ -34,16 +33,17 @@ const PROGRAMME_ELEMENTS = [
 export default function GalaConsolidated() {
   const { t } = useTranslation("common");
   const tr = (key: string, text: string) => t(`programme2026.${key}`, { defaultValue: text });
+  const programmeSummary = t("onlineGala.summary", { programmeDate: PROGRAMME_END_LABEL });
   const programmeDay = new Date().toISOString().slice(0, 10) >= PROGRAMME_END_DATE;
   const videos = validateVideos(rawVideos).slice(0, 6);
   return (
     <>
       <Helmet>
         <title>NESA-Africa 2026 Online Recognition Programme</title>
-        <meta name="description" content={t("onlineGala.summary")} />
+        <meta name="description" content={programmeSummary} />
         <link rel="canonical" href="https://nesa.africa/programme/2026" />
         <meta property="og:title" content="NESA-Africa 2026 Online Recognition Programme" />
-        <meta property="og:description" content={t("onlineGala.summary")} />
+        <meta property="og:description" content={programmeSummary} />
         <meta property="og:url" content="https://nesa.africa/programme/2026" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -59,10 +59,10 @@ export default function GalaConsolidated() {
 
       <section id="overview" className="border-b border-gold/15 bg-charcoal py-16 text-white md:py-24">
         <div className="container mx-auto max-w-5xl px-4 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">{tr("date", `${PROGRAMME_END_LABEL} · 18:00 WAT · Online only`)}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">{tr("date", `${PROGRAMME_END_LABEL} · Online only`)}</p>
           <h1 className="mt-4 font-display text-4xl font-bold md:text-6xl">NESA-Africa 2026 <span className="text-gold">Online Recognition Programme</span></h1>
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-white/75">
-            {t("onlineGala.summary")}
+            {programmeSummary}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {programmeDay ? <Button asChild size="lg"><a href={`${YOUTUBE_CHANNEL.url}/live`} target="_blank" rel="noopener noreferrer">{tr("watchLive", "Watch live")}</a></Button> : <Button size="lg" onClick={downloadProgrammeCalendar}>{tr("calendar", "Add to calendar")}</Button>}

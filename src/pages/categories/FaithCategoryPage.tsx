@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 // Shared page component for faith-based Africa Regional category pages.
 // Renders the 11-section structure described in the 2026 refactor brief:
 // Hero · Overview · Who Qualifies + EDI · Subcategories · Nominate CTA ·
@@ -374,7 +375,7 @@ export function FaithCategoryPage({ config }: { config: FaithCategoryConfig }) {
             {[
               { step: "Nominations open", date: "6 September – 21 November 2026", what: "Submit institution nominations and supporting evidence via the online portal." },
               { step: "EDI Verification", date: "September 2026", what: "SCEF panels score submissions against the EDI Matrix." },
-              { step: "NESA-Africa Recognition Gala", date: "28 December 2026", what: "Certificates awarded; feature spotlight on NESA TV." },
+              { step: "NESA-Africa Recognition Gala", date: PROGRAMME_END_LABEL, what: "Certificates awarded; feature spotlight on NESA TV." },
             ].map((row) => (
               <Card key={row.step} className="bg-charcoal-light/40 border-gold/15">
                 <CardContent className="p-4 flex flex-col md:flex-row md:items-center gap-2 md:gap-6">

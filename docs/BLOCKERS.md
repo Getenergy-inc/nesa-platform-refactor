@@ -15,3 +15,5 @@ BLOCKER: Obtain approved contact details, policy documents and ownership/review 
 BLOCKER: Verify that any public nominee status and profiles are supported by consent, source evidence and authorized publication. Staged research candidates and source claims remain private.
 
 BLOCKER: Run approved checks in an isolated environment after the execution hold is lifted. GitHub Actions are disabled on this branch and runtime/build verification remains open.
+
+BLOCKER: Reconcile the remaining legacy timeline and award copy before release. The unresolved files include src/config/awards/tierCluster.ts, src/config/awards/subpageStory2026.ts, src/pages/awards/Winners.tsx and src/components/influencer-impact/ProjectTimelineSection.tsx. Their outdated dates occur alongside unconfirmed eligibility, outcome, sequence or venue claims.

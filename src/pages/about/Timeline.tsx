@@ -221,7 +221,7 @@ export default function Timeline() {
       step: "04",
       title: "Online Recognition Programme",
       body: ONLINE_GALA.copy.summary,
-      statusLabel: "Monday 28 December 2026 · Online",
+      statusLabel: `${PROGRAMME_END_LABEL} · Online`,
       tone: "sapphire",
     },
   ];

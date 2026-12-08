@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -37,7 +38,7 @@ const QUICK_ACTIONS = [
     icon: CreditCard,
     color: "hsl(var(--primary))",
     links: [
-      { label: "View Online Programme", href: "/programme/2026", icon: Globe, description: "Monday 28 December 2026 · online only" },
+      { label: "View Online Programme", href: "/programme/2026", icon: Globe, description: `${PROGRAMME_END_LABEL} · online only` },
       { label: "Donate Now", href: "/donate", icon: Heart, description: "Support education causes" },
       { label: "Become a Sponsor", href: "/partners", icon: Award, description: "Corporate partnerships" },
     ],

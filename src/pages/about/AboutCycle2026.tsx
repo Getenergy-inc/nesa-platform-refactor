@@ -1,3 +1,4 @@
+import { formatProgrammeEnd, PROGRAMME_END_LABEL } from "@/config/programme";
 // About NESA-Africa 2026 — inaugural public award cycle.
 // Institutional-register refactor: seal-anchored hero (AU/UN),
 // Nobel-style stat strip, Oscar-style tier spotlight, process
@@ -23,7 +24,7 @@ const STATS_2026 = [
   { value: "9", label: "Icon NRRC Members", sub: "Three per Icon category" },
   { value: "9", label: "Independent Icon Judges", sub: "Icon tier only" },
   { value: "0", label: "Public Voting", sub: "No public voting in 2026" },
-  { value: "28 Dec", label: "Online Programme", sub: "Monday 28 December 2026" },
+  { value: formatProgrammeEnd("en-GB", { day: "numeric", month: "short" }), label: "Online Programme", sub: PROGRAMME_END_LABEL },
 ];
 
 const PHASES_2026: TimelinePhase[] = [
@@ -75,7 +76,7 @@ const PHASES_2026: TimelinePhase[] = [
   },
   {
     phaseName: "Online Recognition Programme",
-    window: "Monday 28 December 2026 · Online",
+    window: `${PROGRAMME_END_LABEL} · Online`,
     status: "upcoming",
     spotlight: true,
     events: [
@@ -97,7 +98,7 @@ export default function AboutCycle2026() {
     <>
       <AboutSeo
         title="About NESA-Africa 2026 · Inaugural Public Award Cycle"
-        description="NESA-Africa 2026 is a focused evidence-led recognition and documentation programme culminating in an online programme on 28 December 2026."
+        description={`NESA-Africa 2026 is a focused evidence-led recognition and documentation programme culminating in an online programme on ${PROGRAMME_END_LABEL}.`}
         path="/about/nesa-africa-2026"
         breadcrumbs={[
           { name: "Home", path: "/" },
@@ -106,7 +107,7 @@ export default function AboutCycle2026() {
         ]}
         faqs={[
           { question: "When do NESA-Africa 2026 nominations open?", answer: "Public nominations are open 9 November 2026 – 31 March 2027." },
-          { question: "When is the NESA-Africa 2026 Online Recognition Programme?", answer: "The online programme takes place on Monday, 28 December 2026 with approximately 20–30 invited live participants and up to nine Africa Education Icons." },
+          { question: "When is the NESA-Africa 2026 Online Recognition Programme?", answer: `The online programme takes place on ${PROGRAMME_END_LABEL} with approximately 20–30 invited live participants and up to nine Africa Education Icons.` },
           { question: "Is there any public voting in the 2026 cycle?", answer: "No. There is no public voting mechanism at any stage of the 2026 cycle. Recognition is determined exclusively through Nominee Research and Review Corps verification, the EDI Matrix, and — for the Icon Award only — independent judging and Governance ratification." },
         ]}
       />
@@ -114,7 +115,7 @@ export default function AboutCycle2026() {
       <AboutSealHero
         eyebrow="Inaugural Public Cycle"
         title={<>About <span className="text-gold">NESA-Africa 2026</span></>}
-        positioning="NESA-Africa 2026 is a focused evidence-led recognition and documentation programme culminating in an online programme on 28 December 2026."
+        positioning={`NESA-Africa 2026 is a focused evidence-led recognition and documentation programme culminating in an online programme on ${PROGRAMME_END_LABEL}.`}
         cyclePhase="Four recognition tiers · 22 main awards · 90 subcategories · Nine Icon NRRC members · Nine independent Icon judges · No public or AGC voting"
         primaryCta={{ label: "Submit a Nomination", href: "/nominate", icon: "nominate" }}
         secondaryCta={{ label: "Non-Influence Declaration", href: "#non-influence-protocol" }}

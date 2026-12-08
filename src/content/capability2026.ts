@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 // NESA-Africa 2026 Capability Statement — canonical content module.
 // Single source of truth for the approved 2026 copy. Sections may consume
 // individual constants without touching layout. Do NOT introduce visual
@@ -10,7 +11,7 @@ export const POSITIONING = {
   mandate: "Recognising Africa’s Education Enablers",
   theme: "The African Blue-Garnet Awards for Recognising Africa’s Education Enablers",
   flagshipEvent: "NESA-Africa 2026 Online Recognition Programme",
-  date: "Monday 28 December 2026",
+  date: PROGRAMME_END_LABEL,
   location: "Online only",
   organisedBy: "Santos Creations Educational Foundation",
   impactPartners: ["EduAid-Africa", "Rebuild My School Africa"],
@@ -41,7 +42,7 @@ export const ABOUT_INTRO = {
   body: [
     "NESA-Africa exists to celebrate and support the Enablers of Education for All Across Africa — the individuals, organisations, institutions and partnerships creating real educational impact through leadership, funding, innovation, advocacy, service, public policy, media influence and community transformation.",
     "Through nominations, verification, independent judging, public participation, media storytelling, recognition events and post-award impact programmes, NESA-Africa provides a trusted continental platform for recognising education impact.",
-    "The 2026 edition is themed The African Blue-Garnet Awards for Recognising Africa’s Education Enablers. The focused online recognition programme takes place on Monday 28 December 2026.",
+    `The 2026 edition is themed The African Blue-Garnet Awards for Recognising Africa’s Education Enablers. The focused online recognition programme takes place on ${PROGRAMME_END_LABEL}.`,
   ],
 } as const;
 
@@ -85,7 +86,7 @@ export const CORE_IDENTITY = [
   { label: "Positioning", value: "Africa's Education Recognition & Impact Platform" },
   { label: "Core Mandate", value: "Recognising Africa’s Education Enablers" },
   { label: "Flagship Event", value: "NESA-Africa 2026 Online Recognition Programme" },
-  { label: "Date", value: "Monday 28 December 2026" },
+  { label: "Date", value: PROGRAMME_END_LABEL },
   { label: "Location", value: "Online only" },
   { label: "Organised By", value: "Santos Creations Educational Foundation" },
   { label: "Impact Partners", value: "EduAid-Africa and Rebuild My School Africa" },
@@ -187,7 +188,7 @@ export const CONTINENTAL_REACH =
 export const KEY_PROGRAMMES = [
   {
     title: "NESA-Africa 2026 Online Recognition Programme",
-    body: "A focused online programme recognising up to nine Africa Education Icons, with approved Certificates of Recognition, interviews, documentaries and education-impact media. Monday 28 December 2026 · online only.",
+    body: `A focused online programme recognising up to nine Africa Education Icons, with approved Certificates of Recognition, interviews, documentaries and education-impact media. ${PROGRAMME_END_LABEL} · online only.`,
   },
   {
     title: "Africa Education Hall of Fame",

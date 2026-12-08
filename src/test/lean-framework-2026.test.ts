@@ -19,7 +19,7 @@ describe("approved lean framework", () => {
   });
 
   it("keeps the online programme free of physical attendance and tickets", () => {
-    expect(PROGRAMME_PUBLIC_NOTICE).toContain("Monday 28 December 2026");
+    expect(PROGRAMME_PUBLIC_NOTICE).toContain("Sunday 13 December 2026");
     expect(PROGRAMME_PUBLIC_NOTICE).not.toContain("Lagos");
     expect(PROGRAMME_PUBLIC_NOTICE).not.toContain("ticket");
   });

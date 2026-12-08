@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Ticket, ShoppingBag, Music, ArrowRight, Users, Globe } from "lucide-react";
@@ -22,7 +23,7 @@ interface CardItem {
 const items: CardItem[] = [
   {
     icon: Globe,
-    eyebrow: "Monday 28 December 2026 · Online only",
+    eyebrow: `${PROGRAMME_END_LABEL} · Online only`,
     title: "Explore the Online Recognition Programme",
     description:
       "Discover the focused programme recognising up to nine Africa Education Icons through approved interviews, documentaries and education-impact media.",

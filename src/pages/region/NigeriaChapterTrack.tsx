@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 import { Helmet } from "react-helmet-async";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -78,7 +79,7 @@ export default function NigeriaChapterTrack() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-white/60 text-sm mb-4">
-                    Monday 28 December 2026 · online only. Public viewing information follows approval and technical testing.
+                    {PROGRAMME_END_LABEL} · online only. Public viewing information follows approval and technical testing.
                   </p>
                   <Link to="/programme/2026" className="text-sm font-semibold text-emerald-400 hover:underline">Programme details →</Link>
                 </CardContent>

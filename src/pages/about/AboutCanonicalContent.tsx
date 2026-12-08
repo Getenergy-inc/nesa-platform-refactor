@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 // AboutCanonicalContent — canonical /about facts block.
 // Award-show density: one declarative line per idea, tables and stat callouts
 // instead of paragraph stacks. All governance / non-influence / no-public-voting
@@ -273,9 +274,9 @@ export function AboutCanonicalContent() {
             <p className="text-xs uppercase tracking-[0.25em] text-ivory/55 mb-2">
               2026 Online Recognition Programme
             </p>
-            <p className="font-mono text-2xl md:text-3xl text-gold">28 December 2026</p>
+            <p className="font-mono text-2xl md:text-3xl text-gold">{PROGRAMME_END_LABEL}</p>
             <p className="text-sm text-ivory/70 mt-2">
-              Monday, 28 December 2026 · Online. No public physical gala, ticket sale, corporate table or public venue is currently authorised.
+              Online only. No public physical gala, ticket sale, corporate table or public venue is currently authorised.
             </p>
           </div>
           <div className="rounded-2xl border border-gold/25 bg-white/[0.03] p-6">

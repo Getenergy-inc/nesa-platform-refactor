@@ -1,3 +1,4 @@
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 /**
  * Announcements + Quick Links panel for the dashboard
  */
@@ -14,7 +15,7 @@ const announcements = [
   },
   {
     id: 2,
-    title: "NESA-Africa Online Recognition Programme — 28 December 2026",
+    title: `NESA-Africa Online Recognition Programme — ${PROGRAMME_END_LABEL}`,
     date: "Save the Date",
     highlight: false,
   },

@@ -2,7 +2,7 @@
 // All dates are relative to the current season - NO hardcoded years in UI
 
 import { type StageAction } from "./season";
-import { GALA_COUNTDOWN_TARGET } from "./programme";
+import { GALA_COUNTDOWN_TARGET, PROGRAMME_END_LABEL } from "./programme";
 
 export interface ScheduledEvent {
   id: string;
@@ -125,7 +125,7 @@ export interface ScheduleTemplate {
 // Pre-nomination activation 1–31 Jul · Jury onboarding 29 Jun – 10 Sep
 // PUBLIC NOMINATIONS OPEN FOR ALL 4 TIERS: 6 September 2026
 // Icon nominations 1 Aug – 12 Sep · Platinum show 7 Aug · Icon show 21 Aug
-// Gold review 15 Aug – 15 Sep · Gold winners 16 Sep · Blue Garnet review 16 Sep – 22 Oct · Gala 28 Dec 2026
+// Gold review 15 Aug – 15 Sep · Gold winners 16 Sep · Blue Garnet review 16 Sep – 22 Oct · online programme date in programme.ts
 export const DEFAULT_SCHEDULE_TEMPLATE: ScheduleTemplate = {
   nominationReview: {
     nrcReviewStart: { monthDay: "05-01", yearOffset: 0 },
@@ -217,7 +217,6 @@ export function buildScheduledEvents(
         id: "blue-garnet-gala",
         name: "NESA-Africa Online Recognition Programme",
         type: "gala",
-        // Canonical programme date: 28 Dec 2026 (see config/programme.ts)
         date: awardYear === 2026 ? GALA_COUNTDOWN_TARGET : createSeasonDate(awardYear, template.galas.blueGarnetGala.monthDay, template.galas.blueGarnetGala.yearOffset),
         description: "Focused online recognition of up to nine Africa Education Icons",
         venue: "Online only",
@@ -401,9 +400,9 @@ export function buildTimeline(
     {
       id: "phase-7-gala",
       phase: "Phase 7 · Gold–Blue Garnet Awards Gala",
-      dateRange: `28 December ${ceremonyYear}`,
+      dateRange: awardYear === 2026 ? PROGRAMME_END_LABEL : `28 December ${ceremonyYear}`,
       description:
-        "Africa's flagship education recognition ceremony on 28 December 2026 celebrating the continent's leading Education Enablers across 15 regions (8 Africa + 7 Global).",
+        "The online recognition programme celebrates Education Enablers and principally recognises up to nine Africa Education Icons.",
       type: "gala",
     },
     {
@@ -476,7 +475,7 @@ export function buildAwardPhases(awardYear: number): AwardPhaseConfig[] {
       title: "Blue Garnet Award",
       subtitle: "Highest Competitive Honour",
       period: `16 September – 13 December ${ceremonyYear}`,
-      showDate: `28 December ${ceremonyYear} (Gala)`,
+      showDate: awardYear === 2026 ? PROGRAMME_END_LABEL : `28 December ${ceremonyYear} (Gala)`,
       iconName: "Gem",
       features: [
         "From 135 Gold Certificate winners",
