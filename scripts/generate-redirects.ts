@@ -78,8 +78,6 @@ const legacy301: Array<[string, string]> = [
   ["/meet-our-judges", "/judges"],
   ["/meet-our-volunteers", "/volunteers"],
   // Awards aliases
-  ["/awards/blue-garnet-categories", "/awards/blue-garnet"],
-  ["/awards/platinum-certificate-categories", "/awards/platinum"],
   ["/awards/influencers-education-impact", "/awards/influencer-education"],
   ["/awards/eligibility-criteria", "/guidelines/nominees"],
   ["/awards/nomination-process", "/nominate"],
@@ -169,15 +167,23 @@ const FORCE_LIVE_ROUTE_REDIRECTS = new Set([
   "/special-needs-education-support",
 ]);
 
+// Redirect award aliases to the same criteria pages and filtered directory as the app.
+const awardAliasPattern = /<Route path="([^"]+)" element=\{<Navigate to="([^"]+)" replace \/>\} \/>/g;
+const awardAliases = Array.from(source.matchAll(awardAliasPattern))
+  .map(([, from, to]): [string, string] => [from, to])
+  .filter(([, to]) => /^\/awards\/(?:africa-education-icon|influencers-education-impact|platinum-certificate-categories|blue-garnet-categories|categories)(?:[/?]|$)/.test(to));
+const awardAliasSources = new Set(awardAliases.map(([from]) => from));
+
 const legacyBlock = legacy301
-  .filter(([from]) => !rawPaths.has(from) || FORCE_LIVE_ROUTE_REDIRECTS.has(from))
+  .filter(([from]) => !awardAliasSources.has(from) && (!rawPaths.has(from) || FORCE_LIVE_ROUTE_REDIRECTS.has(from)))
+  .concat(awardAliases)
   .map(([from, to]) => rule(from, to, 301))
   .join("\n");
 
 const unpublished2027Paths = new Set(["/about/nesa-africa-2027", "/about/2027"]);
 const unpublishedBlock = [...unpublished2027Paths].map((path) => rule(path, "/about", 302)).join("\n");
 
-const publicSpaPaths = spaPaths.filter((path) => !FORCE_LIVE_ROUTE_REDIRECTS.has(path) && !unpublished2027Paths.has(path));
+const publicSpaPaths = spaPaths.filter((path) => !FORCE_LIVE_ROUTE_REDIRECTS.has(path) && !unpublished2027Paths.has(path) && !awardAliasSources.has(path));
 const spaBlock = publicSpaPaths.map((p) => rule(p, "/index.html", 200)).join("\n");
 
 const tail = `

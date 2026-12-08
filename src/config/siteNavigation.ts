@@ -1,5 +1,7 @@
 // Canonical NESA-Africa 2026 public navigation.
 // Owner-approved labels and destinations; route guards remain authoritative.
+import { AWARD_TIER_PATHS } from "@/config/awardCatalogue2026";
+import { TERMINOLOGY } from "@/config/programme";
 import { NOMINATE_CTA } from "./campaignPhase";
 
 export interface NavChild { label: string; href: string; description?: string }
@@ -29,10 +31,10 @@ export const SITE_NAV: NavItem[] = [
   ] },
   { label: "Awards", href: "/awards", children: [
     { label: "How Recognition Works", href: "/awards#how" },
-    { label: "Africa Education Icon", href: "/awards/africa-education-icon" },
-    { label: "Influencers Education Impact", href: "/awards/influencer-education-impact" },
-    { label: "Platinum Certificate", href: "/awards/platinum-recognition" },
-    { label: "Gold–Blue Garnet", href: "/awards/gold-blue-garnet" },
+    { label: "Africa Education Icon", href: AWARD_TIER_PATHS[1] },
+    { label: "Influencers Education Impact", href: AWARD_TIER_PATHS[2] },
+    { label: "Platinum Certificate", href: AWARD_TIER_PATHS[3] },
+    { label: TERMINOLOGY.goldBlueGarnet, href: AWARD_TIER_PATHS[4] },
     { label: "Timeline", href: "/awards#timeline" },
   ] },
   { label: "Nominate", href: "/nominate" },

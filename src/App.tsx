@@ -145,17 +145,9 @@ import Impact from "./pages/Impact";
 import Videos from "./pages/Videos";
 
 // Award Pages
-import PlatinumAward from "./pages/awards/PlatinumAward";
-import PlatinumDiasporaPage from "./pages/awards/PlatinumDiasporaPage";
-import IconAward from "./pages/awards/IconAward";
-import AfricaEducationIconRefactored from "./pages/awards/AfricaEducationIconRefactored";
-import GoldAward from "./pages/awards/GoldAward";
-import BlueGarnetAward from "./pages/awards/BlueGarnetAward";
 import GoldSpecialRecognition from "./pages/awards/GoldSpecialRecognition";
-import InfluencerImpact2026 from "./pages/awards/InfluencerImpact2026";
 import InfluencerNomineesDirectoryPage from "./pages/awards/InfluencerNomineesDirectoryPage";
 import InfluencerSubcategoryPage from "./pages/awards/InfluencerSubcategoryPage";
-import DigitalVoices from "./pages/awards/DigitalVoices";
 import Winners from "./pages/awards/Winners";
 import GovernancePage from "./pages/GovernancePage";
 import EDXMatrixPage from "./pages/EDXMatrixPage";
@@ -172,38 +164,13 @@ const WithFirewall = ({ children }: { children: React.ReactNode }) => (
   </>
 );
 
-// Category Pages (data-driven)
-import {
-  CSREducationAfrica,
-  CSREducationNigeria,
-  EduTechAfrica,
-  MediaAdvocacyNigeria,
-  NGOEducationNigeria,
-  NGOEducationAfrica,
-  STEMEducationAfrica,
-  CreativeArtsNigeria,
-  EducationFriendlyStateNigeria,
-  LibraryNigeria,
-  ResearchDevelopmentNigeria,
-  ChristianEducationAfrica,
-  IslamicEducationAfrica,
-  PoliticalLeadersNigeria,
-  InternationalEducation,
-  DiasporaEducation,
-  AfricaEducationIcon,
-} from "./pages/categories/index";
-
 // Refactored Award Category architecture (Phase 18B)
 import CategoryMasterIndex from "./pages/awards/CategoryMasterIndex";
-import BlueGarnetCategoriesIndex from "./pages/awards/BlueGarnetCategoriesIndex";
-import PlatinumCategoriesIndex from "./pages/awards/PlatinumCategoriesIndex";
-import InfluencersCategoriesIndex from "./pages/awards/InfluencersCategoriesIndex";
 import AwardCategoryRoute from "./pages/awards/AwardCategoryRoute";
 import AwardsRegionPage from "./pages/awards/AwardsRegionPage";
 import PillarsHub from "./pages/awards/PillarsHub";
 import PillarPage from "./pages/awards/PillarPage";
 import AwardSpinePage from "./pages/awards/AwardSpinePage";
-import EighteenCategoriesPage from "./pages/awards/EighteenCategoriesPage";
 import CategoryDetailPage from "./pages/awards/CategoryDetailPage";
 import TierCategorySubcategoryPage from "./pages/awards/TierCategorySubcategoryPage";
 import ResearchPathwayPage from "./pages/awards/ResearchPathwayPage";
@@ -224,7 +191,7 @@ import LegacyCategoryRedirect from "./components/routing/LegacyCategoryRedirect"
 import { LEGACY_RECOGNITION_REDIRECTS } from "./config/legacyRecognitionRedirects";
 import { REFACTOR_REDIRECTS_2026 } from "./config/refactorRedirects2026";
 
-import { ICON_CATEGORY, buildRedirectMap as buildCategoryRedirects } from "./config/awardCategories";
+import { buildRedirectMap as buildCategoryRedirects } from "./config/awardCategories";
 
 // Media Pages
 import MediaHub from "./pages/media/MediaHub";
@@ -754,10 +721,10 @@ const App = () => (
 
                   {/* === 22-page canonical spec (2026 final refactor) === */}
                   {/* Short tier aliases (canonical URLs per spec) */}
-                  <Route path="/africa-education-icon" element={<WithLayout><IconAward /></WithLayout>} />
-                  <Route path="/gold-blue-garnet" element={<WithLayout><BlueGarnetAward /></WithLayout>} />
-                  <Route path="/platinum" element={<WithLayout><PlatinumAward /></WithLayout>} />
-                  <Route path="/influencer-impact" element={<InfluencerImpact2026 />} />
+                  <Route path="/africa-education-icon" element={<Navigate to="/awards/africa-education-icon" replace />} />
+                  <Route path="/gold-blue-garnet" element={<Navigate to="/awards/blue-garnet-categories" replace />} />
+                  <Route path="/platinum" element={<Navigate to="/awards/platinum-certificate-categories" replace />} />
+                  <Route path="/influencer-impact" element={<Navigate to="/awards/influencers-education-impact" replace />} />
                   <Route path="/endorsements" element={<WithLayout><EndorsementsPage /></WithLayout>} />
 
 
@@ -902,14 +869,7 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  <Route
-                    path="/awards/18-categories"
-                    element={
-                      <WithLayout>
-                        <EighteenCategoriesPage />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/awards/18-categories" element={<Navigate to="/awards/categories" replace />} />
                   <Route
                     path="/awards/18-categories/:categorySlug"
                     element={
@@ -918,10 +878,7 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  <Route
-                    path="/awards/gold-blue-garnet/categories"
-                    element={<Navigate to="/awards/18-categories" replace />}
-                  />
+                  <Route path="/awards/gold-blue-garnet/categories" element={<Navigate to="/awards/categories?tier=4" replace />} />
                   <Route
                     path="/awards/gold-blue-garnet/:categorySlug"
                     element={
@@ -949,54 +906,12 @@ const App = () => (
 
 
 
-                  <Route
-                    path="/awards/blue-garnet-categories"
-                    element={
-                      <WithLayout>
-                        <BlueGarnetCategoriesIndex />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/blue-garnet-categories/:slug"
-                    element={
-                      <WithLayout>
-                        <AwardCategoryRoute />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/platinum-certificate-categories"
-                    element={
-                      <WithLayout>
-                        <PlatinumCategoriesIndex />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/platinum-certificate-categories/:slug"
-                    element={
-                      <WithLayout>
-                        <AwardCategoryRoute />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/influencers-education-impact"
-                    element={
-                      <WithLayout>
-                        <InfluencersCategoriesIndex />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/influencers-education-impact/:slug"
-                    element={
-                      <WithLayout>
-                        <AwardCategoryRoute />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/awards/blue-garnet-categories" element={<WithLayout><AwardCategoryRoute tier={4} /></WithLayout>} />
+                  <Route path="/awards/blue-garnet-categories/:slug" element={<WithLayout><AwardCategoryRoute tier={4} detail /></WithLayout>} />
+                  <Route path="/awards/platinum-certificate-categories" element={<WithLayout><AwardCategoryRoute tier={3} /></WithLayout>} />
+                  <Route path="/awards/platinum-certificate-categories/:slug" element={<WithLayout><AwardCategoryRoute tier={3} detail /></WithLayout>} />
+                  <Route path="/awards/influencers-education-impact" element={<WithLayout><AwardCategoryRoute tier={2} /></WithLayout>} />
+                  <Route path="/awards/influencers-education-impact/:slug" element={<WithLayout><AwardCategoryRoute tier={2} detail /></WithLayout>} />
 
                   {/* Programmatic legacy → canonical redirects for category URLs */}
                   {buildCategoryRedirects().map(({ from, to }) => (
@@ -1015,47 +930,23 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  <Route path="/awards/platinum" element={<Navigate to="/awards/platinum-recognition" replace />} />
-                  <Route
-                    path="/awards/icon"
-                    element={
-                      <WithLayout>
-                        <IconAward />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/gold"
-                    element={
-                      <WithLayout>
-                        <GoldAward />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/blue-garnet"
-                    element={
-                      <WithLayout>
-                        <BlueGarnetAward />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/influencers-education-impact-2026-recognition"
-                    element={<InfluencerImpact2026 />}
-                  />
+                  <Route path="/awards/platinum" element={<Navigate to="/awards/platinum-certificate-categories" replace />} />
+                  <Route path="/awards/icon" element={<Navigate to="/awards/africa-education-icon" replace />} />
+                  <Route path="/awards/gold" element={<Navigate to="/awards/blue-garnet-categories" replace />} />
+                  <Route path="/awards/blue-garnet" element={<Navigate to="/awards/blue-garnet-categories" replace />} />
+                  <Route path="/awards/influencers-education-impact-2026-recognition" element={<Navigate to="/awards/influencers-education-impact" replace />} />
                   {/* Simplified Awards dropdown canonical URLs — keep these alive so the gateway never 404s */}
                   <Route path="/awards/recognition-architecture" element={<Navigate to="/awards" replace />} />
-                  <Route path="/awards/gold-blue-garnet" element={<WithLayout><BlueGarnetAward /></WithLayout>} />
-                  <Route path="/awards/platinum-recognition" element={<WithLayout><PlatinumAward /></WithLayout>} />
-                  <Route path="/awards/platinum-recognition/diaspora" element={<WithLayout><PlatinumDiasporaPage /></WithLayout>} />
-                  <Route path="/awards/platinum/diaspora" element={<Navigate to="/awards/platinum-recognition/diaspora" replace />} />
-                  <Route path="/awards/influencer-education-impact" element={<InfluencerImpact2026 />} />
+                  <Route path="/awards/gold-blue-garnet" element={<Navigate to="/awards/blue-garnet-categories" replace />} />
+                  <Route path="/awards/platinum-recognition" element={<Navigate to="/awards/platinum-certificate-categories" replace />} />
+                  <Route path="/awards/platinum-recognition/diaspora" element={<Navigate to="/awards/platinum-certificate-categories/diaspora-impact" replace />} />
+                  <Route path="/awards/platinum/diaspora" element={<Navigate to="/awards/platinum-certificate-categories/diaspora-impact" replace />} />
+                  <Route path="/awards/influencer-education-impact" element={<Navigate to="/awards/influencers-education-impact" replace />} />
                   <Route path="/awards/influencer-education-impact/nominees" element={<InfluencerNomineesDirectoryPage />} />
                   <Route path="/nominees/influencer-education-impact/:sub" element={<WithLayout><InfluencerSubcategoryPage /></WithLayout>} />
-                  <Route path="/recognition/influencer-education-impact/african-social-media-influencers" element={<WithLayout><InfluencerSubcategoryPage slugOverride="african-social-media-influencers" /></WithLayout>} />
-                  <Route path="/recognition/influencer-education-impact/african-sports-icons-supporting-education" element={<WithLayout><InfluencerSubcategoryPage slugOverride="african-sports-icons-supporting-education" /></WithLayout>} />
-                  <Route path="/recognition/influencer-education-impact/african-music-icons-supporting-education" element={<WithLayout><InfluencerSubcategoryPage slugOverride="african-music-icons-supporting-education" /></WithLayout>} />
+                  <Route path="/recognition/influencer-education-impact/african-social-media-influencers" element={<Navigate to="/awards/influencers-education-impact/social-media" replace />} />
+                  <Route path="/recognition/influencer-education-impact/african-sports-icons-supporting-education" element={<Navigate to="/awards/influencers-education-impact/sports" replace />} />
+                  <Route path="/recognition/influencer-education-impact/african-music-icons-supporting-education" element={<Navigate to="/awards/influencers-education-impact/music" replace />} />
 
                   {/* Standardized 4-subpage cluster (About · Criteria · Nominees · Nominate) for each recognition tier */}
                   <Route path="/awards/:tier/about" element={<WithLayout><TierClusterPage subpage="about" /></WithLayout>} />
@@ -1158,14 +1049,8 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  <Route
-                    path="/awards/africa-education-icon"
-                    element={
-                      <WithLayout>
-                        <AfricaEducationIconRefactored />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/awards/africa-education-icon" element={<WithLayout><AwardCategoryRoute tier={1} /></WithLayout>} />
+                  <Route path="/awards/africa-education-icon/:slug" element={<WithLayout><AwardCategoryRoute tier={1} detail /></WithLayout>} />
                   <Route
                     path="/awards/africa-education-icon/nominees"
                     element={<Navigate to="/nominees/africa-education-icon-award" replace />}
@@ -1207,11 +1092,11 @@ const App = () => (
                       Renders existing tier & category components at the
                       authoritative /recognition/{tier}[/{category}] URLs.
                       Legacy /awards/* paths remain as aliases/redirects. */}
-                  <Route path="/recognition/gold-blue-garnet" element={<WithLayout><BlueGarnetAward /></WithLayout>} />
-                  <Route path="/recognition/platinum" element={<WithLayout><PlatinumAward /></WithLayout>} />
-                  <Route path="/recognition/africa-education-icon" element={<WithLayout><IconAward /></WithLayout>} />
-                  <Route path="/recognition/influencer-education-impact" element={<InfluencerImpact2026 />} />
-                  <Route path="/recognition/influencers" element={<InfluencerImpact2026 />} />
+                  <Route path="/recognition/gold-blue-garnet" element={<Navigate to="/awards/blue-garnet-categories" replace />} />
+                  <Route path="/recognition/platinum" element={<Navigate to="/awards/platinum-certificate-categories" replace />} />
+                  <Route path="/recognition/africa-education-icon" element={<Navigate to="/awards/africa-education-icon" replace />} />
+                  <Route path="/recognition/influencer-education-impact" element={<Navigate to="/awards/influencers-education-impact" replace />} />
+                  <Route path="/recognition/influencers" element={<Navigate to="/awards/influencers-education-impact" replace />} />
                   {/* 3-segment subcategory routes remain */}
                   <Route path="/recognition/gold-blue-garnet/:categorySlug/:subcategorySlug" element={<WithLayout><TierCategorySubcategoryPage /></WithLayout>} />
                   <Route path="/recognition/research/:categorySlug/:pathwaySlug" element={<WithLayout><ResearchPathwayPage /></WithLayout>} />
@@ -1268,101 +1153,21 @@ const App = () => (
                   <Route path="/awards/explore/:pathwaySlug/:categorySlug/:subcategorySlug" element={<WithLayout><AwardSpinePage /></WithLayout>} />
 
 
-                  <Route
-                    path="/awards/csr-education"
-                    element={
-                      <WithLayout>
-                        <CSREducationAfrica />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/csr-for-education"
-                    element={<Navigate to="/awards/csr-education" replace />}
-                  />
-                  <Route
-                    path="/awards/influencer-education"
-                    element={
-                      <WithLayout>
-                        <DigitalVoices />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/digital-voices"
-                    element={
-                      <WithLayout>
-                        <DigitalVoices />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/grants-global-support"
-                    element={
-                      <WithLayout>
-                        <InternationalEducation />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/awards/global-partnerships"
-                    element={
-                      <WithLayout>
-                        <InternationalEducation />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/awards/csr-education" element={<Navigate to="/awards/categories?q=CSR" replace />} />
+                  <Route path="/awards/csr-for-education" element={<Navigate to="/awards/categories?q=CSR" replace />} />
+                  <Route path="/awards/influencer-education" element={<Navigate to="/awards/influencers-education-impact/social-media" replace />} />
+                  <Route path="/awards/digital-voices" element={<Navigate to="/awards/influencers-education-impact/social-media" replace />} />
+                  <Route path="/awards/grants-global-support" element={<Navigate to="/awards/platinum-certificate-categories/international-education" replace />} />
+                  <Route path="/awards/global-partnerships" element={<Navigate to="/awards/platinum-certificate-categories/international-education" replace />} />
 
 
                   {/* Dynamic Category Pages (data-driven) */}
-                  <Route
-                    path="/category/csr-education-africa"
-                    element={
-                      <WithLayout>
-                        <CSREducationAfrica />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/csr-education-nigeria"
-                    element={
-                      <WithLayout>
-                        <CSREducationNigeria />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/edutech-africa"
-                    element={
-                      <WithLayout>
-                        <EduTechAfrica />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/media-advocacy-nigeria"
-                    element={
-                      <WithLayout>
-                        <MediaAdvocacyNigeria />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/ngo-education-nigeria"
-                    element={
-                      <WithLayout>
-                        <NGOEducationNigeria />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/ngo-education-africa"
-                    element={
-                      <WithLayout>
-                        <NGOEducationAfrica />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/category/csr-education-africa" element={<Navigate to="/awards/blue-garnet-categories/csr-education-africa" replace />} />
+                  <Route path="/category/csr-education-nigeria" element={<Navigate to="/awards/blue-garnet-categories/csr-education-nigeria" replace />} />
+                  <Route path="/category/edutech-africa" element={<Navigate to="/awards/blue-garnet-categories/edutech-africa" replace />} />
+                  <Route path="/category/media-advocacy-nigeria" element={<Navigate to="/awards/blue-garnet-categories/media-advocacy-nigeria" replace />} />
+                  <Route path="/category/ngo-education-nigeria" element={<Navigate to="/awards/blue-garnet-categories/ngo-education-nigeria" replace />} />
+                  <Route path="/category/ngo-education-africa" element={<Navigate to="/awards/blue-garnet-categories/ngo-education-africa" replace />} />
                   {/* NGO 5-Africa Regional ecosystem */}
                   <Route
                     path="/nominees/best-ngo-contribution-to-education"
@@ -1388,118 +1193,20 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  <Route
-                    path="/category/stem-education-africa"
-                    element={
-                      <WithLayout>
-                        <STEMEducationAfrica />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/creative-arts-nigeria"
-                    element={
-                      <WithLayout>
-                        <CreativeArtsNigeria />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/education-friendly-state-nigeria"
-                    element={
-                      <WithLayout>
-                        <EducationFriendlyStateNigeria />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/library-nigeria"
-                    element={
-                      <WithLayout>
-                        <LibraryNigeria />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/research-development-nigeria"
-                    element={
-                      <WithLayout>
-                        <ResearchDevelopmentNigeria />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/christian-education-africa"
-                    element={
-                      <WithLayout>
-                        <ChristianEducationAfrica />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/islamic-education-africa"
-                    element={
-                      <WithLayout>
-                        <IslamicEducationAfrica />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/political-leaders-nigeria"
-                    element={
-                      <WithLayout>
-                        <PoliticalLeadersNigeria />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/international-education"
-                    element={
-                      <WithLayout>
-                        <InternationalEducation />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/category/diaspora-education"
-                    element={
-                      <WithLayout>
-                        <DiasporaEducation />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/categories/diaspora-education-impact"
-                    element={
-                      <WithLayout>
-                        <DiasporaEducation />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/categories/international-bilateral-education"
-                    element={
-                      <WithLayout>
-                        <InternationalEducation />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/categories/islamic-education-impact-africa"
-                    element={
-                      <WithLayout>
-                        <IslamicEducationAfrica />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/categories/christian-education-impact-africa"
-                    element={
-                      <WithLayout>
-                        <ChristianEducationAfrica />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/category/stem-education-africa" element={<Navigate to="/awards/blue-garnet-categories/stem-education-africa" replace />} />
+                  <Route path="/category/creative-arts-nigeria" element={<Navigate to="/awards/blue-garnet-categories/creative-arts-nigeria" replace />} />
+                  <Route path="/category/education-friendly-state-nigeria" element={<Navigate to="/awards/blue-garnet-categories/education-state-nigeria" replace />} />
+                  <Route path="/category/library-nigeria" element={<Navigate to="/awards/platinum-certificate-categories/library-nigeria" replace />} />
+                  <Route path="/category/research-development-nigeria" element={<Navigate to="/awards/platinum-certificate-categories/rd-nigeria" replace />} />
+                  <Route path="/category/christian-education-africa" element={<Navigate to="/awards/platinum-certificate-categories/christian-education-africa" replace />} />
+                  <Route path="/category/islamic-education-africa" element={<Navigate to="/awards/platinum-certificate-categories/islamic-education-africa" replace />} />
+                  <Route path="/category/political-leaders-nigeria" element={<Navigate to="/awards/platinum-certificate-categories/political-leaders-nigeria" replace />} />
+                  <Route path="/category/international-education" element={<Navigate to="/awards/platinum-certificate-categories/international-education" replace />} />
+                  <Route path="/category/diaspora-education" element={<Navigate to="/awards/platinum-certificate-categories/diaspora-impact" replace />} />
+                  <Route path="/categories/diaspora-education-impact" element={<Navigate to="/awards/platinum-certificate-categories/diaspora-impact" replace />} />
+                  <Route path="/categories/international-bilateral-education" element={<Navigate to="/awards/platinum-certificate-categories/international-education" replace />} />
+                  <Route path="/categories/islamic-education-impact-africa" element={<Navigate to="/awards/platinum-certificate-categories/islamic-education-africa" replace />} />
+                  <Route path="/categories/christian-education-impact-africa" element={<Navigate to="/awards/platinum-certificate-categories/christian-education-africa" replace />} />
                   <Route
                     path="/category/africa-education-icon"
                     element={<Navigate to="/nominees/africa-education-icon-award" replace />}

@@ -4,6 +4,7 @@
 // Full embedded form engine (section 9) lands in Phases 3–4.
 
 import { useParams, Link, Navigate } from "react-router-dom";
+import { awardCriteriaHref } from "@/config/awardDirectory2026";
 import { Helmet } from "react-helmet-async";
 import {
   getCategoryByTierAndSlug,
@@ -81,6 +82,9 @@ export default function CategoryPage() {
     tier && category
       ? getCategoryByTierAndSlug(tier as TierSlug, category)
       : undefined;
+
+  const criteriaHref = category && tier ? awardCriteriaHref(category, tier) : undefined;
+  if (criteriaHref) return <Navigate to={criteriaHref} replace />;
 
   if (!tierDef || !cat) {
     return <Navigate to="/recognition" replace />;

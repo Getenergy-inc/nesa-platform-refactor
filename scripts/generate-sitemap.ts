@@ -12,7 +12,7 @@
 
 import { readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
-import { ALL_CATEGORIES, GROUP_META } from "../src/config/awardCategories/index.ts";
+import { AWARD_TIERS, AWARD_TIER_PATHS } from "../src/config/awardCatalogue2026.ts";
 
 const BASE_URL = "https://nesa.africa";
 const APP_TSX = resolve("src/App.tsx");
@@ -117,9 +117,6 @@ const curated: SitemapEntry[] = [
   // Award pillars
   { path: "/awards/africa-education-icon", changefreq: "weekly", priority: "0.9" },
   { path: "/awards/gold-special-recognition", changefreq: "weekly", priority: "0.9" },
-  { path: "/awards/csr-education", changefreq: "weekly", priority: "0.9" },
-  { path: "/awards/digital-voices", changefreq: "weekly", priority: "0.9" },
-  { path: "/awards/global-partnerships", changefreq: "weekly", priority: "0.9" },
   { path: "/awards/winners", changefreq: "weekly", priority: "0.8" },
   // Nominee directories
   { path: "/nominees", changefreq: "daily", priority: "0.9" },
@@ -178,19 +175,16 @@ const goldNested: SitemapEntry[] = GOLD_TRACKS.map((slug) => ({
   priority: "0.7",
 }));
 
-const groupIndexEntries: SitemapEntry[] = Array.from(
-  new Set(
-    Object.values(GROUP_META)
-      .map((g) => g.indexUrl.split("#")[0])
-      .filter(Boolean),
-  ),
-).map((path) => ({ path, changefreq: "weekly" as const, priority: "0.85" }));
+const groupIndexEntries: SitemapEntry[] = Object.values(AWARD_TIER_PATHS)
+  .map((path) => ({ path, changefreq: "weekly", priority: "0.85" }));
 
-const categoryEntries: SitemapEntry[] = ALL_CATEGORIES.map((c) => ({
-  path: c.url.split("#")[0],
-  changefreq: "weekly" as const,
-  priority: "0.8",
-}));
+const categoryEntries: SitemapEntry[] = AWARD_TIERS.flatMap((tier) =>
+  tier.awards.map((award) => ({
+    path: AWARD_TIER_PATHS[tier.tier] + "/" + award.slug,
+    changefreq: "weekly" as const,
+    priority: "0.8",
+  })),
+);
 
 const categoriesIndex: SitemapEntry = {
   path: "/awards/categories",

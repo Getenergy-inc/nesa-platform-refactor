@@ -35,3 +35,15 @@ BLOCKER: Review docs/protected-patches/2026-site-standards-links.patch and remai
 BLOCKER: Confirm the publication list for partner logos and approved localized copy for the public navigation and programme pages. The updated sections use the approved English source.
 
 BLOCKER: Complete staging keyboard, responsive, metadata and nomination-link QA for the corrected public routes. Verify the redirects at the hosting layer and the configured form destination in the authorised QA environment.
+
+BLOCKER: Review src/pages/categories/christianEducationData.ts ediTable for publication approval. Christian Education criteria render the approved neutral impact wording and omit the table.
+
+BLOCKER: Review src/pages/categories/islamicEducationData.ts ediTable for publication approval. Islamic Education criteria render the approved neutral impact wording and omit the table.
+
+BLOCKER: Supply authorised award-level Research in progress and Judging in progress statuses. The directory currently displays status from the canonical nomination window.
+
+BLOCKER: Supply an approved Gold-Blue Garnet parent introduction and geopolitical-zone and state methodology for the Nigerian leadership and policy awards. The criteria pages use the approved outcome criteria and existing participant types.
+
+BLOCKER: Reconcile authoritative names and intake mappings for the 90 subcategories. The 22-award public catalogue omits unapproved subcategory lists and keeps existing nomination keys.
+
+BLOCKER: Verify the award filters, deep links, host and client redirect parity, metadata and one official form destination in staging. Review remaining legacy research, nominee and deeper taxonomy surfaces before republishing any candidate or assessment records.

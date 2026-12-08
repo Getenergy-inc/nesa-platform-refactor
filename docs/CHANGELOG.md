@@ -65,3 +65,11 @@ Audit entries marked fixed-pending-QA cite implementation commit 7ef55cbe02a304d
 - Captured changes to protected governance links in a proposed patch for review.
 
 Audit entries marked fixed-pending-QA cite implementation commit 606b8a1dde24428aa13063d25db3ab7e6542c849.
+
+## Awards catalogue and criteria
+
+- Applied the 29 October corrections §§8–14. The Awards overview, four tier pages and criteria pages use a single 22-award presentation catalogue and the existing nomination registry.
+- Added a shareable directory search and filters for tier, geographic scope, participant type and current status. Published-window status comes from canonical nomination dates.
+- Used one public template for all four tier pages and 22 award fields. Preserved authorised research source links, nomination keys, and the official form integration. Public criteria pages omit EDI score tables, ranking displays and unsupported scoring thresholds.
+- Preserved the legacy Gold-Blue Garnet URLs. CSR redirects to the directory filtered to both CSR awards, Digital Voices to Social Media, and Global Partnerships to International Partnership. The recipients page uses the approved empty state.
+- Updated navigation, hosting rules and sitemap to point to the catalogue. Confirm category copy, statuses and redirects in staging when QA is authorised.

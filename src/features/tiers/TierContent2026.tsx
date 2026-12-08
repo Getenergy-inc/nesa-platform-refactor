@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { AWARD_TIER_PATHS } from "@/config/awardCatalogue2026";
+import { TERMINOLOGY } from "@/config/programme";
 import { CATEGORIES } from "@/config/recognition2026/categories";
 import type { TierNumber } from "./TierNomineeDirectory";
 import iconImage from "@/assets/story/tier-africa-education-icon.jpg";
@@ -15,10 +17,10 @@ const TIER_CONFIG_SLUG: Record<TierNumber, string> = {
 };
 
 export const TIER_PRESENTATION_2026 = [
-  { tier: 1 as const, name: "Africa Education Icon", image: iconImage, href: "/awards/africa-education-icon", line: "The flagship lifetime honour, judged by nine independent judges." },
-  { tier: 2 as const, name: "Influencers Education Impact", image: influencerImage, href: "/awards/influencer-education-impact", line: "Music, social media and sports figures who use their reach for education." },
-  { tier: 3 as const, name: "Platinum Recognition", image: platinumImage, href: "/awards/platinum-recognition", line: "Libraries, research, faith-based education, leadership, partnerships and the diaspora." },
-  { tier: 4 as const, name: "Gold–Blue Garnet", image: garnetImage, href: "/awards/gold-blue-garnet", line: "Organisations advancing education through CSR, EduTech, media, NGOs, STEM, arts and policy." },
+  { tier: 1 as const, name: "Africa Education Icon", image: iconImage, href: AWARD_TIER_PATHS[1], line: "The flagship lifetime honour, judged by nine independent judges." },
+  { tier: 2 as const, name: "Influencers Education Impact", image: influencerImage, href: AWARD_TIER_PATHS[2], line: "Music, social media and sports figures who use their reach for education." },
+  { tier: 3 as const, name: "Platinum Recognition", image: platinumImage, href: AWARD_TIER_PATHS[3], line: "Libraries, research, faith-based education, leadership, partnerships and the diaspora." },
+  { tier: 4 as const, name: TERMINOLOGY.goldBlueGarnet, image: garnetImage, href: AWARD_TIER_PATHS[4], line: "Organisations advancing education through CSR, EduTech, media, NGOs, STEM, arts and policy." },
 ];
 
 export function TierCards2026() {

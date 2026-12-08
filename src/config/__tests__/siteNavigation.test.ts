@@ -15,9 +15,9 @@ describe("Website Content v2 navigation", () => {
     expect(SITE_NAV.find(g => g.label === "Awards")?.children).toEqual([
       { label: "How Recognition Works", href: "/awards#how" },
       { label: "Africa Education Icon", href: "/awards/africa-education-icon" },
-      { label: "Influencers Education Impact", href: "/awards/influencer-education-impact" },
-      { label: "Platinum Certificate", href: "/awards/platinum-recognition" },
-      { label: "Gold–Blue Garnet", href: "/awards/gold-blue-garnet" },
+      { label: "Influencers Education Impact", href: "/awards/influencers-education-impact" },
+      { label: "Platinum Certificate", href: "/awards/platinum-certificate-categories" },
+      { label: "Gold-Blue Garnet", href: "/awards/blue-garnet-categories" },
       { label: "Timeline", href: "/awards#timeline" },
     ]);
   });

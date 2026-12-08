@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TIER_PRESENTATION_2026 } from "@/features/tiers/TierContent2026";
-import { AWARD_TIERS, PROGRAMME } from "@/config/programme";
+import { AWARD_DIRECTORY, AWARD_TIER_PAGES } from "@/config/awardDirectory2026";
+import { AWARD_TIERS, PROGRAMME, TERMINOLOGY } from "@/config/programme";
 import { AWARDS_DESCRIPTION, AWARDS_TITLE, CERTIFICATES_NOTICE, NOMINATION_REVIEW_STEPS } from "@/config/publicCopy2026";
 import { PUBLIC_ACTIONS_2026 } from "@/config/publicActions2026";
 import { SITE_ORIGIN } from "@/config/siteOrigin";
@@ -82,7 +83,7 @@ export default function AwardsPage() {
             {AWARD_TIERS.map((tier) => {
               const presentation = TIER_PRESENTATION_2026.find((item) => item.tier === tier.tier);
               if (!presentation) return null;
-              const name = tier.tier === 4 ? tier.name.replace("-", "–") : tier.name;
+              const name = tier.tier === 4 ? TERMINOLOGY.goldBlueGarnet : tier.name;
 
               return (
                 <article key={tier.slug} className="flex flex-col overflow-hidden rounded-2xl border border-gold/20 bg-charcoal-light/60">
@@ -90,11 +91,13 @@ export default function AwardsPage() {
                   <div className="flex flex-1 flex-col p-5">
                     <h2 className="font-display text-2xl text-ivory">Tier {tier.tier} — {name}</h2>
                     <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ivory/85">
-                      {tier.awards.map((award) => <li key={award.slug}>{award.name.replace(" - ", " — ")}.</li>)}
+                      {AWARD_DIRECTORY.filter((award) => award.tier === tier.tier).map((award) => (
+                        <li key={award.slug}><Link to={award.href} className="underline decoration-gold/50 hover:text-gold">{award.name.replace(" - ", " — ")}.</Link></li>
+                      ))}
                     </ol>
                     {tier.tier === 1 && <p className="mt-4 text-sm text-ivory/75">Each Icon field is reviewed through the participation pathways: Africans in Africa, Africans in the Diaspora and Friends of Africa.</p>}
                     {tier.tier === 2 && <p className="mt-4 text-sm text-ivory/75">Follower count alone is not education impact. There is no public vote in 2026.</p>}
-                    <Link to={presentation.href} className="mt-auto pt-5 text-sm font-semibold text-gold hover:underline" aria-label={`Explore ${name}`}>Explore tier <ArrowRight className="inline h-4 w-4" aria-hidden /></Link>
+                    <Link to={AWARD_TIER_PAGES[tier.tier].href} className="mt-auto pt-5 text-sm font-semibold text-gold hover:underline" aria-label={`Explore ${name}`}>Explore tier <ArrowRight className="inline h-4 w-4" aria-hidden /></Link>
                   </div>
                 </article>
               );
@@ -105,6 +108,7 @@ export default function AwardsPage() {
 
         <section id="how" className="scroll-mt-32 border-y border-gold/15 bg-charcoal-light/30 py-14" aria-labelledby="awards-how">
           <div className="container mx-auto max-w-4xl px-4">
+            <span id="eligibility" className="block scroll-mt-32" aria-hidden />
             <h2 id="awards-how" className="font-display text-3xl font-bold text-ivory">How Recognition Works</h2>
             <ol className="mt-4 list-decimal space-y-2 pl-5 text-ivory/80">
               {NOMINATION_REVIEW_STEPS.map((step) => <li key={step}>{step}</li>)}
@@ -131,6 +135,7 @@ export default function AwardsPage() {
           <Button asChild variant="outline" className="border-gold/40 text-gold hover:bg-gold/10">
             <Link to="/awards/categories">Explore the Category Directory</Link>
           </Button>
+          <Link to="/awards/winners" className="ml-4 inline-block text-gold underline">{TERMINOLOGY.recognitionRecipients}</Link>
         </section>
       </div>
     </>
