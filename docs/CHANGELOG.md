@@ -52,3 +52,4 @@ The authoritative named subcategory mapping is pending. Legacy eligibility, nomi
 - Replaced preview metadata URLs in unprotected routes using the shared site origin, and synchronized the static HTML and robots entries.
 - Updated the nomination notification and public assistant copy, and added the located source documents. Protected changes are proposed as unapplied diffs checked against the worktree.
 - Static verification only. Runtime route, access, payment and case-by-case translation QA remain open.
+Audit entries marked fixed-pending-QA cite implementation commit 7ef55cbe02a304db0efce4bf8f73b732db610ac9. Protected proposals and deployment-dependent items remain open.
