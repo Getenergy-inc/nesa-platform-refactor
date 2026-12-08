@@ -83,3 +83,5 @@ Audit entries marked fixed-pending-QA cite implementation commit 9cd37de0735519b
 - Redirected the old Gold Special Recognition nominee URLs to Influencers Education Impact and its matching fields.
 - Restored the controlled timeline with its editorial revision date and made the online programme page canonical for public programme information. Kept the all-day calendar action and the existing permanent ticket redirect. Programme and media enquiries use the existing Contact topics.
 - Prepared unapplied judge-readiness and NRC remit patches for protected-path approval.
+
+Audit entries marked fixed-pending-QA cite implementation commit 2f9bacd16c109017f193de3f3e0228239760a3aa.
