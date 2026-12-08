@@ -73,3 +73,5 @@ Audit entries marked fixed-pending-QA cite implementation commit 606b8a1dde24428
 - Used one public template for all four tier pages and 22 award fields. Preserved authorised research source links, nomination keys, and the official form integration. Public criteria pages omit EDI score tables, ranking displays and unsupported scoring thresholds.
 - Preserved the legacy Gold-Blue Garnet URLs. CSR redirects to the directory filtered to both CSR awards, Digital Voices to Social Media, and Global Partnerships to International Partnership. The recipients page uses the approved empty state.
 - Updated navigation, hosting rules and sitemap to point to the catalogue. Confirm category copy, statuses and redirects in staging when QA is authorised.
+
+Audit entries marked fixed-pending-QA cite implementation commit 9cd37de0735519be0c58825205e79fa8abd31481.
