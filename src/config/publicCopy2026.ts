@@ -2,8 +2,12 @@ import { formatProgrammeEnd, NO_PUBLIC_VOTING, PROGRAMME } from "@/config/progra
 
 const SMALL_NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 
+export function smallNumber(value: number) {
+  return SMALL_NUMBERS[value] ?? String(value);
+}
+
 function sentenceNumber(value: number) {
-  const word = SMALL_NUMBERS[value] ?? String(value);
+  const word = smallNumber(value);
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 

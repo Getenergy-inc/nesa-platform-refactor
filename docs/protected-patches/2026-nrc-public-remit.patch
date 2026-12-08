@@ -1,0 +1,100 @@
+diff --git a/src/pages/ResearchAndJudgingPage.tsx b/src/pages/ResearchAndJudgingPage.tsx
+index 79258eeb..7a2e2a16 100644
+--- a/src/pages/ResearchAndJudgingPage.tsx
++++ b/src/pages/ResearchAndJudgingPage.tsx
+@@ -1,35 +1,25 @@
+ import { LeanHero, LeanSection, LeanList, LeanCtas } from "@/components/lean/LeanPage";
++import { PROGRAMME, TERMINOLOGY } from "@/config/programme";
++import { smallNumber } from "@/config/publicCopy2026";
++import { JUDGING_PREPARATION_NOTICE } from "@/config/programmeSchedule2026";
++
++const description = "The " + PROGRAMME.nomineeResearchCorps + "-member NRC supports completeness checks, identity/contact verification, consent, duplicate review, evidence research, interviews, neutral profiles and dossier preparation.";
+ 
+ export default function ResearchAndJudgingPage() {
+   return (
+-    <main id="main-content">
+-      <LeanHero title="Research, Review and Independent Icon Judging" path="/research-and-judging"
+-        seoTitle="NESA-Africa Research, Review and Independent Icon Judging"
+-        description="How the Nominee Research and Review Corps and nine independent Icon judges keep research and final assessment separate.">
+-        <p>NESA-Africa separates nominee research and review from the final Icon assessment.</p>
++    <>
++      <LeanHero title={TERMINOLOGY.nomineeResearchCorps} path="/research-and-judging" description={description}>
++        <p>{description}</p>
+       </LeanHero>
+-      <LeanSection title="The Nominee Research and Review Corps (NRRC)">
+-        <p>The NRRC provides the research, verification and preliminary-review foundation.</p>
+-        <h3 className="font-semibold text-foreground">Does</h3>
+-        <LeanList items={["Reviews completeness", "Investigates duplicates", "Verifies contacts", "Prepares notification letters", "Records delivery", "Obtains acceptance and consent", "Interviews", "Reviews evidence", "Prepares neutral profiles", "Runs the preliminary eligibility review", "Organises dossiers", "Carries out internal quality assurance", "Hands eligible Icon dossiers to the judges"]} />
+-        <h3 className="font-semibold text-foreground">Must not</h3>
+-        <LeanList items={["Select Icon recipients", "Promise recognition", "Alter judge scores", "Accept payments from nominees", "Treat sponsorship as evidence", "Publish unapproved profiles", "Share private nominee information"]} />
+-        <p><strong>2026 Icon structure:</strong> three Icon categories × three NRRC members = nine Icon NRRC members.</p>
+-      </LeanSection>
+-      <LeanSection title="Independent Icon judges" tone="dark">
+-        <p>Nine in total, three each for Education Philanthropy, Literary and New Curriculum Advocate, and Technical Educator.</p>
+-        <p><strong>Activation:</strong> written acceptance → identity confirmation → confidentiality terms → conflict declaration → category assignment → rubric training → calibration → secure-access test.</p>
+-        <h3 className="font-semibold text-white">Must not</h3>
+-        <LeanList items={["Assess a conflicted case", "Contact nominees privately", "Accept gifts or payments", "Disclose evidence", "Share scores", "Let sponsors influence decisions"]} />
++      <LeanSection title="Research and verification">
++        <p>The NRC supports research and verification; it does not make final recognition decisions.</p>
++        <LeanList items={["Prepare neutral, source-based profiles", "Review only evidence that is lawfully obtained", "Declare and manage conflicts of interest", "Protect private contact details, evidence and research records", "Publish only authorised records subject to consent"]} />
+       </LeanSection>
+-      <LeanSection title="Readiness notice">
+-        <p>The Judges Arena opens only after appointments, conflict declarations, calibration and secure-access testing are complete.</p>
+-        <LeanCtas ctas={[
+-          { label: "View Research and Review Standards", href: "/how-it-works" },
+-          { label: "View Judging Standards", href: "/about/governance" },
+-          { label: "Authorised Member Sign-In", href: "/login" },
+-        ]} />
++      <LeanSection title="Independent judging">
++        <p>{"The 2026 programme is designed around " + smallNumber(PROGRAMME.independentJudges) + " independent judges who assess eligible dossiers prepared through the research and verification process."}</p>
++        <p>{JUDGING_PREPARATION_NOTICE}</p>
++        <LeanCtas ctas={[{ label: "Independent Judging", href: "/judges" }, { label: "Authorised Member Sign-In", href: "/login" }]} />
+       </LeanSection>
+-    </main>
++    </>
+   );
+ }
+diff --git a/src/App.tsx b/src/App.tsx
+index 0291eb03..82387f9d 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -623,6 +623,7 @@ const App = () => (
+                   <Route path="/get-involved" element={<WithLayout><GetInvolvedPage /></WithLayout>} />
+                   <Route path="/how-it-works" element={<Navigate to="/awards#how" replace />} />
+                   <Route path="/research-and-judging" element={<WithLayout><ResearchAndJudgingPage /></WithLayout>} />
++                  <Route path="/about/nominee-research-corps" element={<Navigate to="/research-and-judging" replace />} />
+                   <Route path="/press" element={<Navigate to="/media" replace />} />
+ 
+                   {/* === 2026 nav ecosystem — new hrefs preserved via redirect to nearest live page === */}
+diff --git a/scripts/generate-redirects.ts b/scripts/generate-redirects.ts
+index 0826a46e..1cb29d8c 100644
+--- a/scripts/generate-redirects.ts
++++ b/scripts/generate-redirects.ts
+@@ -133,6 +133,7 @@ const legacy301: Array<[string, string]> = [
+   ["/gala/tickets", "/media/gala"],
+   ["/gala/tables", "/media/gala"],
+   ["/gala/attendance", "/media/gala"],
++  ["/about/nominee-research-corps", "/research-and-judging"],
+   ["/nrc", "/nrrc"],
+   ["/nrc/*", "/nrrc/:splat"],
+   ["/events", "/programme/2026"],
+@@ -169,6 +170,7 @@ const FORCE_LIVE_ROUTE_REDIRECTS = new Set([
+   "/gala/tickets",
+   "/gala/tables",
+   "/gala/attendance",
++  "/about/nominee-research-corps",
+   "/nrc",
+   "/nrc/*",
+   "/events",
+diff --git a/public/_redirects b/public/_redirects
+index 06030389..0fc19fcb 100644
+--- a/public/_redirects
++++ b/public/_redirects
+@@ -72,6 +72,7 @@
+ /gala/tickets                                                /media/gala         301
+ /gala/tables                                                 /media/gala         301
+ /gala/attendance                                             /media/gala         301
++/about/nominee-research-corps                                 /research-and-judging 301
+ /nrc                                                         /nrrc                301
+ /nrc/*                                                       /nrrc/:splat         301
+ /events                                                      /programme/2026      301

@@ -12,6 +12,7 @@
 
 import { readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
+import { AFRICA_REGIONS } from "../src/config/regions/africaRegions.ts";
 import { AWARD_TIERS, AWARD_TIER_PATHS } from "../src/config/awardCatalogue2026.ts";
 
 const BASE_URL = "https://nesa.africa";
@@ -72,7 +73,7 @@ const PRIVATE_PREFIXES = [
 ];
 
 const RETIRED_OR_LEGACY_PREFIXES = [
-  "/tickets", "/buy-your-ticket", "/gala", "/media/gala", "/programme-2026",
+  "/tickets", "/buy-your-ticket", "/gala", "/programme-2026", "/programme/2026", "/nominees/gold-special-recognition",
   "/2027", "/2028", "/2029", "/2030", "/vision-2035", "/gallery", "/nrc",
   "/about/2027", "/about/nesa-africa-2027",
   "/shop", "/buy-merchandise", "/merchandise", "/vote",
@@ -106,11 +107,6 @@ const ICON_CLASSIFICATIONS = [
   "diaspora-africans",
   "friends-of-africa",
 ];
-const GOLD_TRACKS = [
-  "sports-for-education",
-  "music-for-education",
-  "social-media-for-education",
-];
 
 const curated: SitemapEntry[] = [
   { path: "/", changefreq: "daily", priority: "1.0" },
@@ -121,7 +117,8 @@ const curated: SitemapEntry[] = [
   // Nominee directories
   { path: "/nominees", changefreq: "daily", priority: "0.9" },
   { path: "/nominees/africa-education-icon-award", changefreq: "weekly", priority: "0.8" },
-  { path: "/nominees/gold-special-recognition", changefreq: "weekly", priority: "0.8" },
+  { path: "/timeline", changefreq: "weekly", priority: "0.8" },
+  { path: "/media/gala", changefreq: "weekly", priority: "0.8" },
   { path: "/nominees/west-africa", changefreq: "weekly", priority: "0.85" },
   { path: "/nominees/east-africa", changefreq: "weekly", priority: "0.85" },
   { path: "/nominees/north-africa", changefreq: "weekly", priority: "0.85" },
@@ -169,10 +166,10 @@ const iconNested: SitemapEntry[] = ICON_SUBCATEGORIES.flatMap((sub) => [
   })),
 ]);
 
-const goldNested: SitemapEntry[] = GOLD_TRACKS.map((slug) => ({
-  path: `/nominees/gold-special-recognition/${slug}`,
+const nomineeRegions: SitemapEntry[] = AFRICA_REGIONS.map(({ slug }) => ({
+  path: "/nominees/region/" + slug,
   changefreq: "weekly",
-  priority: "0.7",
+  priority: "0.8",
 }));
 
 const groupIndexEntries: SitemapEntry[] = Object.values(AWARD_TIER_PATHS)
@@ -198,7 +195,7 @@ const categoriesIndex: SitemapEntry = {
 const combined = [
   ...curated,
   ...iconNested,
-  ...goldNested,
+  ...nomineeRegions,
   categoriesIndex,
   ...groupIndexEntries,
   ...categoryEntries,

@@ -3,24 +3,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { WithOfficialNominationForm } from "@/components/nominate/OfficialNominationForm";
 import { AdminBareShell } from "@/components/admin/AdminBareShell";
 import { useEffect } from "react";
-import Nominees from "./pages/Nominees";
+import { IconNomineeDirectory, NomineeDirectoryPage, PublicNomineeProfile, RegionalNomineeDirectory } from "./pages/nominees/PublicNomineeViews";
+import ProgrammeTimeline from "./pages/ProgrammeTimeline";
+import { AFRICA_REGIONS } from "@/config/regions/africaRegions";
+import { AWARD_TIER_PATHS } from "@/config/awardCatalogue2026";
 
-import NomineeSlugDispatcher from "./pages/nominees/NomineeSlugDispatcher";
-import CategoryLandingPage from "./pages/nominees/CategoryLandingPage";
-import CatalogueIndexPage from "./pages/nominees/CatalogueIndexPage";
-import SubcategoryPage from "./pages/nominees/SubcategoryPage";
-import GoldHubPage from "./pages/nominees/gold/GoldHubPage";
-import GoldCategoryPage from "./pages/nominees/gold/GoldCategoryPage";
-import GoldNomineeProfilePage from "./pages/nominees/gold/GoldNomineeProfilePage";
-import NomineeSlugRedirect from "./pages/nominees/gold/NomineeSlugRedirect";
-import NGOHubPage from "./pages/nominees/ngo/NGOHubPage";
-import NGORegionalPage from "./pages/nominees/ngo/NGORegionalPage";
-import NGONomineeProfile from "./pages/nominees/ngo/NGONomineeProfile";
-import RegionNomineesHubPage from "./pages/nominees/regional/RegionNomineesHubPage";
-import RegionCategoryPage from "./pages/nominees/regional/RegionCategoryPage";
-import IconAwardMain from "./pages/nominees/icon/IconAwardMain";
-import IconSubcategoryPage from "./pages/nominees/icon/IconSubcategoryPage";
-import IconClassificationPage from "./pages/nominees/icon/IconClassificationPage";
 import { Navigate, useParams } from "react-router-dom";
 import { isValidRegionSlug, resolveLegacyRegionSlug } from "@/lib/regionClassifier";
 
@@ -31,14 +18,22 @@ const SlugRedirect = ({ to }: { to: (slug: string) => string }) => {
   return <Navigate to={`${to(slug)}${search}`} replace />;
 };
 
-/** /nominees/region/:region — canonical 8-region + diaspora landing dispatcher.
- *  Resolves legacy short slugs (west, east, north, south, central, horn, sahel,
- *  indian-ocean, african-diaspora) to their canonical slug via a 301-style
- *  Navigate; canonical slugs render the RegionNomineesHubPage directly. */
 const LegacyNrrcRedirect = () => {
   const location = useLocation();
   const suffix = location.pathname.slice("/nrc".length);
   return <Navigate to={`/nrrc${suffix}${location.search}${location.hash}`} replace />;
+};
+
+const LegacyInfluencerRedirect = () => {
+  const { categorySlug, sub } = useParams();
+  const slug = categorySlug ?? sub ?? "";
+  const fields: Record<string, string> = {
+    music: "music", "music-for-education": "music", "african-music-icons-supporting-education": "music",
+    sports: "sports", "sports-for-education": "sports", "african-sports-icons-supporting-education": "sports",
+    "social-media": "social-media", "social-media-for-education": "social-media", "african-social-media-influencers": "social-media",
+  };
+  const field = Object.hasOwn(fields, slug) ? fields[slug] : undefined;
+  return <Navigate to={AWARD_TIER_PATHS[2] + (field ? "/" + field : "")} replace />;
 };
 
 const RegionSlugGate = () => {
@@ -48,13 +43,12 @@ const RegionSlugGate = () => {
   if (alias && alias !== region) {
     return <Navigate to={`/nominees/region/${alias}${search}`} replace />;
   }
+  if (region === "diaspora") return <Navigate to="/nominees?pathway=diaspora-africans" replace />;
   if (!isValidRegionSlug(region)) {
     return <Navigate to="/nominees" replace />;
   }
-  return <RegionNomineesHubPage region={region} />;
+  return <RegionalNomineeDirectory regionSlug={region} />;
 };
-import NomineeDirectory from "./pages/NomineeDirectory";
-import MasterNomineeProfile from "./pages/MasterNomineeProfile";
 import CertificateVerify from "./pages/CertificateVerify";
 import VerifyCertificate from "./pages/VerifyCertificate";
 import Policies from "./pages/Policies";
@@ -145,9 +139,6 @@ import Impact from "./pages/Impact";
 import Videos from "./pages/Videos";
 
 // Award Pages
-import GoldSpecialRecognition from "./pages/awards/GoldSpecialRecognition";
-import InfluencerNomineesDirectoryPage from "./pages/awards/InfluencerNomineesDirectoryPage";
-import InfluencerSubcategoryPage from "./pages/awards/InfluencerSubcategoryPage";
 import Winners from "./pages/awards/Winners";
 import GovernancePage from "./pages/GovernancePage";
 import EDXMatrixPage from "./pages/EDXMatrixPage";
@@ -348,9 +339,6 @@ import {
 import { NRCProtectedRoute } from "@/components/nrc/arena/NRCProtectedRoute";
 import NRCProfileRevisions from "./pages/nrc/NRCProfileRevisions";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
-import NomineeCanonicalProfile from "./pages/nominees/NomineeCanonicalProfile";
-import LaneGalleryPage from "./pages/nominees/lane/LaneGalleryPage";
-import LaneNomineeProfile from "./pages/nominees/lane/LaneNomineeProfile";
 import NomineeProfileEditor from "./pages/nominee/NomineeProfileEditor";
 import PublicNRCMemberProfile from "./pages/nrc/PublicNRCMemberProfile";
 import NRCArenaIndex from "./pages/nrc/arena/NRCArenaIndex";
@@ -610,7 +598,7 @@ const App = () => (
                   <Route path="/region/nigeria" element={<Navigate to="/regions/nigeria" replace />} />
                   <Route path="/region" element={<Navigate to="/regions" replace />} />
                   <Route path="/region/:slug" element={<SlugRedirect to={(s) => `/regions/${s}`} />} />
-                  <Route path="/nominees/region/:region" element={<RegionSlugGate />} />
+                  <Route path="/nominees/region/:region" element={<WithLayout><RegionSlugGate /></WithLayout>} />
                   {/* Legacy 5-region short-slugs redirect to canonical 8-region URLs */}
                   <Route path="/nominees/region" element={<Navigate to="/nominees#regions" replace />} />
 
@@ -754,7 +742,7 @@ const App = () => (
                   <Route path="/edx-matrix" element={<EDXMatrixPage />} />
                   <Route path="/edx" element={<Navigate to="/edx-matrix" replace />} />
                   <Route path="/about/timeline" element={<Navigate to="/timeline" replace />} />
-                  <Route path="/timeline" element={<Navigate to="/awards#timeline" replace />} />
+                  <Route path="/timeline" element={<WithLayout><ProgrammeTimeline /></WithLayout>} />
                   <Route path="/awards/timeline" element={<Navigate to="/timeline" replace />} />
 
                   <Route path="/about/scef" element={<Navigate to="/about#scef" replace />} />
@@ -942,8 +930,8 @@ const App = () => (
                   <Route path="/awards/platinum-recognition/diaspora" element={<Navigate to="/awards/platinum-certificate-categories/diaspora-impact" replace />} />
                   <Route path="/awards/platinum/diaspora" element={<Navigate to="/awards/platinum-certificate-categories/diaspora-impact" replace />} />
                   <Route path="/awards/influencer-education-impact" element={<Navigate to="/awards/influencers-education-impact" replace />} />
-                  <Route path="/awards/influencer-education-impact/nominees" element={<InfluencerNomineesDirectoryPage />} />
-                  <Route path="/nominees/influencer-education-impact/:sub" element={<WithLayout><InfluencerSubcategoryPage /></WithLayout>} />
+                  <Route path="/awards/influencer-education-impact/nominees" element={<Navigate to="/awards/influencers-education-impact" replace />} />
+                  <Route path="/nominees/influencer-education-impact/:sub" element={<LegacyInfluencerRedirect />} />
                   <Route path="/recognition/influencer-education-impact/african-social-media-influencers" element={<Navigate to="/awards/influencers-education-impact/social-media" replace />} />
                   <Route path="/recognition/influencer-education-impact/african-sports-icons-supporting-education" element={<Navigate to="/awards/influencers-education-impact/sports" replace />} />
                   <Route path="/recognition/influencer-education-impact/african-music-icons-supporting-education" element={<Navigate to="/awards/influencers-education-impact/music" replace />} />
@@ -956,14 +944,8 @@ const App = () => (
 
 
                   {/* Legacy shell — keep importable from other entry points */}
-                  <Route
-                    path="/awards/gold-special-recognition-legacy"
-                    element={<GoldSpecialRecognition />}
-                  />
-                  <Route
-                    path="/awards/gold-special-recognition"
-                    element={<Navigate to="/awards/influencers-education-impact-2026-recognition" replace />}
-                  />
+                  <Route path="/awards/gold-special-recognition-legacy" element={<Navigate to="/awards/influencers-education-impact" replace />} />
+                  <Route path="/awards/gold-special-recognition" element={<Navigate to="/awards/influencers-education-impact" replace />} />
                   <Route
                     path="/awards/winners"
                     element={
@@ -1132,7 +1114,7 @@ const App = () => (
                   <Route path="/trust" element={<WithLayout><TrustIntegrityPage /></WithLayout>} />
                   <Route path="/nominate/help-me-choose" element={<WithLayout><HelpMeChoosePage /></WithLayout>} />
                   <Route path="/help-me-choose" element={<Navigate to="/nominate/help-me-choose" replace />} />
-                  <Route path="/education-enablers" element={<WithLayout><NomineeDirectory /></WithLayout>} />
+                  <Route path="/education-enablers" element={<Navigate to="/nominees" replace />} />
                   <Route path="/special-needs" element={<WithLayout><EduAid /></WithLayout>} />
                   <Route path="/rebuild-my-school" element={<WithLayout><Rebuild /></WithLayout>} />
                   {/* Stage 6 — Legacy recognition redirects (data-driven). */}
@@ -1169,30 +1151,9 @@ const App = () => (
                   <Route path="/category/ngo-education-nigeria" element={<Navigate to="/awards/blue-garnet-categories/ngo-education-nigeria" replace />} />
                   <Route path="/category/ngo-education-africa" element={<Navigate to="/awards/blue-garnet-categories/ngo-education-africa" replace />} />
                   {/* NGO 5-Africa Regional ecosystem */}
-                  <Route
-                    path="/nominees/best-ngo-contribution-to-education"
-                    element={
-                      <WithLayout>
-                        <NGOHubPage />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/nominees/best-ngo-contribution-to-education/profile/:slug"
-                    element={
-                      <WithLayout>
-                        <NGONomineeProfile />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/nominees/best-ngo-contribution-to-education/:region"
-                    element={
-                      <WithLayout>
-                        <NGORegionalPage />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/nominees/best-ngo-contribution-to-education" element={<WithLayout><NomineeDirectoryPage /></WithLayout>} />
+                  <Route path="/nominees/best-ngo-contribution-to-education/profile/:slug" element={<WithLayout><PublicNomineeProfile /></WithLayout>} />
+                  <Route path="/nominees/best-ngo-contribution-to-education/:region" element={<WithLayout><NomineeDirectoryPage /></WithLayout>} />
                   <Route path="/category/stem-education-africa" element={<Navigate to="/awards/blue-garnet-categories/stem-education-africa" replace />} />
                   <Route path="/category/creative-arts-nigeria" element={<Navigate to="/awards/blue-garnet-categories/creative-arts-nigeria" replace />} />
                   <Route path="/category/education-friendly-state-nigeria" element={<Navigate to="/awards/blue-garnet-categories/education-state-nigeria" replace />} />
@@ -1453,118 +1414,29 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  <Route
-                    path="/nominees"
-                    element={
-                      <WithLayout>
-                        <Nominees />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/nominees/catalogue"
-                    element={
-                      <WithLayout>
-                        <CatalogueIndexPage />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/nominees/category/:categorySlug"
-                    element={
-                      <WithLayout>
-                        <CategoryLandingPage />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/nominees/category/:categorySlug/:subSlug"
-                    element={
-                      <WithLayout>
-                        <SubcategoryPage />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/nominees" element={<WithLayout><NomineeDirectoryPage /></WithLayout>} />
+                  <Route path="/nominees/catalogue" element={<Navigate to="/nominees" replace />} />
+                  <Route path="/nominees/category/:categorySlug" element={<WithLayout><NomineeDirectoryPage /></WithLayout>} />
+                  <Route path="/nominees/category/:categorySlug/:subSlug" element={<WithLayout><NomineeDirectoryPage /></WithLayout>} />
                   {/* Region-first nominee ecosystem (West / East / North / Central / Southern Africa) */}
-                  {[
-                    "west-africa",
-                    "east-africa",
-                    "north-africa",
-                    "central-africa",
-                    "southern-africa",
-                  ].flatMap((region) => [
-                    <Route key={`${region}-hub`} path={`/nominees/${region}`} element={<WithLayout><RegionNomineesHubPage region={region} /></WithLayout>} />,
-                    <Route key={`${region}-cat`} path={`/nominees/${region}/:categorySlug`} element={<WithLayout><RegionCategoryPage region={region} /></WithLayout>} />,
-                    <Route key={`${region}-sub`} path={`/nominees/${region}/:categorySlug/:subcategorySlug`} element={<WithLayout><RegionCategoryPage region={region} /></WithLayout>} />,
+                  {AFRICA_REGIONS.flatMap(({ slug }) => [
+                    <Route key={slug + "-hub"} path={`/nominees/${slug}`} element={<WithLayout><RegionalNomineeDirectory regionSlug={slug} /></WithLayout>} />,
+                    <Route key={slug + "-category"} path={`/nominees/${slug}/:categorySlug`} element={<WithLayout><RegionalNomineeDirectory regionSlug={slug} /></WithLayout>} />,
+                    <Route key={slug + "-subcategory"} path={`/nominees/${slug}/:categorySlug/:subcategorySlug`} element={<WithLayout><RegionalNomineeDirectory regionSlug={slug} /></WithLayout>} />,
                   ])}
                   {/* Influencers Education Impact Award — dedicated nominee ecosystem */}
-                  <Route
-                    path="/nominees/gold-special-recognition"
-                    element={
-                      <WithLayout>
-                        <GoldHubPage />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/nominees/gold-special-recognition/:categorySlug"
-                    element={
-                      <WithLayout>
-                        <GoldCategoryPage />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/nominees/gold-special-recognition/:categorySlug/:nomineeSlug"
-                    element={
-                      <WithLayout>
-                        <GoldNomineeProfilePage />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/nominees/gold-special-recognition" element={<Navigate to="/awards/influencers-education-impact" replace />} />
+                  <Route path="/nominees/gold-special-recognition/:categorySlug" element={<LegacyInfluencerRedirect />} />
+                  <Route path="/nominees/gold-special-recognition/:categorySlug/:nomineeSlug" element={<LegacyInfluencerRedirect />} />
                   {/* Award-lane nominee galleries + shared extended profile */}
-                  <Route
-                    path="/nominees/lane/:lane"
-                    element={<WithLayout><LaneGalleryPage /></WithLayout>}
-                  />
-                  <Route
-                    path="/nominees/lane/:lane/:slug"
-                    element={<WithLayout><LaneNomineeProfile /></WithLayout>}
-                  />
+                  <Route path="/nominees/lane/:lane" element={<WithLayout><NomineeDirectoryPage /></WithLayout>} />
+                  <Route path="/nominees/lane/:lane/:slug" element={<WithLayout><PublicNomineeProfile /></WithLayout>} />
                   {/* Africa Education Icon Award — nested nominee ecosystem */}
-                  <Route
-                    path="/nominees/africa-education-icon-award"
-                    element={
-                      <WithLayout>
-                        <IconAwardMain />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/nominees/africa-education-icon-award/:sub"
-                    element={
-                      <WithLayout>
-                        <IconSubcategoryPage />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/nominees/africa-education-icon-award/:sub/:cls"
-                    element={
-                      <WithLayout>
-                        <IconClassificationPage />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/nominees/africa-education-icon-award" element={<WithLayout><IconNomineeDirectory /></WithLayout>} />
+                  <Route path="/nominees/africa-education-icon-award/:sub" element={<WithLayout><IconNomineeDirectory /></WithLayout>} />
+                  <Route path="/nominees/africa-education-icon-award/:sub/:cls" element={<WithLayout><IconNomineeDirectory /></WithLayout>} />
                   {/* Canonical nominee profile: /nominees/:award/:category/:classification/:slug */}
-                  <Route
-                    path="/nominees/:award/:category/:classification/:slug"
-                    element={
-                      <WithLayout>
-                        <NomineeCanonicalProfile />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/nominees/:award/:category/:classification/:slug" element={<WithLayout><PublicNomineeProfile /></WithLayout>} />
                   <Route
                     path="/nominee-portal"
                     element={
@@ -1575,34 +1447,10 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  <Route
-                    path="/nominee/:slug"
-                    element={<NomineeSlugRedirect />}
-                  />
-                  <Route
-                    path="/nominees/:slug"
-                    element={
-                      <WithLayout>
-                        <NomineeSlugDispatcher />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/directory"
-                    element={
-                      <WithLayout>
-                        <NomineeDirectory />
-                      </WithLayout>
-                    }
-                  />
-                  <Route
-                    path="/directory/:slug"
-                    element={
-                      <WithLayout>
-                        <MasterNomineeProfile />
-                      </WithLayout>
-                    }
-                  />
+                  <Route path="/nominee/:slug" element={<WithLayout><PublicNomineeProfile /></WithLayout>} />
+                  <Route path="/nominees/:slug" element={<WithLayout><PublicNomineeProfile /></WithLayout>} />
+                  <Route path="/directory" element={<WithLayout><NomineeDirectoryPage /></WithLayout>} />
+                  <Route path="/directory/:slug" element={<WithLayout><PublicNomineeProfile /></WithLayout>} />
                   <Route path="/gfawzip" element={<Navigate to="/" replace />} />
                   <Route path="/gfawzip/links" element={<Navigate to="/" replace />} />
                   <Route path="/wallet/gfawzip" element={<Navigate to="/" replace />} />

@@ -47,3 +47,15 @@ BLOCKER: Supply an approved Gold-Blue Garnet parent introduction and geopolitica
 BLOCKER: Reconcile authoritative names and intake mappings for the 90 subcategories. The 22-award public catalogue omits unapproved subcategory lists and keeps existing nomination keys.
 
 BLOCKER: Verify the award filters, deep links, host and client redirect parity, metadata and one official form destination in staging. Review remaining legacy research, nominee and deeper taxonomy surfaces before republishing any candidate or assessment records.
+
+BLOCKER: Supply the approved public nominee publication list with consent, controlled status, country and recorded region, pathway and award field, revision dates and publishable evidence. The directory, Icon and regional pages, and legacy profile aliases display the authorised empty state until those records are available.
+
+BLOCKER: Confirm and reconcile recorded region assignments before populating nominee pages. The eight regional pages use src/config/regions/africaRegions.ts, including Sahel, Horn of Africa and Indian Ocean Islands; no regional membership was inferred from nationality.
+
+BLOCKER: Approve and apply docs/protected-patches/2026-public-judge-readiness.patch before public roster publication. Written acceptance, conflict declaration, assignment, calibration and tested limited access remain unverified.
+
+BLOCKER: Approve and apply docs/protected-patches/2026-nrc-public-remit.patch to publish the corrected NRC remit and alternate public URL. The existing private NRC routes remain in use.
+
+BLOCKER: Supply approved programme access and media records, and confirm any programme update registration or delivery mechanism. The page uses the existing Contact enquiry topic for update requests and displays the publication placeholder for broadcast details.
+
+BLOCKER: Verify the directory filters, regional and profile deep links, timeline, alias redirects, programme enquiries and ticket retirement in authorised staging QA. Review other legacy discovery surfaces against the publication checklist.

@@ -55,6 +55,16 @@
 /privacy-policy                                              /policies            301
 /terms                                                       /policies            301
 /cookie-policy                                               /policies            301
+/nominees/catalogue                                          /nominees            301
+/nominees/gold-special-recognition/music-for-education       /awards/influencers-education-impact/music 301
+/nominees/gold-special-recognition/music-for-education/:nomineeSlug /awards/influencers-education-impact/music 301
+/nominees/gold-special-recognition/social-media-for-education /awards/influencers-education-impact/social-media 301
+/nominees/gold-special-recognition/social-media-for-education/:nomineeSlug /awards/influencers-education-impact/social-media 301
+/nominees/gold-special-recognition/sports-for-education      /awards/influencers-education-impact/sports 301
+/nominees/gold-special-recognition/sports-for-education/:nomineeSlug /awards/influencers-education-impact/sports 301
+/nominees/gold-special-recognition                           /awards/influencers-education-impact 301
+/awards/gold-special-recognition                             /awards/influencers-education-impact 301
+/awards/gold-special-recognition-legacy                      /awards/influencers-education-impact 301
 /tickets                                                     /media/gala         301
 /buy-your-ticket                                             /media/gala         301
 /gala                                                        /media/gala         301
@@ -130,7 +140,31 @@
 /about/nesa-africa-2027                                      /about              302
 /about/2027                                                  /about              302
 
-# --- 2. SPA routes (486 explicit paths from src/App.tsx) ---
+# --- 2. SPA routes (506 explicit paths from src/App.tsx) ---
+/nominees/north-africa                                       /index.html          200
+/nominees/north-africa/:categorySlug                         /index.html          200
+/nominees/north-africa/:categorySlug/:subcategorySlug        /index.html          200
+/nominees/west-africa                                        /index.html          200
+/nominees/west-africa/:categorySlug                          /index.html          200
+/nominees/west-africa/:categorySlug/:subcategorySlug         /index.html          200
+/nominees/central-africa                                     /index.html          200
+/nominees/central-africa/:categorySlug                       /index.html          200
+/nominees/central-africa/:categorySlug/:subcategorySlug      /index.html          200
+/nominees/east-africa                                        /index.html          200
+/nominees/east-africa/:categorySlug                          /index.html          200
+/nominees/east-africa/:categorySlug/:subcategorySlug         /index.html          200
+/nominees/horn-of-africa                                     /index.html          200
+/nominees/horn-of-africa/:categorySlug                       /index.html          200
+/nominees/horn-of-africa/:categorySlug/:subcategorySlug      /index.html          200
+/nominees/southern-africa                                    /index.html          200
+/nominees/southern-africa/:categorySlug                      /index.html          200
+/nominees/southern-africa/:categorySlug/:subcategorySlug     /index.html          200
+/nominees/sahel-region                                       /index.html          200
+/nominees/sahel-region/:categorySlug                         /index.html          200
+/nominees/sahel-region/:categorySlug/:subcategorySlug        /index.html          200
+/nominees/indian-ocean-islands                               /index.html          200
+/nominees/indian-ocean-islands/:categorySlug                 /index.html          200
+/nominees/indian-ocean-islands/:categorySlug/:subcategorySlug /index.html          200
 /awards/africa-education-icon/:slug                          /index.html          200
 /nominees/gold-special-recognition/:categorySlug/:nomineeSlug /index.html          200
 /recognition/gold-blue-garnet/:categorySlug/:subcategorySlug /index.html          200
@@ -154,7 +188,6 @@
 /nominees/africa-education-icon-award/:sub                   /index.html          200
 /nominees/influencer-education-impact/:sub                   /index.html          200
 /nominees/category/:categorySlug/:subSlug                    /index.html          200
-/awards/gold-special-recognition-legacy                      /index.html          200
 /awards/platinum-certificate-categories                      /index.html          200
 /awards/africa-education-icon/nominees                       /index.html          200
 /awards/gold-blue-garnet/:categorySlug                       /index.html          200
@@ -172,13 +205,11 @@
 /education-enablers/submit-evidence                          /index.html          200
 /education-enablers/edtech/regions                           /index.html          200
 /get-involved/category-sponsorship                           /index.html          200
-/nominees/gold-special-recognition                           /index.html          200
 /education-enablers/claim-profile                            /index.html          200
 /education-enablers/regions/:slug                            /index.html          200
 /education-enablers/sectors/:slug                            /index.html          200
 /get-involved/endorse-nesa-africa                            /index.html          200
 /get-involved/fundraising-partner                            /index.html          200
-/awards/gold-special-recognition                             /index.html          200
 /awards/recognition-architecture                             /index.html          200
 /eduaid-africa/rebuild-my-school                             /index.html          200
 /education-enablers/edtech/:slug                             /index.html          200
@@ -315,7 +346,6 @@ pathways/:pathwaySlug                                        /index.html        
 /education-enablers                                          /index.html          200
 /join-local-chapter                                          /index.html          200
 /nominees-directory                                          /index.html          200
-/nominees/catalogue                                          /index.html          200
 /nrrc/cases/:caseId                                          /index.html          200
 /volunteer-chapters                                          /index.html          200
 /volunteer/settings                                          /index.html          200

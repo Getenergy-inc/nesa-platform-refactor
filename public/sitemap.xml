@@ -12,6 +12,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nesa.africa/about/vision-2035</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://nesa.africa/ambassadors</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -197,6 +202,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nesa.africa/media/gala</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nesa.africa/movement</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -287,29 +297,49 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://nesa.africa/nominees/gold-special-recognition</loc>
+    <loc>https://nesa.africa/nominees/north-africa</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://nesa.africa/nominees/region/central-africa</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nesa.africa/nominees/gold-special-recognition/music-for-education</loc>
+    <loc>https://nesa.africa/nominees/region/east-africa</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nesa.africa/nominees/gold-special-recognition/social-media-for-education</loc>
+    <loc>https://nesa.africa/nominees/region/horn-of-africa</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nesa.africa/nominees/gold-special-recognition/sports-for-education</loc>
+    <loc>https://nesa.africa/nominees/region/indian-ocean-islands</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nesa.africa/nominees/north-africa</loc>
+    <loc>https://nesa.africa/nominees/region/north-africa</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nesa.africa/nominees/region/sahel-region</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nesa.africa/nominees/region/southern-africa</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nesa.africa/nominees/region/west-africa</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nesa.africa/nominees/southern-africa</loc>
@@ -337,6 +367,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://nesa.africa/timeline</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nesa.africa/trending</loc>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
@@ -345,10 +380,5 @@
     <loc>https://nesa.africa/videos</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nesa.africa/about/vision-2035</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
 </urlset>

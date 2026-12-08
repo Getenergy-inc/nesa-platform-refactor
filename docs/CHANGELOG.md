@@ -75,3 +75,11 @@ Audit entries marked fixed-pending-QA cite implementation commit 606b8a1dde24428
 - Updated navigation, hosting rules and sitemap to point to the catalogue. Confirm category copy, statuses and redirects in staging when QA is authorised.
 
 Audit entries marked fixed-pending-QA cite implementation commit 9cd37de0735519be0c58825205e79fa8abd31481.
+
+## Nominee publication and programme timeline
+
+- Applied the 29 October corrections §§16–25. The public nominee directory and reusable profile template use the seven controlled statuses and publish only consent-cleared records supplied through the approved list. Existing intake and private review remain separate.
+- Added Icon field and pathway pages and regional views using the repository's canonical eight-region registry. Removed combined nominee totals and routed existing profile aliases through the shared publication checks.
+- Redirected the old Gold Special Recognition nominee URLs to Influencers Education Impact and its matching fields.
+- Restored the controlled timeline with its editorial revision date and made the online programme page canonical for public programme information. Kept the all-day calendar action and the existing permanent ticket redirect. Programme and media enquiries use the existing Contact topics.
+- Prepared unapplied judge-readiness and NRC remit patches for protected-path approval.

@@ -9,20 +9,9 @@ import { AWARD_TIERS, PROGRAMME, TERMINOLOGY } from "@/config/programme";
 import { AWARDS_DESCRIPTION, AWARDS_TITLE, CERTIFICATES_NOTICE, NOMINATION_REVIEW_STEPS } from "@/config/publicCopy2026";
 import { PUBLIC_ACTIONS_2026 } from "@/config/publicActions2026";
 import { SITE_ORIGIN } from "@/config/siteOrigin";
-import {
-  CERTIFICATE_RELEASE_LABEL, ICON_JUDGING_CLOSE_LABEL, NOMINATIONS_CLOSE_LABEL, NOMINATION_WINDOW_LABEL,
-} from "@/config/nominationWindows2026";
-import { PROGRAMME_END_LONG_LABEL } from "@/config/programme";
+import { ProgrammeTimelineSchedule } from "@/pages/ProgrammeTimeline";
 import africanSchoolImage from "@/assets/african-school-classroom.jpg";
 import { trackEvent } from "@/lib/analytics";
-
-const TIMELINE = [
-  ["Nominations open", NOMINATION_WINDOW_LABEL],
-  ["Icon judging closes", ICON_JUDGING_CLOSE_LABEL],
-  ["Online Programme", PROGRAMME_END_LONG_LABEL],
-  ["Certificates from", CERTIFICATE_RELEASE_LABEL],
-  ["Tiers 2–4 nominations close", NOMINATIONS_CLOSE_LABEL],
-] as const;
 
 export default function AwardsPage() {
   const nomination = PUBLIC_ACTIONS_2026.nominate;
@@ -120,14 +109,7 @@ export default function AwardsPage() {
         <section id="timeline" className="scroll-mt-32 border-b border-gold/15 py-14" aria-labelledby="awards-timeline">
           <div className="container mx-auto max-w-5xl px-4 text-center">
             <h2 id="awards-timeline" className="font-display text-3xl font-bold text-ivory">Programme timeline</h2>
-            <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {TIMELINE.map(([label, value]) => (
-                <div key={label} className="rounded-xl border border-gold/20 bg-white/[0.03] p-5">
-                  <dt className="text-sm text-white/70">{label}</dt>
-                  <dd className="mt-2 font-semibold text-gold">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <ProgrammeTimelineSchedule />
           </div>
         </section>
 
