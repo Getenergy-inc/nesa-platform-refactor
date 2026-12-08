@@ -1,0 +1,17 @@
+# Open blockers
+
+BLOCKER: Locate the standalone REQUIREMENTS.md and any original correction prompt referenced by the 29 October corrections. This audit uses the two located source documents and the approved facts supplied for this task.
+
+BLOCKER: Obtain the authoritative list of 90 named subcategories mapped to the 22 approved awards. The available registries disagree in scope and categorization and include legacy pathways and generated regional variants. Keep the baseline count and leave the approved-list export empty pending reconciliation. Existing nominations, eligibility and private research review stay on their current keys.
+
+BLOCKER: Phase 0 approval is recorded as BLOCKED. Independent security sign-off and exact written approval must be recorded through the existing protected process. Governance changes require approved roles, decisions, complaints, recusal and publication controls. Judges and judges-arena changes require the approved nine-judge scope, eligibility-gated dossiers and verified public roster/status copy. NRC changes require the approved public 27-member corps explanation, ethics, data handling, eligibility handoff and a public route that preserves the private workspace.
+
+BLOCKER: Have the owner confirm the single production nomination URL, set VITE_NOMINATION_FORM_URL and verify the redirects, guide, embed, accessible fallback and submission/confirmation flow in an authorized environment. The branch keeps the existing repository form as its compatibility fallback. The form and live site were not contacted.
+
+BLOCKER: Confirm the programme start time, approved viewing link and approved controlled timeline before scheduling or publishing. Keep the approved online date and use the existing calendar-day cutoff for countdowns. Review remaining translated schedule strings and future-year content with their owners.
+
+BLOCKER: Obtain approved contact details, policy documents and ownership/review metadata, routing decisions for the static discrepancies, and evidence of disabled ticket/payment and confirmation-email flows before release. The baseline audit identifies source locations and cannot verify runtime behavior, mailbox delivery, access permissions, or historical transaction handling.
+
+BLOCKER: Verify that any public nominee status and profiles are supported by consent, source evidence and authorized publication. Staged research candidates and source claims remain private.
+
+BLOCKER: Run approved checks in an isolated environment after the execution hold is lifted. GitHub Actions are disabled on this branch and runtime/build verification remains open.
