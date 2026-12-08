@@ -1,3 +1,7 @@
+import { NOMINATION_WINDOW_LABEL } from "@/config/nominationWindows2026";
+import { NOMINATION_REVIEW_NOTICE } from "@/config/publicCopy2026";
+import { OFFICIAL_NOMINATION_FORM_URL } from "@/config/nomination/officialGoogleForm";
+import { NO_PUBLIC_VOTING, PROGRAMME } from "@/config/programme";
 import { NO_AUTHORISED_RECORDS } from "@/config/programme";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -49,7 +53,7 @@ import {
 
 import { OfficialNominationForm } from "@/components/nominate/OfficialNominationForm";
 import { NominationGuide2026 } from "@/components/nominate/NominationGuide2026";
-import { getMasterAwards, MASTER_COUNTS } from "@/config/awardMaster2026";
+import { getMasterAwards } from "@/config/awardMaster2026";
 
 /* ────────────────────────────────────────────────────────────────────────── */
 /* Tier presentation (spec Part A — Tier Selector)                            */
@@ -626,7 +630,7 @@ export default function NominateHub2026() {
   return (
     <div className="min-h-screen bg-charcoal text-foreground">
       <Helmet>
-        <title>Nominate an Enabler of Education for All | NESA-Africa 2026</title>
+        <title>{`Nominate an Education Enabler | ${PROGRAMME.name}`}</title>
         <meta
           name="description"
           content="Nominate an Education Enabler. Help NESA-Africa identify credible people, institutions and programmes advancing education across Africa."
@@ -636,7 +640,7 @@ export default function NominateHub2026() {
       {/* Announcement bar */}
       <div className="border-b border-gold/20 bg-black/40">
         <div className="container mx-auto px-4 py-2 text-center text-xs sm:text-sm text-gold">
-          Public Nominations Open 9 November 2026 – 31 March 2027 · Nomination is free
+          Public Nominations Open {NOMINATION_WINDOW_LABEL} · Nomination is free
         </div>
       </div>
 
@@ -709,7 +713,7 @@ export default function NominateHub2026() {
         <div className="container mx-auto max-w-5xl px-4 py-14 md:py-20">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gold/40 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-gold">
             <Sparkles className="h-3.5 w-3.5" />
-            NESA-Africa 2026
+            {PROGRAMME.name}
           </div>
           <h1 className="font-playfair text-3xl leading-tight text-gold sm:text-5xl md:text-6xl">
             Nominate an Education Enabler
@@ -718,8 +722,8 @@ export default function NominateHub2026() {
             Help NESA-Africa identify credible people, institutions and programmes advancing education across Africa.
           </p>
           <p className="mt-3 max-w-3xl text-sm text-gold/85 sm:text-base">
-            Four Recognition Tiers · {MASTER_COUNTS.categories} Main Awards ·{" "}
-            {MASTER_COUNTS.subcategories} Subcategories · One Official Nomination Form
+            Four Recognition Tiers · {PROGRAMME.awardCount} Main Awards ·{" "}
+            {PROGRAMME.subcategoryCount} Subcategories · {NO_PUBLIC_VOTING}
           </p>
 
           {/* Integrity Notice (persistent, above the fold) */}
@@ -727,14 +731,14 @@ export default function NominateHub2026() {
             <div className="flex items-start gap-3">
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
               <p className="text-xs text-foreground/85 sm:text-sm">
-                Submitting a nomination begins a review process. It does not confirm identity verification, eligibility, shortlisting, judging or recognition. Do not submit passports, bank details, health records or other sensitive documents through the general form.
+                {NOMINATION_REVIEW_NOTICE}
               </p>
             </div>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="bg-gold text-charcoal hover:bg-gold/90">
-              <a href="#official-nomination-form">
+              <a href={OFFICIAL_NOMINATION_FORM_URL} target="_blank" rel="noopener noreferrer">
                 Open the Official Nomination Form
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
@@ -745,7 +749,7 @@ export default function NominateHub2026() {
               variant="outline"
               className="border-gold/40 text-gold hover:bg-gold/10"
             >
-              <Link to="/nominate#nominator-guidelines">
+              <Link to="/nominate#nominator-guidelines" data-preserve-nomination-route="true">
                 Check Nomination Requirements
                 <ChevronDown className="ml-2 h-4 w-4" />
               </Link>
@@ -754,7 +758,7 @@ export default function NominateHub2026() {
         </div>
       </section>
 
-      <section aria-label="Nomination guide" className="border-b border-gold/15 py-12 md:py-16">
+      <section id="nomination-guide" aria-label="Nomination guide" className="scroll-mt-32 border-b border-gold/15 py-12 md:py-16">
         <div className="container mx-auto max-w-5xl px-4">
           <NominationGuide2026 />
         </div>

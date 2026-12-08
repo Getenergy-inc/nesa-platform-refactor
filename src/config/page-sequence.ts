@@ -14,7 +14,6 @@ export const PAGE_SEQUENCE: PageEntry[] = [
   // About
   { path: "/about", label: "About NESA-Africa", section: "About" },
   { path: "/about/nesa-africa-2026", label: "About 2026", section: "About" },
-  { path: "/about/nesa-africa-2027", label: "About 2027", section: "About" },
   { path: "/about/nesa-africa-2028-2030", label: "About 2028–2030", section: "About" },
   { path: "/governance", label: "Governance & Integrity", section: "About" },
   { path: "/timeline", label: "2026–2027 Timeline", section: "About" },

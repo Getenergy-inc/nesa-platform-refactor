@@ -265,7 +265,6 @@ import FoundationsLanePage from "./pages/get-involved/FoundationsLanePage";
 import EduTechLanePage from "./pages/get-involved/EduTechLanePage";
 import InfluencersLanePage from "./pages/get-involved/InfluencersLanePage";
 import AboutCycle2026 from "./pages/about/AboutCycle2026";
-import AboutCycle2027 from "./pages/about/AboutCycle2027";
 import AboutCycle2028_2030 from "./pages/about/AboutCycle2028_2030";
 import EduAidAfricaImpact from "./pages/eduaid/EduAidAfricaImpact";
 import MediaHubConsolidated from "./pages/media/MediaHubConsolidated";
@@ -776,13 +775,13 @@ const App = () => (
                   <Route path="/about/team" element={<WithLayout><GlobalTeam /></WithLayout>} />
                   <Route path="/team" element={<Navigate to="/about/team" replace />} />
                   <Route path="/about/nesa-africa-2026" element={<WithLayout><AboutCycle2026 /></WithLayout>} />
-                  <Route path="/about/nesa-africa-2027" element={<WithLayout><AboutCycle2027 /></WithLayout>} />
+                  <Route path="/about/nesa-africa-2027" element={<Navigate to="/about" replace />} />
                   <Route path="/about/nesa-africa-2028-2030" element={<WithLayout><AboutCycle2028_2030 /></WithLayout>} />
                   {/* Legacy short-path redirects */}
                   <Route path="/about/2026" element={<Navigate to="/about/nesa-africa-2026" replace />} />
-                  <Route path="/about/2027" element={<Navigate to="/about/nesa-africa-2027" replace />} />
+                  <Route path="/about/2027" element={<Navigate to="/about" replace />} />
                   <Route path="/about/2028-2030" element={<Navigate to="/about/nesa-africa-2028-2030" replace />} />
-                  <Route path="/about/vision-2035" element={<Navigate to="/about#vision-2035" replace />} />
+                  <Route path="/about/vision-2035" element={<WithLayout><Vision2035 /></WithLayout>} />
                   <Route path="/about/governance" element={<Navigate to="/about#governance" replace />} />
                   <Route path="/governance" element={<Navigate to="/about#governance" replace />} />
                   <Route path="/edx-matrix" element={<EDXMatrixPage />} />

@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { FULL_FAQ_GROUPS } from "@/config/pageFAQs";
 
-export default function FAQPage() {
+export default function FAQPage({ embedded = false }: { embedded?: boolean }) {
   // Build FAQ JSON-LD for rich snippets
   const jsonLd = useMemo(() => {
     const mainEntity = FULL_FAQ_GROUPS.flatMap((g) =>
@@ -34,7 +34,7 @@ export default function FAQPage() {
 
   return (
     <>
-      <Helmet>
+      {!embedded && <Helmet>
         <title>FAQ & Participation Guide | NESA-Africa 2026</title>
         <meta
           name="description"
@@ -42,7 +42,7 @@ export default function FAQPage() {
         />
         <link rel="canonical" href="/faq" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      </Helmet>
+      </Helmet>}
 
       <main className="min-h-screen bg-charcoal text-white">
         {/* Hero */}

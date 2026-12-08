@@ -1,6 +1,4 @@
-import { NOMINATION_WINDOW_LABEL } from "@/config/nominationWindows2026";
-import { PROGRAMME_END_LABEL } from "@/config/programme";
-// One static announcement; no carousel or countdown.
+import { TEMPORARY_PROGRAMME_NOTICE } from "@/config/publicCopy2026";
 
 export interface Announcement {
   id: string;
@@ -12,7 +10,7 @@ export interface Announcement {
 export const ANNOUNCEMENTS: Announcement[] = [
   {
     id: "nominations-and-online-programme",
-    text: `Public Nominations Open ${NOMINATION_WINDOW_LABEL} · Online Recognition Programme: ${PROGRAMME_END_LABEL}. Learn More`,
+    text: TEMPORARY_PROGRAMME_NOTICE,
     href: "/programme/2026",
     analyticsId: "announcement_programme",
   },

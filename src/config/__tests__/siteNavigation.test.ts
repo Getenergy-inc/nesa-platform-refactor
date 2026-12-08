@@ -4,38 +4,36 @@ import { PROGRAMME_END_DATE, PROGRAMME_END_LONG_LABEL } from "@/config/programme
 import { PUBLIC_ACTIONS_2026 } from "@/config/publicActions2026";
 
 describe("Website Content v2 navigation", () => {
-  it("uses the same six approved headings in the same order on desktop and phone", () => {
-    const labels = ["Awards", "Nominees", "Support a School", "Online Programme", "About", "Get Involved"];
+  it("uses the same approved primary headings in the same order on desktop and phone", () => {
+    const labels = ["Home", "About", "Awards", "Nominate", "Nominees", "NRC & Judging", "2026 Programme", "Media", "Impact", "Partners", "Get Involved", "Resources", "Contact"];
     expect(SITE_NAV.map(g => g.label)).toEqual(labels);
     expect(MOBILE_SITE_NAV.map(g => g.label)).toEqual(labels);
     expect(SITE_NAV.find(g => g.label === "Get Involved")?.href).toBe("/get-involved");
   });
 
   it("lists the four tiers, recognition process and timeline under Awards", () => {
-    expect(SITE_NAV[0].children).toEqual([
-      { label: "How recognition works", href: "/awards#how" },
-      { label: "Tier 1 Africa Education Icon", href: "/awards/africa-education-icon" },
-      { label: "Tier 2 Influencers Education Impact", href: "/awards/influencer-education-impact" },
-      { label: "Tier 3 Platinum Recognition", href: "/awards/platinum-recognition" },
-      { label: "Tier 4 Gold–Blue Garnet", href: "/awards/gold-blue-garnet" },
+    expect(SITE_NAV.find(g => g.label === "Awards")?.children).toEqual([
+      { label: "How Recognition Works", href: "/awards#how" },
+      { label: "Africa Education Icon", href: "/awards/africa-education-icon" },
+      { label: "Influencers Education Impact", href: "/awards/influencer-education-impact" },
+      { label: "Platinum Certificate", href: "/awards/platinum-recognition" },
+      { label: "Gold–Blue Garnet", href: "/awards/gold-blue-garnet" },
       { label: "Timeline", href: "/awards#timeline" },
     ]);
   });
 
-  it("uses the consolidated About anchors and live online-programme page", () => {
+  it("links to the public strategic outlook and online programme", () => {
     expect(SITE_NAV.find(g => g.label === "About")?.children).toEqual([
-      { label: "SCEF and the five arms", href: "/about#scef" },
-      { label: "Governance", href: "/about#governance" },
-      { label: "Board of Advisors", href: "/about#advisors" },
-      { label: "Partners", href: "/about#partners" },
+      { label: "Vision 2035", href: "/about/vision-2035" },
+      { label: "NESA-Africa 2028–2030", href: "/about/nesa-africa-2028-2030" },
     ]);
-    expect(SITE_NAV.find(g => g.label === "Online Programme")?.href).toBe("/programme/2026");
+    expect(SITE_NAV.find(g => g.label === "2026 Programme")?.href).toBe("/programme/2026");
   });
 
   it("keeps legacy pages and retired features out of public navigation", () => {
     const hrefs = MOBILE_SITE_NAV.flatMap(g => [g.href, ...(g.children ?? []).map(c => c.href)]);
     for (const h of hrefs) {
-      expect(h).not.toMatch(/2027|2028|vision-2035|gallery|^\/nrc(\/|$)/);
+      expect(h).not.toMatch(/2027|gallery|^\/nrc(\/|$)/);
       expect(h).not.toMatch(/vote|agc|ticket|table|wallet|shop|judgeapply|nrc\/apply/i);
     }
   });

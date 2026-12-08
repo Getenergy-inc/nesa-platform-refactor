@@ -53,3 +53,13 @@ The authoritative named subcategory mapping is pending. Legacy eligibility, nomi
 - Updated the nomination notification and public assistant copy, and added the located source documents. Protected changes are proposed as unapplied diffs checked against the worktree.
 - Static verification only. Runtime route, access, payment and case-by-case translation QA remain open.
 Audit entries marked fixed-pending-QA cite implementation commit 7ef55cbe02a304db0efce4bf8f73b732db610ac9. Protected proposals and deployment-dependent items remain open.
+
+## Public navigation and programme pages
+
+- Applied the 29 October corrections §§2–8 and 15 to the shared header, primary and utility menus, temporary programme notice, footer groups and default metadata. Kept the existing logo and theme.
+- Replaced homepage hero and integrity content with the approved copy, listed the approved 2026 programme facts, and linked to the official nomination form and nomination guide.
+- Updated About and the host relationship, restored the standalone Vision 2035 page, and displayed the approved warning on the 2028–2030 page. Preserved About disclosures and kept their metadata scoped to their standalone pages.
+- Displayed the four tiers and 22 award names on the Awards overview using programme constants and existing tier destinations. Retained the category directory and nomination eligibility mappings.
+- Preserved the nomination directory, form integration and routing. Added the approved review notice, nine-step process, required information and privacy wording.
+- CVO decision record (29 October addendum §1.5, REQUIREMENTS R-X2). The current implementation brief selects the unpublish option. Both 2027 aliases temporarily redirect to About in the application and hosting rules and are excluded from the sitemap. Publication requires formal approval of the future rules.
+- Captured changes to protected governance links in a proposed patch for review.

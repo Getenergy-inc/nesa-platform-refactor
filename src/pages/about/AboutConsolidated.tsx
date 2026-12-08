@@ -7,17 +7,18 @@
 // at /about/scef, /about/vision and /about/faq.
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { AboutSeo } from "@/pages/about/AboutSeo";
 import About from "@/pages/about/About";
 import SCEF from "@/pages/about/SCEF";
 import Vision2035 from "@/pages/about/Vision2035";
 import FAQ from "@/pages/FAQ";
 import "@/features/landing/editorial/editorial.css";
 import { BoardOfAdvisorsSection } from "@/features/landing/editorial/BoardOfAdvisorsSection";
-import { PartnersBandSection } from "@/features/landing/editorial/PartnersBandSection";
 import { GovernanceFirewallSection } from "@/components/nesa/GovernanceFirewallSection";
 import { FiveArmsTable } from "@/components/nesa/FiveArmsTable";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { PROGRAMME, PUBLICATION_PENDING } from "@/config/programme";
+import { VISION_2035_INTRO } from "@/config/publicCopy2026";
 import { RecognitionIntegrityLine } from "@/components/nesa/SiteWideContent2026";
 
 const SECTIONS = [
@@ -92,17 +93,7 @@ export default function AboutConsolidated() {
 
   return (
     <>
-      <AboutSeo
-        title="About NESA-Africa | African Blue-Garnet Awards for Education"
-        description="Learn about NESA-Africa, its purpose, values, host organisation and approach to responsible education recognition."
-        path="/about/overview"
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "About", path: "/about" },
-          { name: "Overview", path: "/about/overview" },
-        ]}
-      />
-      <nav aria-label="About sections" className="sticky top-14 sm:top-16 z-30 bg-charcoal/95 backdrop-blur border-b border-gold/20 overflow-x-auto">
+      <nav style={{ top: "var(--nesa-header-height, 120px)" }} aria-label="About sections" className="sticky z-30 bg-charcoal/95 backdrop-blur border-b border-gold/20 overflow-x-auto">
         <ul className="flex gap-4 px-4 py-3 text-sm whitespace-nowrap">
           {SECTIONS.map((s) => (
             <li key={s.id}>
@@ -118,11 +109,11 @@ export default function AboutConsolidated() {
       <Disclosure
         id="scef"
         eyebrow="Parent organisation"
-        title="Santos Creations Educational Foundation"
-        line={t("aboutPage.scefC", "SCEF runs NESA-Africa, EduAid-Africa, Friends of EduAid-Africa and EduAid-Africa Academy. Founder and Chief Visionary Officer: Engr. Babashola-Santos Vincent Aderibigbe.")}
+        title={PROGRAMME.host}
+        line={`${PROGRAMME.host} hosts NESA-Africa as its specialised education-recognition programme.`}
         standalone="/about/scef"
       >
-        <SCEF />
+        <SCEF embedded />
       </Disclosure>
 
       <section id="arms" className="scroll-mt-28 border-t border-gold/10 bg-charcoal"><div className="container mx-auto max-w-4xl px-4 py-16"><h2 className="mb-5 font-display text-3xl text-foreground">{t("fiveArms.title", "Five arms, one mission")}</h2><FiveArmsTable /></div></section>
@@ -133,10 +124,10 @@ export default function AboutConsolidated() {
         id="vision-2035"
         eyebrow="Continental roadmap"
         title="Vision 2035"
-        line="A decade-long roadmap from recognition to intervention across Africa's education systems."
+        line={VISION_2035_INTRO}
         standalone="/about/vision-2035"
       >
-        <Vision2035 />
+        <Vision2035 embedded />
       </Disclosure>
 
       <Disclosure
@@ -146,11 +137,15 @@ export default function AboutConsolidated() {
         line="Eligibility, verification, nomination, judging and recognition — answered."
         standalone="/faqs"
       >
-        <FAQ />
+        <FAQ embedded />
       </Disclosure>
 
       <div id="governance" className="scroll-mt-28"><GovernanceFirewallSection /><div className="container mx-auto max-w-4xl space-y-4 px-4 pb-12"><p>{t("aboutPage.nrrcC", "The Nominee Research and Review Corps supports nomination completeness checks, contact verification, consent, interviews, evidence research, profile preparation, preliminary eligibility review and dossier organisation. The NRRC does not make the final Africa Education Icon recognition decisions. Eligible Icon dossiers proceed to the nine independent judges.")}</p><p>{t("aboutPage.conflictsC", "Conflicts of interest must be declared and managed. Sponsors, partners and donors have no role in judging.")}</p><p>{t("aboutPage.privacyC", "Private contact details, evidence and research records are protected. Public profiles remain subject to consent and verification.")}</p></div></div>
-      <div id="partners" className="nesa-ed scroll-mt-28"><PartnersBandSection /></div>
+      <section id="partners" className="container mx-auto max-w-4xl scroll-mt-28 px-4 py-12">
+        <h2 className="font-display text-2xl text-ivory">Partners</h2>
+        <p className="mt-3 text-ivory/75">{PUBLICATION_PENDING}</p>
+        <Link to="/sponsors" className="mt-3 inline-block text-gold underline">Partner for Credible Education Recognition</Link>
+      </section>
     </>
   );
 }

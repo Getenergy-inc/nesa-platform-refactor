@@ -1,5 +1,5 @@
 // NESA-Africa SiteHeader — single canonical public header.
-// Layers: SkipLink · AnnouncementBar · Brand · 6-group nav · Search · Nominate · Phase CTA · Language · Sign In.
+// Shared public navigation, programme notice, nomination and account controls.
 // Shared data source: src/config/siteNavigation.ts (desktop + mobile drawer).
 
 import { useEffect, useRef, useState } from "react";
@@ -17,7 +17,9 @@ import {
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import { LanguageSwitcher } from "@/components/i18n";
-import { SITE_NAV, MOBILE_SITE_NAV, SIGN_IN_WORKSPACES, type NavItem, type NavChild, type NavSection } from "@/config/siteNavigation";
+import { SITE_NAV, MOBILE_SITE_NAV, PRIMARY_NAV_VISIBLE_XL, SIGN_IN_WORKSPACES, UTILITY_NAV, type NavItem, type NavChild, type NavSection } from "@/config/siteNavigation";
+import { PROGRAMME, PUBLICATION_PENDING } from "@/config/programme";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CURRENT_PHASE, NOMINATE_CTA } from "@/config/campaignPhase";
 import { trackNav } from "@/lib/analytics";
 import { AnnouncementBar } from "@/components/navigation/AnnouncementBar";
@@ -236,12 +238,12 @@ function DesktopNav() {
   return (
     <nav className="hidden xl:flex flex-1 min-w-0 justify-center" aria-label={t("navigation.primary", "Primary")}>
       <Menubar value={value} onValueChange={setValue} loop className="h-auto border-0 bg-transparent p-0 space-x-0">
-        {SITE_NAV.map((item) => {
+        {SITE_NAV.slice(0, PRIMARY_NAV_VISIBLE_XL).map((item) => {
           const hasPanel = !!(item.children || item.sections || item.megaMenu);
           if (!hasPanel) {
             const active = isActive(location.pathname, item.href);
             return (
-              <Link key={item.href} to={item.href} className={triggerCls(active)} aria-current={active ? "page" : undefined}>
+              <Link key={item.href} to={item.href} data-preserve-nomination-route={item.href === "/nominate" ? "true" : undefined} className={triggerCls(active)} aria-current={active ? "page" : undefined}>
                 {t(`navigation.labels.${item.label}`, item.label)}
               </Link>
             );
@@ -261,6 +263,18 @@ function DesktopNav() {
             </MenubarMenu>
           );
         })}
+        <MenubarMenu value="more-public-nav">
+          <MenubarTrigger className={triggerCls(SITE_NAV.slice(PRIMARY_NAV_VISIBLE_XL).some((item) => isActive(location.pathname, item.href)))}>
+            More <ChevronDown className="ml-1 h-3 w-3" aria-hidden />
+          </MenubarTrigger>
+          <MenubarContent className="border-gold/20 bg-charcoal text-foreground">
+            {SITE_NAV.slice(PRIMARY_NAV_VISIBLE_XL).map((item) => (
+              <MenubarItem key={item.href} asChild>
+                <Link to={item.href} aria-current={isActive(location.pathname, item.href) ? "page" : undefined}>{item.label}</Link>
+              </MenubarItem>
+            ))}
+          </MenubarContent>
+        </MenubarMenu>
       </Menubar>
     </nav>
   );
@@ -270,7 +284,6 @@ function DesktopNav() {
 /* --------------------------------- CTAs --------------------------------- */
 
 function NominateButton({ className }: { className?: string }) {
-  const { t } = useTranslation("pages");
   return (
     <Button
       asChild
@@ -280,51 +293,23 @@ function NominateButton({ className }: { className?: string }) {
         href={NOMINATE_CTA.href}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() =>
-          trackNav("nominate_now_click", {
-            href: NOMINATE_CTA.href,
-            phase: CURRENT_PHASE.phase,
-            device: "desktop",
-          })
-        }
+        onClick={() => trackNav("nominate_now_click", { href: NOMINATE_CTA.href, phase: CURRENT_PHASE.phase, device: window.matchMedia("(min-width: 1280px)").matches ? "desktop" : "mobile" })}
       >
-        {t("navigation.nominate", "Nominate")}
+        {NOMINATE_CTA.label}
       </a>
     </Button>
   );
 }
 
-function SecondaryPhaseCTA({ className }: { className?: string }) {
-  const cta = CURRENT_PHASE.secondary;
-  // In voting/gala phase, promote the phase-primary as the secondary button
-  // (Nominate stays primary if phase === "nomination"; otherwise the primary
-  // phase action becomes the visible secondary next to Nominate).
-  const shown =
-    CURRENT_PHASE.phase === "nomination" ? cta : CURRENT_PHASE.primary;
+function UtilityLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <Button
-      asChild
-      variant="outline"
-      className={cn(
-        "hidden min-[1800px]:inline-flex border-gold/60 text-gold hover:bg-gold/10 hover:text-gold whitespace-nowrap",
-        className,
-      )}
-
-    >
-      <Link
-        to={shown.href}
-        onClick={() =>
-          trackNav("secondary_cta_click", {
-            href: shown.href,
-            label: shown.label,
-            phase: CURRENT_PHASE.phase,
-            device: "desktop",
-          })
-        }
-      >
-        {shown.label}
-      </Link>
-    </Button>
+    <nav aria-label="Utility navigation" className="space-y-1 text-sm">
+      {UTILITY_NAV.map((item) => item.href ? (
+        <Link key={item.label} to={item.href} onClick={onNavigate} className="block rounded-md px-3 py-2 text-white/85 hover:bg-gold/10 hover:text-gold">{item.label}</Link>
+      ) : (
+        <div key={item.label} className="px-3 py-2 text-white/80">{item.label}<span className="block text-xs text-white/65">{PUBLICATION_PENDING}</span></div>
+      ))}
+    </nav>
   );
 }
 
@@ -332,6 +317,10 @@ function AccountActions() {
   return (
     <div className="hidden xl:flex items-center gap-1">
       <LanguageSwitcher className="text-sm" />
+      <Popover>
+        <PopoverTrigger asChild><Button variant="ghost" size="sm" className="text-white/85">Standards <ChevronDown className="ml-1 h-3 w-3" aria-hidden /></Button></PopoverTrigger>
+        <PopoverContent align="end" className="border-gold/20 bg-charcoal p-2"><UtilityLinks /></PopoverContent>
+      </Popover>
       <AccountMenu />
     </div>
   );
@@ -447,9 +436,6 @@ function MobileMenu() {
     return null;
   };
 
-  const secondary =
-    CURRENT_PHASE.phase === "nomination" ? CURRENT_PHASE.secondary : CURRENT_PHASE.primary;
-
   return (
     <Sheet
       open={open}
@@ -474,13 +460,10 @@ function MobileMenu() {
         className="flex flex-col w-[92vw] sm:w-[380px] bg-charcoal border-l border-gold/20 p-0 overflow-hidden"
       >
         <SheetHeader className="shrink-0 p-4 border-b border-gold/20">
-          <SheetTitle className="text-gold text-left">NESA-Africa 2026</SheetTitle>
+          <SheetTitle className="text-gold text-left">{PROGRAMME.name}</SheetTitle>
         </SheetHeader>
-        <div className="flex-1 overflow-y-auto p-3">
+        <div className="flex-1 overflow-y-auto p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div className="mb-3"><NavSearch className="!h-9 !w-full" /></div>
-          <div className="mb-3">
-            <NominateButton className="w-full h-auto min-h-11 whitespace-normal text-center py-2" />
-          </div>
 
           <nav aria-label="Mobile primary">
             <Accordion type="single" collapsible className="w-full">
@@ -542,6 +525,7 @@ function MobileMenu() {
           </nav>
 
 
+          <div className="mt-4 border-t border-gold/20 pt-3"><UtilityLinks onNavigate={close} /></div>
           <div className="mt-4 border-t border-gold/20 pt-3 space-y-1">
             {user ? (
               <>
@@ -576,18 +560,7 @@ function MobileMenu() {
             )}
           </div>
         </div>
-        <div className="shrink-0 border-t border-gold/20 bg-charcoal p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <Button asChild className="w-full min-h-11 bg-gold text-charcoal hover:bg-gold/90 font-semibold">
-            <a
-              href={NOMINATE_CTA.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackNav("nominate_now_click", { href: NOMINATE_CTA.href, phase: CURRENT_PHASE.phase, device: "mobile" })}
-            >
-              Submit a Nomination
-            </a>
-          </Button>
-        </div>
+
       </SheetContent>
     </Sheet>
   );
@@ -596,10 +569,27 @@ function MobileMenu() {
 /* ---------------------------------- Root ---------------------------------- */
 
 export function SiteHeader() {
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty("--nesa-header-height", header.offsetHeight + "px");
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--nesa-header-height");
+    };
+  }, []);
+
   return (
     <>
       <SkipLink />
       <header
+        ref={headerRef}
         role="banner"
         className="fixed top-0 left-0 right-0 z-50 bg-charcoal/95 backdrop-blur border-b border-gold/20"
       >
@@ -609,12 +599,11 @@ export function SiteHeader() {
           <DesktopNav />
           <div className="flex items-center gap-1.5 shrink-0">
             <NavSearch className="hidden 2xl:inline-flex" />
-            <NominateButton className="text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 h-9 sm:h-10 whitespace-nowrap" />
+            <NominateButton className="inline-flex h-9 whitespace-nowrap px-2 text-[11px] sm:h-10 sm:px-4 sm:text-sm" />
             <AccountActions />
             <MobileMenu />
           </div>
         </div>
-
       </header>
     </>
   );

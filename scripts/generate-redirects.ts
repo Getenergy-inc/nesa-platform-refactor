@@ -174,7 +174,10 @@ const legacyBlock = legacy301
   .map(([from, to]) => rule(from, to, 301))
   .join("\n");
 
-const publicSpaPaths = spaPaths.filter((path) => !FORCE_LIVE_ROUTE_REDIRECTS.has(path));
+const unpublished2027Paths = new Set(["/about/nesa-africa-2027", "/about/2027"]);
+const unpublishedBlock = [...unpublished2027Paths].map((path) => rule(path, "/about", 302)).join("\n");
+
+const publicSpaPaths = spaPaths.filter((path) => !FORCE_LIVE_ROUTE_REDIRECTS.has(path) && !unpublished2027Paths.has(path));
 const spaBlock = publicSpaPaths.map((p) => rule(p, "/index.html", 200)).join("\n");
 
 const tail = `
@@ -187,6 +190,9 @@ ${rule("/*", "/404.html", 404)}
 const output = `${banner}
 # --- 1. Legacy 301 aliases ---
 ${legacyBlock}
+
+# Unpublished 2027 draft (return to About until approved)
+${unpublishedBlock}
 
 # --- 2. SPA routes (${publicSpaPaths.length} explicit paths from src/App.tsx) ---
 ${spaBlock}

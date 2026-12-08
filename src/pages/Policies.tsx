@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { 
   Shield, 
@@ -27,6 +28,7 @@ const LAST_UPDATED = "January 2025";
 
 export default function Policies() {
   const { currentEdition } = useSeason();
+  const { hash } = useLocation();
 
   return (
     <>
@@ -64,7 +66,7 @@ export default function Policies() {
         {/* Policies Content */}
         <section className="py-12 md:py-16">
           <div className="container">
-            <Tabs defaultValue="privacy" className="w-full">
+            <Tabs key={hash} defaultValue={hash === "#terms" ? "terms" : "privacy"} className="w-full">
               <TabsList className="w-full flex flex-wrap h-auto gap-2 mb-8 bg-muted/50 p-2 rounded-lg">
                 <TabsTrigger 
                   value="privacy" 

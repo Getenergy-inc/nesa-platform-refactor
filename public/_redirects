@@ -75,7 +75,11 @@
 /special-needs-education-support                             /support-a-special-needs-school 301
 /language                                                    /                    301
 
-# --- 2. SPA routes (557 explicit paths from src/App.tsx) ---
+# Unpublished 2027 draft (return to About until approved)
+/about/nesa-africa-2027                                      /about              302
+/about/2027                                                  /about              302
+
+# --- 2. SPA routes (555 explicit paths from src/App.tsx) ---
 /recognition/influencer-education-impact/african-sports-icons-supporting-education /index.html          200
 /recognition/influencer-education-impact/african-music-icons-supporting-education /index.html          200
 /recognition/influencer-education-impact/african-social-media-influencers /index.html          200
@@ -221,7 +225,6 @@
 /nrrc/research-standards                                     /index.html          200
 /recognition/influencers                                     /index.html          200
 /about/nesa-africa-2026                                      /index.html          200
-/about/nesa-africa-2027                                      /index.html          200
 /admin/nominee-profiles                                      /index.html          200
 /admin/research-staging                                      /index.html          200
 /admin/youtube-pipeline                                      /index.html          200
@@ -498,7 +501,6 @@ nominee/:slug                                                /index.html        
 /recognition                                                 /index.html          200
 /sponsorship                                                 /index.html          200
 /about/2026                                                  /index.html          200
-/about/2027                                                  /index.html          200
 /about/scef                                                  /index.html          200
 /about/team                                                  /index.html          200
 /auth/login                                                  /index.html          200

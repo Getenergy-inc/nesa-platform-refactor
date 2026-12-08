@@ -1,4 +1,6 @@
-import { PROGRAMME_END_LABEL } from "@/config/programme";
+import { ABOUT_INTRO, ABOUT_MISSION, ABOUT_PRINCIPLES, ABOUT_PURPOSE, ABOUT_VISION } from "@/config/publicCopy2026";
+import { OFFICIAL_NOMINATION_FORM_URL, isNominationHref } from "@/config/nomination/officialGoogleForm";
+import { PROGRAMME, PROGRAMME_END_LABEL } from "@/config/programme";
 // About NESA-Africa — the canonical source-of-truth page.
 // Structure follows the approved 18-section hierarchy. Copy lives in
 // src/data/aboutNesaAfrica.ts. Tone: evidence-first, integrity-focused.
@@ -48,6 +50,8 @@ import {
 } from "@/data/aboutNesaAfrica";
 
 /* ── Shared primitives ─────────────────────────────────────────── */
+
+const PRINCIPLE_ICONS = [BadgeCheck, ShieldCheck, Search, Scale, Globe, BookOpenCheck];
 
 function Section({
   id,
@@ -138,7 +142,7 @@ export default function About() {
     <>
       <AboutSeo
         title="About NESA-Africa | African Blue-Garnet Awards for Education"
-        description="Learn about NESA-Africa, its purpose, values, host organisation and approach to responsible education recognition."
+        description={ABOUT_INTRO}
         path="/about"
         breadcrumbs={[
           { name: "Home", path: "/" },
@@ -165,7 +169,7 @@ export default function About() {
           >
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2">
               <GraduationCap className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span className="text-sm font-medium text-gold">Since 2006 · Vision 2035</span>
+              <span className="text-sm font-medium text-gold">Vision 2035</span>
             </div>
 
             <h1 className="font-display text-4xl font-bold leading-tight text-ivory md:text-5xl lg:text-6xl">
@@ -177,10 +181,7 @@ export default function About() {
 
             <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-ivory/80 md:text-lg">
               <p>
-                NESA-Africa—the New Education Standard Award Africa—is a pan-African education-recognition and documentation programme hosted by Santos Creations Educational Foundation.
-              </p>
-              <p>
-                It exists to make credible education contributions visible, preserve evidence of impact and encourage stronger cooperation around education for all.
+                {ABOUT_INTRO}
               </p>
             </div>
 
@@ -194,19 +195,9 @@ export default function About() {
                 size="lg"
                 className="rounded-full bg-gold px-7 font-semibold text-charcoal hover:bg-gold-dark"
               >
-                <Link
-                  to="/nominate"
-                  onClick={() =>
-                    trackEvent("about_cta_click", {
-                      section: "hero",
-                      cta_label: "Submit a Nomination",
-                      destination: "/nominate",
-                      page: "/about",
-                    })
-                  }
-                >
+                <Link to="/awards">
                   <Award className="mr-2 h-5 w-5" aria-hidden="true" />
-                  Submit a Nomination
+                  Explore the Awards
                 </Link>
               </Button>
               <Button
@@ -215,19 +206,9 @@ export default function About() {
                 variant="outline"
                 className="rounded-full border-gold/50 px-7 text-gold hover:bg-gold/10"
               >
-                <Link
-                  to="/nominees"
-                  onClick={() =>
-                    trackEvent("about_cta_click", {
-                      section: "hero",
-                      cta_label: "Explore the Impact Directory",
-                      destination: "/nominees",
-                      page: "/about",
-                    })
-                  }
-                >
+                <Link to="/governance">
                   <ArrowRight className="mr-2 h-5 w-5" aria-hidden="true" />
-                  Explore the Impact Directory
+                  Read Governance and Integrity
                 </Link>
               </Button>
             </div>
@@ -240,7 +221,7 @@ export default function About() {
         id="purpose"
         eyebrow="Our Purpose"
         title="Why NESA-Africa Exists"
-        lede="To identify, document, verify, recognise, celebrate and connect people and institutions enabling education across Africa."
+        lede={ABOUT_PURPOSE}
       >
         <div className="grid gap-10 md:grid-cols-2">
           <ul className="space-y-2 border-l-2 border-gold/30 pl-5">
@@ -282,18 +263,14 @@ export default function About() {
               <Compass className="h-6 w-6 text-gold" aria-hidden="true" />
               <h3 className="mt-4 font-display text-2xl font-bold text-ivory">Vision</h3>
               <p className="mt-4 text-base leading-relaxed text-ivory/80">
-                An Africa in which meaningful contributions to education are visible, responsibly documented and strengthened through recognition, learning and partnership.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-ivory/65">
-                We envision a continent where recognition strengthens credibility, visibility,
-                partnerships, investment, collaboration and measurable Education for All outcomes.
+                {ABOUT_VISION}
               </p>
             </article>
             <article className="rounded-2xl border border-gold/20 bg-charcoal p-7">
               <Target className="h-6 w-6 text-gold" aria-hidden="true" />
               <h3 className="mt-4 font-display text-2xl font-bold text-ivory">Mission</h3>
               <p className="mt-4 text-base leading-relaxed text-ivory/80">
-                To operate a credible pan-African recognition platform combining open nomination, consent, structured research, evidence review, independent Icon judging and responsible storytelling.
+                {ABOUT_MISSION}
               </p>
             </article>
           </div>
@@ -585,47 +562,15 @@ export default function About() {
       {/* ─── OUR PRINCIPLES ───────────────────────────────── */}
       <Section id="our-principles" eyebrow="Principles" title="Our principles">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              title: "Evidence before acclaim",
-              detail: "Recognition claims should be supported by credible information.",
-              Icon: BadgeCheck,
-            },
-            {
-              title: "Consent before publicity",
-              detail: "Nominees must be treated with dignity and appropriate privacy controls.",
-              Icon: ShieldCheck,
-            },
-            {
-              title: "Research before judging",
-              detail:
-                "The Nominee Research and Review Corps prepares the factual foundation before an eligible Icon dossier reaches the judges.",
-              Icon: Search,
-            },
-            {
-              title: "Independence from financial influence",
-              detail: "Sponsors, donors and partners cannot buy recognition or judge access.",
-              Icon: Scale,
-            },
-            {
-              title: "Pan-African participation",
-              detail:
-                "The programme supports participation across African countries, the Diaspora and Friends of Africa.",
-              Icon: Globe,
-            },
-            {
-              title: "Responsible storytelling",
-              detail:
-                "Media content must educate and inform without exaggerating nominee status or programme achievements.",
-              Icon: BookOpenCheck,
-            },
-          ].map(({ title, detail, Icon }) => (
-            <article key={title} className="rounded-2xl border border-gold/20 bg-charcoal-light p-5">
-              <Icon className="h-5 w-5 text-gold" aria-hidden="true" />
-              <h3 className="mt-3 font-display text-base font-bold text-ivory">{title}</h3>
-              <p className="mt-1 text-sm text-ivory/70">{detail}</p>
-            </article>
-          ))}
+          {ABOUT_PRINCIPLES.map((principle, index) => {
+            const Icon = PRINCIPLE_ICONS[index];
+            return (
+              <article key={principle} className="rounded-2xl border border-gold/20 bg-charcoal-light p-5">
+                <Icon className="h-5 w-5 text-gold" aria-hidden="true" />
+                <h3 className="mt-3 font-display text-base font-bold text-ivory">{principle}</h3>
+              </article>
+            );
+          })}
         </div>
       </Section>
 
@@ -653,7 +598,7 @@ export default function About() {
         lede={`The NESA-Africa 2026 Online Recognition Programme is scheduled for ${PROGRAMME_END_LABEL}.`}
       >
         <p className="max-w-3xl text-sm leading-relaxed text-ivory/75 md:text-base">
-          The programme will involve approximately 20–30 invited live participants and will principally recognise up to nine Africa Education Icons, supported by approved Certificates of Recognition, documentaries, interviews and education-impact media.
+          The programme will involve approximately {PROGRAMME.invitedParticipants.approximateMinimum}–{PROGRAMME.invitedParticipants.approximateMaximum} invited live participants and will principally recognise up to {PROGRAMME.maximumIcons} Africa Education Icons, supported by approved Certificates of Recognition, documentaries, interviews and education-impact media.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button
@@ -748,7 +693,9 @@ export default function About() {
             {ABOUT_TAKE_PART.map((item, i) => (
               <Link
                 key={item.title}
-                to={item.href}
+                to={isNominationHref(item.href) ? OFFICIAL_NOMINATION_FORM_URL : item.href}
+                target={isNominationHref(item.href) ? "_blank" : undefined}
+                rel={isNominationHref(item.href) ? "noopener noreferrer" : undefined}
                 onClick={() =>
                   trackEvent("about_cta_click", {
                     section: "take_part",

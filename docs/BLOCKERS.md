@@ -23,3 +23,15 @@ BLOCKER: Obtain approved localized replacements for the legacy strings removed a
 BLOCKER: Reconcile public records to the seven approved nomination stages from authoritative state and consent evidence before exposing any inferred publication labels, per-stage totals or recipient names.
 
 BLOCKER: Review runtime redirects, residual route and content cases, cached SEO, database-driven content, legacy API enforcement, transactional automations and historical payment handling in an authorized environment. Static frontend retirement does not establish production backend or email configuration.
+
+BLOCKER: Supply approved Accessibility, Consent, Safeguarding and Complaints and corrections pages or destinations for the new public navigation and footer. The affected items display the approved publication placeholder.
+
+BLOCKER: Supply authorised Vision 2035 figures, milestones and the approved downloadable strategy document. The public page shows the approved strategic pillars and publication placeholder.
+
+BLOCKER: Record formal CVO approval of the proposed 2027–2028 rules before restoring the unpublished 2027 page.
+
+BLOCKER: Review docs/protected-patches/2026-site-standards-links.patch and remaining legacy NRC language in the protected governance content before applying approved changes.
+
+BLOCKER: Confirm the publication list for partner logos and approved localized copy for the public navigation and programme pages. The updated sections use the approved English source.
+
+BLOCKER: Complete staging keyboard, responsive, metadata and nomination-link QA for the corrected public routes. Verify the redirects at the hosting layer and the configured form destination in the authorised QA environment.

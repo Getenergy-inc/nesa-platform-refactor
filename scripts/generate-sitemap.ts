@@ -74,6 +74,7 @@ const PRIVATE_PREFIXES = [
 const RETIRED_OR_LEGACY_PREFIXES = [
   "/tickets", "/buy-your-ticket", "/gala", "/media/gala", "/programme-2026",
   "/2027", "/2028", "/2029", "/2030", "/vision-2035", "/gallery", "/nrc",
+  "/about/2027", "/about/nesa-africa-2027",
   "/shop", "/buy-merchandise", "/merchandise", "/vote",
 ];
 

@@ -22,24 +22,43 @@ export interface NavItem {
 export const PRIMARY_NAV_VISIBLE_XL = 6;
 
 export const SITE_NAV: NavItem[] = [
-  { label: "Awards", href: "/awards", analyticsId: "nav_awards", children: [
-    { label: "How recognition works", href: "/awards#how" },
-    { label: "Tier 1 Africa Education Icon", href: "/awards/africa-education-icon" },
-    { label: "Tier 2 Influencers Education Impact", href: "/awards/influencer-education-impact" },
-    { label: "Tier 3 Platinum Recognition", href: "/awards/platinum-recognition" },
-    { label: "Tier 4 Gold–Blue Garnet", href: "/awards/gold-blue-garnet" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about", children: [
+    { label: "Vision 2035", href: "/about/vision-2035" },
+    { label: "NESA-Africa 2028–2030", href: "/about/nesa-africa-2028-2030" },
+  ] },
+  { label: "Awards", href: "/awards", children: [
+    { label: "How Recognition Works", href: "/awards#how" },
+    { label: "Africa Education Icon", href: "/awards/africa-education-icon" },
+    { label: "Influencers Education Impact", href: "/awards/influencer-education-impact" },
+    { label: "Platinum Certificate", href: "/awards/platinum-recognition" },
+    { label: "Gold–Blue Garnet", href: "/awards/gold-blue-garnet" },
     { label: "Timeline", href: "/awards#timeline" },
   ] },
-  { label: "Nominees", href: "/nominees", analyticsId: "nav_nominees" },
-  { label: "Support a School", href: "/impact/special-needs-schools", analyticsId: "nav_support_school" },
-  { label: "Online Programme", href: "/programme/2026", analyticsId: "nav_online_programme" },
-  { label: "About", href: "/about", analyticsId: "nav_about", children: [
-    { label: "SCEF and the five arms", href: "/about#scef" },
-    { label: "Governance", href: "/about#governance" },
-    { label: "Board of Advisors", href: "/about#advisors" },
-    { label: "Partners", href: "/about#partners" },
-  ] },
-  { label: "Get Involved", href: "/get-involved", analyticsId: "nav_get_involved" },
+  { label: "Nominate", href: "/nominate" },
+  { label: "Nominees", href: "/nominees" },
+  { label: "NRC & Judging", href: "/research-and-judging" },
+  { label: "2026 Programme", href: "/programme/2026" },
+  { label: "Media", href: "/media" },
+  { label: "Impact", href: "/impact" },
+  { label: "Partners", href: "/sponsors" },
+  { label: "Get Involved", href: "/get-involved" },
+  { label: "Resources", href: "/resources" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const STANDARD_LINKS = {
+  accessibility: { label: "Accessibility" },
+  privacy: { label: "Privacy", href: "/policies#privacy" },
+  consent: { label: "Consent" },
+  safeguarding: { label: "Safeguarding" },
+  complaints: { label: "Complaints and corrections" },
+  terms: { label: "Terms of use", href: "/policies#terms" },
+} satisfies Record<string, { label: string; href?: string }>;
+
+export const UTILITY_NAV: { label: string; href?: string }[] = [
+  STANDARD_LINKS.accessibility, STANDARD_LINKS.privacy, STANDARD_LINKS.safeguarding,
+  STANDARD_LINKS.complaints, STANDARD_LINKS.terms,
 ];
 
 /** Phone navigation intentionally uses the same order as desktop. */

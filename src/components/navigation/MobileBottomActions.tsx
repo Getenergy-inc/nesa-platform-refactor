@@ -20,13 +20,13 @@ export function MobileBottomActions() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <nav aria-label={t("mobileActions.label", "Mobile quick actions")} className="fixed bottom-0 left-0 right-0 z-40 border-t border-gold/20 bg-charcoal/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+    <nav aria-label={t("mobileActions.label", "Mobile quick actions")} className="fixed bottom-0 left-0 right-0 z-40 border-t border-gold/20 bg-charcoal/95 pb-[env(safe-area-inset-bottom)] backdrop-blur xl:hidden">
       <div className="grid grid-cols-2">
         {MOBILE_QUICK_ACTIONS.map((item) => {
           const Icon = ACTION_ICONS[item.label as keyof typeof ACTION_ICONS];
           const active = isActive(item.href);
           const external = /^https?:\/\//.test(item.href);
-          const label = t(`mobileActions.${item.analyticsId}`, item.label);
+          const label = item.analyticsId === "mobile_nominate" ? "Submit a Nomination" : t(`mobileActions.${item.analyticsId}`, item.label);
           const className = cn(
             "flex min-h-14 min-w-0 items-center justify-center gap-2 px-2 py-2 text-center text-xs font-semibold leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset",
             active ? "text-gold" : "text-white/80 hover:text-gold",

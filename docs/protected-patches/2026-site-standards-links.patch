@@ -1,0 +1,50 @@
+diff --git a/src/components/nesa/GovernanceFirewallSection.tsx b/src/components/nesa/GovernanceFirewallSection.tsx
+index 1ca8e734..4bc2662d 100644
+--- a/src/components/nesa/GovernanceFirewallSection.tsx
++++ b/src/components/nesa/GovernanceFirewallSection.tsx
+@@ -13,14 +13,15 @@ import {
+   ArrowRight,
+ } from "lucide-react";
+ import { cn } from "@/lib/utils";
++import { PUBLICATION_PENDING } from "@/config/programme";
+ 
+ const PILLARS = [
+-  { icon: Eye, label: "Transparency", href: "/governance#transparency" },
+-  { icon: ShieldCheck, label: "Safeguarding", href: "/governance#safeguarding" },
+-  { icon: Lock, label: "Data Protection", href: "/governance#data" },
+-  { icon: Scale, label: "Conflict of Interest", href: "/governance#coi" },
+-  { icon: AlertTriangle, label: "Anti-Bribery", href: "/governance#anti-bribery" },
+-  { icon: FileText, label: "Reporting", href: "/governance#reporting" },
++  { icon: Eye, label: "Transparency", href: null },
++  { icon: ShieldCheck, label: "Safeguarding", href: null },
++  { icon: Lock, label: "Data Protection", href: "/policies#privacy" },
++  { icon: Scale, label: "Conflict of Interest", href: null },
++  { icon: AlertTriangle, label: "Anti-Bribery", href: null },
++  { icon: FileText, label: "Reporting", href: null },
+ ];
+ 
+ const CANNOT_INFLUENCE = [
+@@ -101,6 +102,7 @@ export function GovernanceFirewallSection() {
+                   viewport={{ once: true, margin: "-80px" }}
+                   transition={{ duration: 0.35, delay: idx * 0.05 }}
+                 >
++                  {p.href ? (
+                   <Link
+                     to={p.href}
+                     className="group flex items-start gap-3 p-3 md:p-4 rounded-xl border border-gold/15 bg-charcoal/60 hover:border-gold/40 hover:bg-charcoal-light/40 transition-all"
+@@ -112,6 +114,15 @@ export function GovernanceFirewallSection() {
+                       {p.label}
+                     </span>
+                   </Link>
++                  ) : (
++                    <div className="flex items-start gap-3 p-3 md:p-4 rounded-xl border border-gold/15 bg-charcoal/60">
++                      <p.icon className="mt-1 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
++                      <span className="text-white/90 text-sm font-medium leading-tight">
++                        {p.label}
++                        <span className="mt-1 block text-xs font-normal text-white/65">{PUBLICATION_PENDING}</span>
++                      </span>
++                    </div>
++                  )}
+                 </motion.div>
+               ))}
+             </div>

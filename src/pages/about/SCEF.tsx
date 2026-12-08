@@ -41,10 +41,10 @@ const programs = [
   },
 ];
 
-export default function SCEF() {
+export default function SCEF({ embedded = false }: { embedded?: boolean }) {
   return (
     <>
-      <AboutSeo
+      {!embedded && <AboutSeo
         title="SCEF Foundation | Santos Creations Educational Foundation"
         description="Santos Creations Educational Foundation—SCEF—is the organisational host of NESA-Africa and the wider EduAid-Africa education-support ecosystem."
         path="/about/scef"
@@ -53,7 +53,7 @@ export default function SCEF() {
           { name: "About", path: "/about" },
           { name: "SCEF", path: "/about/scef" },
         ]}
-      />
+      />}
 
       <div className="min-h-screen bg-charcoal">
         {/* Hero */}
