@@ -63,3 +63,5 @@ Audit entries marked fixed-pending-QA cite implementation commit 7ef55cbe02a304d
 - Preserved the nomination directory, form integration and routing. Added the approved review notice, nine-step process, required information and privacy wording.
 - CVO decision record (29 October addendum §1.5, REQUIREMENTS R-X2). The current implementation brief selects the unpublish option. Both 2027 aliases temporarily redirect to About in the application and hosting rules and are excluded from the sitemap. Publication requires formal approval of the future rules.
 - Captured changes to protected governance links in a proposed patch for review.
+
+Audit entries marked fixed-pending-QA cite implementation commit 606b8a1dde24428aa13063d25db3ab7e6542c849.
