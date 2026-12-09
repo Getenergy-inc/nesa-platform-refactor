@@ -1,16 +1,37 @@
-# Email source and delivery audit
+# Email template and trigger audit
 
-| Workflow | Repository source | State |
-| --- | --- | --- |
-| Award nomination acknowledgement | `nominations-submit`, `send-notifications` | Uses the persisted submission reference and date, explicitly states nominator consent, lists the next review steps and links to the corrections and withdrawal route. Old queue rows missing persisted fields require reconciliation. The official Google Form acknowledgement lives outside this repository. |
-| Nominee consent | `nominations`, `nominations-submit`, `send-notifications`, `send-nominee-acceptance` | Existing accept/decline paths remain available. The reviewed notice describes review and consent without promising publication. |
-| Evidence request | Protected research workflow and Contact evidence topic | Under review—publication pending. Supply approved template, evidence channel and sender. Do not ask people to send passports or private identity documents through ordinary email. |
-| Contact acknowledgement | `src/services/contactEnquiries.ts`, `src/pages/Contact.tsx` | The existing form shows a receipt reference only after persistence. No approved outbound delivery registration or monitored recipient was established. |
-| Password reset and OTP | `src/pages/auth/ForgotPassword.tsx`, `src/pages/auth/OTPVerification.tsx`, protected workspace authentication | Supabase Auth owns delivery. The recovery file in `supabase/templates` is an unregistered draft. Supply the approved hosted template and verify the recovery origin, link expiry and account handling in isolation. |
-| Programme updates | `src/pages/gala/GalaConsolidated.tsx`, Contact programme topic | Under review—publication pending. The existing Contact route takes update enquiries. No unsolicited mailing automation was added. |
-| Webinar confirmation | `webinar-register` and `send-notifications` | Kept the saved-registration confirmation path for authorized webinars. Review event availability, accessibility and provider settings. |
-| Legacy migration communications | `migration-emails` | Placeholder processing can no longer record delivery as sent. Review the historical queue and provide a verified sender before reactivation. |
-| Invitations | `nrc-invite`, protected workspace routes | Review with Phase 0 owners. Preserve existing authorization and token flows. |
-| Voting, ticket and payment notices | Dispatcher, registered notification writers and historical jobs | Unknown templates are excluded from dispatch. No explicit active repository template or writer for confirmation of a vote or ticket was identified. Review hosted job, Auth and provider templates independently. |
+## Result
 
-No mail, form, provider or live service was contacted.
+This was a static source review only. No email was sent, and no provider,
+live database, queued notification or deployed scheduler was contacted.
+
+The nomination acknowledgement renderer requires a submission reference,
+received timestamp and consent boolean. It includes the UTC date received,
+consent status, next steps, the correction/withdrawal/concern route and the
+notice that submission does not confirm identity verification, eligibility,
+shortlisting, judging or recognition.
+
+The `send-notifications` dispatcher accepts only
+`acceptance_letter`, `nomination_received` and `webinar_confirmation`.
+Notification inserts found in the reviewed functions use those names only.
+No ticket, payment, voting or AGC email template or notification trigger was
+found in the tracked function source. The migration-email `send` endpoint is
+currently a 503 publication-pending response. This does not establish the
+state of deployed database triggers, scheduler configuration or historical
+queued rows; the DB team must verify those in authorized staging.
+
+## Template register
+
+| Name | Path | Purpose | Status |
+| --- | --- | --- | --- |
+| `nomination_received` | `supabase/functions/send-notifications/index.ts`; queued by `supabase/functions/nominations-submit/index.ts` | Nominator acknowledgement with reference, date, consent, next steps, correction/withdrawal method and no-verification notice. | Required fields validated in code; no delivery test was run. |
+| `acceptance_letter` | `supabase/functions/send-notifications/index.ts`; queued by `supabase/functions/nominations-submit/index.ts` and `supabase/functions/nominations/index.ts` | Nominee acceptance/decline invitation. | Allowlisted; no delivery test was run. |
+| `webinar_confirmation` | `supabase/functions/send-notifications/index.ts`; queued by `supabase/functions/webinar-register/index.ts` | Webinar registration confirmation. | Allowlisted; no delivery test was run. |
+| Direct nominee acceptance invitation | `supabase/functions/send-nominee-acceptance/index.ts` | Admin/NRC-authorized acceptance invitation sent directly through the provider. | Code path is role-gated; deployment and provider state were not tested. |
+| NRC invitation | `supabase/functions/nrc-invite/index.ts` | Admin/NRC-authorized invitation to the Nominee Research and Review Corps. | Code path is role-gated; deployment and provider state were not tested. |
+| `migration_welcome`, `migration_portal_link` | `supabase/functions/migration-emails/index.ts` | Migration email job labels prepared for imported nominees. | Sending is disabled in code: the `send` handler returns HTTP 503. |
+
+Shared copy and correction-route constants are in
+`supabase/functions/_shared/public-email.ts` and
+`src/config/nominationReviewNotice.ts`. The dispatcher's service authorization
+and allowlist are in `supabase/functions/send-notifications/index.ts`.

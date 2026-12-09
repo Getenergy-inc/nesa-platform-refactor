@@ -45,12 +45,32 @@ role. No credentials or project secrets belong in this handoff.
 
 ## Admin data authorization
 
-Verify row-level security for `volunteers` and `volunteer_tasks`. Check
-SELECT and UPDATE access through real anonymous, member, and admin Data API
-sessions using isolated staging and synthetic records. Confirm anonymous and
-non-admin sessions cannot read or modify admin-managed records, and that an
-admin session has only the intended access. Record policy names and results.
-Frontend route guards are not a substitute for these backend policies.
+The admin UI touches the following database relations. Review the current
+admin-page queries before each staging run and test every operation that the
+page actually performs; do not infer permissions from the route guard alone.
+
+| Area | Relations (34 total) |
+| --- | --- |
+| Nomination and review | `categories`, `subcategories`, `nominees`, `nominations`, `nomination_intake`, `nomination_funnel_events`, `seasons`, `v_nominee_media_review`, `nominee_media_sourcing`, `nominee_media` |
+| Finance and legacy administration | `orders`, `wallet_ledger_entries`, `revenue_splits`, `disbursement_runs`, `stage_config`, `audit_logs` |
+| Volunteer and recruitment | `volunteers`, `volunteer_tasks`, `recruitment_vacancy_categories`, `recruitment_applicants` |
+| Media, research and contributors | `pathway_cards`, `contributor_photos`, `contributor_entries`, `import_review_queue`, `gallery_media`, `gallery_collections` |
+| Other admin records | `chapters`, `referral_events`, `referrals`, `profiles`, `rebuild_nominations`, `rebuild_schools`, `rebuild_winners`, `contact_enquiries` |
+
+For **every relation above**, record the exact SELECT/INSERT/UPDATE/DELETE
+operation used by its admin page and verify allowed and denied outcomes with
+real anonymous, member and admin Data API sessions on isolated staging with
+synthetic records. In particular, verify SELECT and UPDATE on `volunteers`
+and `volunteer_tasks`; confirm anonymous and non-admin sessions cannot read
+or modify admin-managed records and admin sessions receive only the intended
+access. Record policy names, session role and observed result. Never use
+privileged SQL, direct database inspection or fixture-user promotion as a
+substitute for a role test. Frontend route guards are not backend policies.
+
+Also test the admin storage paths used for `gallery-media` and
+`nominee-media` with the same role boundaries. Confirm the Support Fund page
+persists approved synthetic data through its user-facing application flow;
+do not connect public participation interests to money or voting.
 
 ## Rollback matrix
 

@@ -43,3 +43,27 @@ not a claim that CVO has made the final retirement decision.
 The exact canonical route declarations and legacy-prefix matching remain in
 `src/App.tsx` and `src/config/publicRoutePaths.ts`; this table is a decision
 handoff, not an exhaustive route implementation.
+
+## NEEDS-CVO: confirm nomination window
+
+The shared value in `src/config/nominationWindows2026.ts` is
+9 November 2026–31 March 2027. Do not change these dates until the CVO confirms
+the approved window. Current routed surfaces that reference the value:
+
+| Route | File | Wording |
+| --- | --- | --- |
+| `/nominate` | `src/pages/nominate/NominateHub2026.tsx` | “Public Nominations Open [window] · Nomination is free” |
+| `/about/nesa-africa-2026` | `src/pages/about/AboutCycle2026.tsx` | FAQ and two cycle phase windows show the full range. |
+| `/events`, `/upcoming-events` | `src/components/nesa/UpcomingEventsSection.tsx` | The full range appears in the upcoming-events section. |
+| `/nominees` | `src/pages/nominees/NomineesHubPage.tsx` | “NOMINATIONS OPEN [opening date] · NESA-AFRICA 2026” |
+| `/guidelines/nominators` | `src/pages/nominate/NominateHub2026.tsx` | Redirect/alias surface renders the same full-window nomination notice as `/nominate`. |
+
+`/timeline` uses a controlled schedule with no full nomination-window range.
+The date-bearing page components `src/pages/awards/InfluencerImpact2026.tsx`,
+`src/pages/awards/AfricaEducationIconRefactored.tsx`,
+`src/pages/about/Timeline.tsx`, and
+`src/components/nesa/PublicNominationsNotice.tsx` are not mounted by the
+current routed surfaces or did not appear in the rendered public crawl. The
+legacy `/programs/nesa-africa` surface redirects to `/`; it is not an active
+rendered instance. Keep these source references under review if routing
+changes. The values in code are not CVO approval.

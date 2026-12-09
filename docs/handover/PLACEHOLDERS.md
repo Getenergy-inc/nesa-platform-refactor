@@ -5,6 +5,7 @@ the marked missing values in source code; it is not a release approval.
 
 | Owner | File | Line | Context |
 | --- | --- | ---: | --- |
+| CVO | `src/config/nominationWindows2026.ts` | 6 | // TODO(CVO): Confirm the nomination-window dates; do not change them without approval. |
 | CVO | `src/config/programme.ts` | 28 | // TODO(CVO): Confirm AGC retirement before changing this default. |
 | CVO | `src/config/programme.ts` | 33 | /** TODO(CVO): Supply the reconciled authoritative 90-subcategory list; do not infer names. */ |
 | CVO | `src/config/programme.ts` | 99 | /** The calendar-day boundary in West Africa Time. TODO(CVO): Confirm the programme start time. */ |

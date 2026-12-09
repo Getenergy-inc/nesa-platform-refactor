@@ -2,6 +2,10 @@
 
 ## Go/no-go order
 
+`VITE_OFFLINE_VERIFICATION` is development-only and must NEVER be set in
+production. Production builds ignore the flag; use the approved production
+environment configuration instead.
+
 1. **CVO:** Supply the decisions listed in `CVO-INPUTS.md`, including the
    approved programme details, policy sources, and named production approver.
 2. **Phase 0:** Record the written approval and independent sign-off. Confirm

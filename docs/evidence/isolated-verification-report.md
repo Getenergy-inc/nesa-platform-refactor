@@ -36,25 +36,26 @@ public rendered-finding count. Data-dependent UI used only the dummy local
 endpoint; the nominees view displayed its approved empty state, and local
 backend request failures are recorded in the crawl CSV.
 
-The public crawl found four PUBLIC paths without a canonical tag:
-`/certificates/guide`, `/gallery`, `/login`, and `/media/shows`. Their rendered
-titles and descriptions are recorded in the crawl CSV; the missing canonical
-values are metadata gaps, not prohibited-term hits. The Playwright suite
-captured all 37 public correction routes, and the crawl captured the
-`/media/gala` alias; desktop screenshots are 1366×900 and mobile screenshots
-are 390×844 under `docs/evidence/screenshots/`. Authenticated, admin, and
-protected routes have no screenshots.
+The final crawl recorded title, description, canonical, Open Graph and Twitter
+metadata for all 104 public rows. The 83 canonical page groups have no
+duplicate title, description, canonical, OG title/description/URL or Twitter
+title/description. The metadata audit records the sitemap, robots, JSON-LD and
+the two declared-but-out-of-inventory routes. The Playwright suite captured
+all 37 public correction routes; desktop screenshots are 1366×900 and mobile
+screenshots are 390×844 under `docs/evidence/screenshots/`. Authenticated,
+admin, and protected routes have no screenshots.
 
-`axe-core` was unavailable locally, so no axe scan was performed and no WCAG
-conformance is claimed.
+The axe baseline contains 161 node-level violations across nine rules. The
+final scan has zero violations across the 12 requested routes at desktop and
+mobile. These automated results are not a WCAG conformance claim.
 
 ## Tests and lint
 
-- The latest full Vitest run on the correction branch reported 610 passing tests and four failures in protected Arena/NRC coverage. Those failures are classified as blocked and were not changed.
+- The latest full Vitest run on the correction branch reported 611 passing tests and four failures (615 total). `ArenaSeoCoverage.test.ts` expects a `workspace` attribute in four protected NRC layout source files; those failures remain blocked and protected source was not changed.
 - The focused correction tests reported 163 passing tests.
 - A follow-up targeted run passed 22/22 admin-route and legacy-flow tests, including the non-admin `/admin/volunteers` redirect.
 - Branch lint reported 372 errors and 100 warnings; the recorded baseline is 382 errors and 102 warnings. Detailed baseline and branch counts are in `docs/evidence/baseline-results.md` and `docs/evidence/test-results.md`.
-- The public-route and accessibility Playwright checks passed 80/80. The initial wider run's 38 hosting redirect checks remain unverified because Vite preview does not implement `_redirects`; see `docs/evidence/run-logs/corrections-playwright.log` and `docs/evidence/run-logs/corrections-public-playwright.log`.
+- The focused public-route and accessibility Playwright checks passed 80/80, including desktop/mobile evidence for all 37 public correction routes. The unfiltered inventory expands to 1,450 cases and was not completed; hosting redirect behavior remains unverified because Vite preview does not implement `_redirects`. See `docs/evidence/run-logs/corrections-playwright.log` and `docs/evidence/run-logs/corrections-public-playwright.log`.
 
 ## Remaining controls
 

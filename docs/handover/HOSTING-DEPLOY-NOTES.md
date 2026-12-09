@@ -18,6 +18,10 @@
 
 ## Environment and metadata
 
+`VITE_OFFLINE_VERIFICATION` is development-only and must NEVER be set in
+production. Production builds ignore the flag. Keep it unset in the hosting
+environment.
+
 The frontend environment-variable names are:
 
 - `VITE_SUPABASE_URL`

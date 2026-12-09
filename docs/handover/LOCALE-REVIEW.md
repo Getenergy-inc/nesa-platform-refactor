@@ -7,6 +7,11 @@ each key is currently rendered. No locale strings were machine-translated or
 changed in this pass. Review with a qualified human; reroute/remove a key only
 when its rendering status is established.
 
+The final offline English crawl recorded 104 public routes, zero rendered
+prohibited-term findings and zero non-local request attempts. It did not
+exercise non-English routes or validate their translations; see
+`docs/evidence/route-crawl.csv` and `docs/evidence/legacy-term-report.md`.
+
 | Key | Locale | File | Term requiring review |
 | --- | --- | --- | --- |
 | `auth.register.referralBonus` | am | `src/locales/am/pages.json` | AGC |
