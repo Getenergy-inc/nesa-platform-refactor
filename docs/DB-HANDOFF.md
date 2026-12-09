@@ -2,6 +2,8 @@
 
 **NOT APPLIED.** The inventory below comes from repository definitions. Hosted objects, policy drift, provider webhooks, scheduled jobs and row contents remain unverified. The handoff files are drafts in [the pending directory](../supabase/migrations/_pending). They must remain outside automatic migration discovery.
 
+DB team: confirm the unchanged tracked Lovable client config uses an anon or publishable Supabase key. Verify the key class in approved private tooling and keep the value out of the handoff.
+
 ## Prepare and record rollback
 
 Use an explicitly empty or disposable isolated database with sanitized fixtures. Capture the hosted-to-repository schema comparison and current policy names, role grants, edge deployment IDs, provider enablement and scheduler job IDs through authorized private tooling. Store rollback material outside this repository. Review the pause and rollback in the same change. Confirm nomination, consent, Contact, private jury, research staging, Support Fund pledges, existing refunds and reconciliation through their ordinary roles and APIs. The release approver records the decision after independent QA and written approval.
