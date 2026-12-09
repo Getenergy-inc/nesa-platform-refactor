@@ -1,0 +1,121 @@
+diff --git a/src/pages/GovernancePage.tsx b/src/pages/GovernancePage.tsx
+index 898e4f57..e8fe0d9c 100644
+--- a/src/pages/GovernancePage.tsx
++++ b/src/pages/GovernancePage.tsx
+@@ -1,3 +1,4 @@
++import { PUBLICATION_PENDING } from "@/config/programme";
+ import { Helmet } from "react-helmet-async";
+ import { Badge } from "@/components/ui/badge";
+ import {
+@@ -30,7 +31,7 @@ const sections: Section[] = [
+     title: "Transparency",
+     content: [
+       "All award rules, evaluation rubrics, scoring formulas, and timelines are published and version-controlled.",
+-      "Results are computed using deterministic functions with logged computation IDs that any stakeholder can audit.",
++      PUBLICATION_PENDING,
+       "Annual integrity reports summarise nominations, votes processed, jury decisions, appeals and outcomes.",
+     ],
+   },
+@@ -41,7 +42,7 @@ const sections: Section[] = [
+     content: [
+       "Mandatory COI declarations from every NRRC reviewer, judge, sponsor representative and board member before any engagement with nominees.",
+       "Automatic recusal when a relationship is declared (employment, board service, family, prior consulting, financial interest).",
+-      "COI records are retained for the full award cycle and available to auditors on request.",
++      PUBLICATION_PENDING,
+     ],
+   },
+   {
+@@ -52,7 +53,7 @@ const sections: Section[] = [
+       "27 Nomination Review Committee (NRRC) members verify every nomination against an 18-point rubric.",
+       "2-of-3 quorum rule: two independent reviewers must agree for approval or rejection.",
+       "72-hour SLA per reviewer, with automatic escalation to NRRC Lead after 96 hours.",
+-      "All state changes are recorded in an append-only audit log.",
++      PUBLICATION_PENDING,
+     ],
+   },
+   {
+@@ -71,7 +72,7 @@ const sections: Section[] = [
+     icon: Scale,
+     title: "Judge Independence",
+     content: [
+-      "27-member jury panel selected through a rigorous application, OTP-secured onboarding and reference check.",
++      PUBLICATION_PENDING,
+       "Judges sign an independence undertaking and operate under a chair-led, panel-blinded scoring process.",
+       "Blue Garnet Final Score = (0.40 × Public Score) + (0.60 × Jury Score), computed deterministically.",
+       "All jury scores are locked upon submission and cannot be retrospectively altered.",
+@@ -104,7 +105,7 @@ const sections: Section[] = [
+     content: [
+       "Any nominee, voter or member of the public may file an appeal or complaint via the verification page or support centre.",
+       "Appeals are reviewed by an independent panel separate from the original decision-makers.",
+-      "Outcomes are documented with reasons and logged in the audit trail; vexatious filings are recorded but do not block legitimate review.",
++      PUBLICATION_PENDING,
+     ],
+   },
+   {
+@@ -112,8 +113,8 @@ const sections: Section[] = [
+     icon: Lock,
+     title: "Data Protection & Safeguarding",
+     content: [
+-      "Personal data is processed under the NESA-Africa Privacy Policy with role-based access and row-level security.",
+-      "PII is masked from unauthorised roles; admin actions on sensitive records are audit-logged.",
++      PUBLICATION_PENDING,
++      PUBLICATION_PENDING,
+       "Safeguarding standards apply to minors, special-needs nominees and vulnerable participants across all programmes.",
+     ],
+   },
+@@ -134,8 +135,8 @@ const sections: Section[] = [
+     title: "Misuse Reporting",
+     content: [
+       "Any member of the public can report suspected certificate misuse via the verification page.",
+-      "Reports are reviewed by the admin team with audit-logged outcomes.",
+-      "Confirmed misuse triggers certificate revocation and a permanent record in the audit trail.",
++      PUBLICATION_PENDING,
++      PUBLICATION_PENDING,
+     ],
+   },
+   {
+diff --git a/src/pages/about/Governance.tsx b/src/pages/about/Governance.tsx
+index 02a08edd..13153e49 100644
+--- a/src/pages/about/Governance.tsx
++++ b/src/pages/about/Governance.tsx
+@@ -1,3 +1,4 @@
++import { PUBLICATION_PENDING } from "@/config/programme";
+ import { AboutSeo } from "@/pages/about/AboutSeo";
+ import { Link } from "react-router-dom";
+ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+@@ -29,7 +30,7 @@ const firewalls = [
+   },
+   {
+     icon: Eye,
+-    title: "Full Audit Trail",
++    title: "Audit and review",
+     description: "All relevant reviewers and judges must disclose actual, potential or perceived conflicts and recuse themselves from affected cases.",
+     details: ["NRRC review logs", "Vote timestamps", "Certificate issuance records"],
+   },
+@@ -47,7 +48,7 @@ const roles = [
+   { name: "Nominee Research and Review Corps", access: "Contact verification, consent, interviews, evidence review, preliminary eligibility review, profiles and dossiers", level: "Appointed" },
+   { name: "Independent Icon judges", access: "Assess eligible Africa Education Icon dossiers", level: "Appointed" },
+   { name: "SCEF governance", access: "Organisational oversight, policy control and process assurance", level: "Governance" },
+-  { name: "Admin", access: "Stage control, CMS, audit logs, compliance", level: "Staff" },
++  { name: "Admin", access: "Stage control and CMS", level: "Staff" },
+ ];
+ 
+ export default function Governance() {
+diff --git a/src/components/arena/ArenaSeo.tsx b/src/components/arena/ArenaSeo.tsx
+index 97f9a31c..a34538d2 100644
+--- a/src/components/arena/ArenaSeo.tsx
++++ b/src/components/arena/ArenaSeo.tsx
+@@ -1,3 +1,4 @@
++import { SITE_ORIGIN } from "@/config/siteOrigin";
+ import { Helmet } from "react-helmet-async";
+ import { useLocation } from "react-router-dom";
+ 
+@@ -9,7 +10,7 @@ import { useLocation } from "react-router-dom";
+  * shared links render with the same institutional arena branding.
+  */
+ 
+-const SITE_URL = "https://nesaafrica.lovable.app";
++const SITE_URL = SITE_ORIGIN;
+ const ARENA_OG_IMAGE = `${SITE_URL}/og-image.png`;
+ const SUITE = "NESA-Africa 2026";
+ 

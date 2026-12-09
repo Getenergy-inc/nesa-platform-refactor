@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "check:legacy": "node scripts/check-legacy-terms.mjs",
     "predev": "tsx scripts/generate-sitemap.ts && tsx scripts/generate-redirects.ts",
     "prebuild": "node scripts/check-phase0-publishing-guard.mjs && tsx scripts/generate-sitemap.ts && tsx scripts/generate-redirects.ts",
     "dev": "vite",

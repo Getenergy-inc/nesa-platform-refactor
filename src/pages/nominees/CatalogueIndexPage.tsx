@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // ============================================================================
 // Africa's Education Impact Directory — Recognition Catalogue
 // Route: /nominees/catalogue
@@ -30,7 +31,7 @@ import { NomineeAvatar } from "@/components/nominees/NomineeAvatar";
 import { useTranslation } from "react-i18next";
 
 const PAGE_SIZE = 24;
-const CANONICAL = "https://nesa.africa/nominees/catalogue";
+const CANONICAL = SITE_ORIGIN + "/nominees/catalogue";
 const DIRECTORY_REGIONS = [
   ...AFRICA_REGIONS.map((region) => region.name),
   "African Diaspora",

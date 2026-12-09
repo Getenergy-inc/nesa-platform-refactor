@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -12,7 +13,7 @@ export default function UpcomingEventsPage() {
           name="description"
           content="NESA-Africa nomination, verified recognition, media and Online Recognition Programme dates."
         />
-        <link rel="canonical" href="https://nesa.africa/upcoming-events" />
+        <link rel="canonical" href={SITE_ORIGIN + "/upcoming-events"} />
       </Helmet>
 
       <div className="bg-charcoal min-h-screen">

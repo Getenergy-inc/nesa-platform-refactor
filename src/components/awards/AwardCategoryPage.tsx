@@ -87,20 +87,6 @@ export function AwardCategoryPage({ config, legacyHero, formPosition = "bottom" 
   const canonical = `${SITE}${config.url}`;
   const nominateHref = config.ctaNominateHref ?? `/nominate?category=${encodeURIComponent(config.slug)}`;
 
-  const eventLd = {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: config.finalName,
-    description: config.shortDescription,
-    url: canonical,
-    eventStatus: "https://schema.org/EventScheduled",
-    organizer: {
-      "@type": "Organization",
-      name: "New Education Standard Award Africa (NESA-Africa)",
-      url: SITE,
-    },
-  };
-
   const faqLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -121,7 +107,7 @@ export function AwardCategoryPage({ config, legacyHero, formPosition = "bottom" 
         <meta property="og:description" content={config.metaDescription} />
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content="article" />
-        <script type="application/ld+json">{JSON.stringify(eventLd)}</script>
+
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       </Helmet>
 

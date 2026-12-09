@@ -1,3 +1,4 @@
+import { PROGRAMME_IDENTITY, publicSiteOrigin } from "../_shared/public-email.ts";
 // Native website nomination intake — FULL PIPELINE (public, no login required).
 //
 // Flow: validate payload -> honeypot/rate-limit -> ensure stage open ->
@@ -432,7 +433,7 @@ Deno.serve(async (req) => {
       edi_matrix_key: ediValidated?.matrixKey ?? null,
       edi_matrix_version: ediValidated?.matrixVersion ?? null,
     })
-    .select("id")
+    .select("id, created_at")
     .single();
   if (nomErr) { console.error("Nomination insert failed:", nomErr); return json(500, { error: "Failed to create nomination" }); }
 
@@ -453,7 +454,7 @@ Deno.serve(async (req) => {
     // Public site domain for acceptance links. Defaults to the production
     // domain (nesa.africa); override with the PUBLIC_SITE_URL secret if needed
     // (e.g. to point at a preview deployment while testing).
-    const publicBase = (Deno.env.get("PUBLIC_SITE_URL") || "https://nesa.africa").replace(/\/+$/, "");
+    const publicBase = publicSiteOrigin(Deno.env.get("PUBLIC_SITE_URL"));
 
     const { error: letterError } = await supabase
       .from("acceptance_letters")
@@ -482,7 +483,7 @@ Deno.serve(async (req) => {
           recipient_email: nomineeEmail,
           recipient_phone: nomineePhone,
           template: "acceptance_letter",
-          subject: "You have been nominated for NESA-Africa 2026",
+          subject: "You have been nominated for " + PROGRAMME_IDENTITY.name,
           payload: {
             nominee_name: nomination.nominee_name,
             accept_url: `${publicBase}/nominee/accept/${acceptanceToken}`,
@@ -504,6 +505,9 @@ Deno.serve(async (req) => {
     template: "nomination_received",
     subject: `Nomination received: ${nomination.nominee_name}`,
     payload: {
+      submission_reference: nom.id,
+      received_at: nom.created_at,
+      nominator_consent: nominator.consent,
       nominator_name: nominator.full_name,
       nominee_name: nomination.nominee_name,
       award_family: nomination.award_family,

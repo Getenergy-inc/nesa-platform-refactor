@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { PROGRAMME_END_LABEL } from "@/config/programme";
 // Shared page component for faith-based Africa Regional category pages.
 // Renders the 11-section structure described in the 2026 refactor brief:
@@ -176,7 +177,7 @@ export function FaithCategoryPage({ config }: { config: FaithCategoryConfig }) {
       <Helmet>
         <title>{`${config.pageTitle} | NESA-Africa 2026`}</title>
         <meta name="description" content={config.pageSubheading} />
-        <link rel="canonical" href={`https://nesa.africa${config.routePath}`} />
+        <link rel="canonical" href={`${SITE_ORIGIN}${config.routePath}`} />
       </Helmet>
       <BreadcrumbJsonLd
         crumbs={[

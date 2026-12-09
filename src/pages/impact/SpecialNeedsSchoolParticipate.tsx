@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link, useSearchParams } from "react-router-dom";
 import Section from "@/components/Section";
@@ -25,7 +26,7 @@ export default function SpecialNeedsSchoolParticipate() {
       <Helmet>
         <title>Participate | Africa Special Needs Education Support Fund 2027</title>
         <meta name="description" content="Choose how to participate in the Africa Special Needs Education Support Fund 2027 through the authorised NESA-Africa participation form." />
-        <link rel="canonical" href={`https://nesa.africa${SCHOOL_SUPPORT_ROUTE}/participate`} />
+        <link rel="canonical" href={`${SITE_ORIGIN}${SCHOOL_SUPPORT_ROUTE}/participate`} />
       </Helmet>
 
       <Section className="border-b border-gold/20 pt-10 md:pt-14">

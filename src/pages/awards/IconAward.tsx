@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { FeaturedNomineesBlock } from "@/components/nominees/FeaturedNomineesBlock";
@@ -59,7 +60,7 @@ export default function IconAward() {
           name="description"
           content="The Africa Education Icon Award honors 9 individuals with lifetime contributions to education transformation across Africa — 3 Africa, 3 Diaspora, 3 Friends of Africa."
         />
-        <link rel="canonical" href="https://nesa.africa/awards/icon" />
+        <link rel="canonical" href={SITE_ORIGIN + "/awards/icon"} />
       </Helmet>
       <BreadcrumbJsonLd crumbs={[{ name: "Home", path: "/" }, { name: "Awards", path: "/awards" }, { name: "Africa Education Icon", path: "/awards/icon" }]} />
 

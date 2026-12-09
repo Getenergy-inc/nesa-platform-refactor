@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // Lean /afri-edutourism page (owner-approved 15 Nov 2026). Also embedded at #afri-edutourism on the EduAid-Africa page.
 import { LeanHero, LeanSection, LeanList, LeanCtas, type LeanCta } from "@/components/lean/LeanPage";
 
@@ -34,7 +35,7 @@ export default function AfriEduTourismPage() {
         path="/afri-edutourism"
         seoTitle="Afri-EduTourism | Education Missions Across Africa"
         description="Responsible education travel linking learning, skilled volunteering and verified special-needs school interventions across Africa's eight regions."
-        canonicalUrl="https://nesa.africa/afri-edutourism"
+        canonicalUrl={SITE_ORIGIN + "/afri-edutourism"}
       >
         <p>Responsible education travel that connects learning, skilled volunteering and verified school interventions across Africa.</p>
         <LeanCtas ctas={HERO_CTAS} />

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -6,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { MASTER_AWARDS, MASTER_COUNTS } from "@/config/awardMaster2026";
 import { TIERS, type TierSlug } from "@/config/recognition2026/tiers";
 
-const CANONICAL = "https://nesa.africa/recognition";
+const CANONICAL = SITE_ORIGIN + "/recognition";
 
 /** Presentation-only registry: legacy categories, nomination keys and records stay authoritative. */
 export default function RecognitionHubPage() {

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // Phase 2 shell for a dedicated recognition2026 category page.
 // Adds: tier context banner, sticky in-page jump nav, sibling-category nav,
 // FAQ + BreadcrumbList JSON-LD, and preserves the interim nomination form link.
@@ -24,7 +25,7 @@ import { AwardResearchContext } from "@/components/awards/AwardResearchContext";
 import { ChevronRight, ShieldCheck, ArrowRight } from "lucide-react";
 import { OfficialNominationForm } from "@/components/nominate/OfficialNominationForm";
 
-const CANONICAL_ORIGIN = "https://nesa.africa";
+const CANONICAL_ORIGIN = SITE_ORIGIN;
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", {

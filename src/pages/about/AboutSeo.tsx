@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 
-const SITE_URL = "https://nesa.africa";
+import { SITE_ORIGIN as SITE_URL } from "@/config/siteOrigin";
+import { PROGRAMME } from "@/config/programme";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 export interface AboutSeoProps {
@@ -46,7 +47,7 @@ export function AboutSeo({
     },
     publisher: {
       "@type": "Organization",
-      name: "New Education Standard Award Africa",
+      name: PROGRAMME.host,
       url: SITE_URL,
     },
   };

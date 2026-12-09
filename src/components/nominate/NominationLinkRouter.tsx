@@ -17,7 +17,7 @@ function upgradeNominationAnchors(root: ParentNode) {
     if (anchor.dataset.preserveNominationRoute === "true") continue;
     const href = anchor.getAttribute("href");
     if (!href || !isNominationHref(href)) continue;
-    if (!href.startsWith(OFFICIAL_NOMINATION_FORM_URL)) {
+    if (anchor.href !== OFFICIAL_NOMINATION_FORM_URL) {
       anchor.dataset.nominationOriginalHref = href;
       anchor.href = OFFICIAL_NOMINATION_FORM_URL;
     }

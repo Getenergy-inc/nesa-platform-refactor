@@ -1,3 +1,5 @@
+import { MotionConfig } from "framer-motion";
+import { PublicRouteMetadata } from "@/components/seo/PublicRouteMetadata";
 // Public Layout Component
 // Wraps all public-facing pages with NESAHeader and MobileBottomNav
 
@@ -40,7 +42,12 @@ export function PublicLayout({
   const showCTA = showExploreNomineesCTA && !onNomineesSurface;
 
   return (
-    <div className="min-h-screen bg-charcoal flex flex-col">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-charcoal flex flex-col">
+      <PublicRouteMetadata layout />
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-charcoal focus:px-4 focus:py-3 focus:text-ivory">
+        Skip to main content
+      </a>
       <NESAHeader />
       <main id="main-content" tabIndex={-1} className="flex-1 pb-16" style={{ paddingTop: "var(--nesa-header-height, 120px)" }}>
         {children}
@@ -56,7 +63,8 @@ export function PublicLayout({
       {showFooter && <NESAFooter />}
       <FloatingFAQButton />
       <MobileBottomActions />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }
 

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -27,7 +28,7 @@ export default function SponsorCategoryPage() {
       <Helmet>
         <title>{cat.label} — NESA-Africa 2026 Sponsorship</title>
         <meta name="description" content={cat.description} />
-        <link rel="canonical" href={`https://nesa.africa/sponsor/${cat.slug}`} />
+        <link rel="canonical" href={`${SITE_ORIGIN}/sponsor/${cat.slug}`} />
       </Helmet>
 
       {/* Hero */}

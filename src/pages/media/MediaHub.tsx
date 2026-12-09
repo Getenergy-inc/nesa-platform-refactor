@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -5,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChevronRight, FileVideo, Mic, Play, Radio, Trophy, Tv, Video } from "lucide-react";
 
-const CANONICAL = "https://nesa.africa/media";
+const CANONICAL = SITE_ORIGIN + "/media";
 const MEDIA_CARDS = [
   { title: "Webinars", description: "EduAid-Africa learning sessions and education-policy conversations.", href: "/media/webinars", icon: Mic },
   { title: "Podcast", description: "Education-enabler conversations and audio storytelling.", href: "#podcasts", icon: Radio },

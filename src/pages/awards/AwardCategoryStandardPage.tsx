@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, type ReactNode } from "react";
 
 import { Helmet } from "react-helmet-async";
@@ -148,7 +149,7 @@ export default function AwardCategoryStandardPage({ slug, afterHero, afterPathwa
       <Helmet>
         <title>{content.seoTitle}</title>
         <meta name="description" content={content.metaDescription} />
-        <link rel="canonical" href={`https://nesa.africa${content.canonicalPath}`} />
+        <link rel="canonical" href={`${SITE_ORIGIN}${content.canonicalPath}`} />
         <meta property="og:title" content={content.seoTitle} />
         <meta property="og:description" content={content.metaDescription} />
       </Helmet>

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // NESA-Africa Education Social Impact — section overview page (/impact).
 //
 // Replaces the former "Impact Programmes Hub". Brand order is locked:
@@ -22,7 +23,7 @@ export default function EducationSocialImpactOverview() {
       <Helmet>
         <title>NESA-Africa Education Social Impact</title>
         <meta name="description" content={IMPACT_BRAND.positioning} />
-        <link rel="canonical" href="https://nesa.africa/impact" />
+        <link rel="canonical" href={SITE_ORIGIN + "/impact"} />
         <meta property="og:title" content="NESA-Africa Education Social Impact" />
         <meta property="og:description" content={IMPACT_BRAND.positioning} />
         <meta property="og:type" content="website" />

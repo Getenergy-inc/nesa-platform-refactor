@@ -260,7 +260,7 @@ export const RECOGNITION_JOURNEY_2026: JourneyPhase[] = [
     purpose:
       "All 9 independent judges deliberate, score and lock results across the 9 Africa Education Icon pathways (3 subcategories × 3 origin groups).",
     description:
-      "Deliberation and scoring take place in the Judges Arena under full audit logging. Up to nine verified Africa Education Icons of the Decade may be confirmed through authorised recognition decisions.",
+      "Independent judging, where applicable. Recognition decision and formal notification.",
     selection: "Independent Icon Judges · Locked per pathway",
     outcomes: ["Authorised Africa Education Icon recognition decisions"],
     ctas: [{ label: "Judging Governance", to: "/governance" }],

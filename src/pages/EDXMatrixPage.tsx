@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // EDX Matrix — Education Development & Impact Matrix
 // The central evaluation framework for NESA-Africa recognition.
 
@@ -106,7 +107,7 @@ export default function EDXMatrixPage() {
           name="description"
           content="The EDX Matrix (Education Development & Impact Matrix) is the framework NESA-Africa uses to evaluate, verify, recognise, and support measurable education impact across Africa."
         />
-        <link rel="canonical" href="https://nesa.africa/edx-matrix" />
+        <link rel="canonical" href={SITE_ORIGIN + "/edx-matrix"} />
       </Helmet>
 
       <PublicLayout>

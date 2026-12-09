@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // Regional School Interventions — "Education Impact Across Africa".
 //
 // Regional structure REUSED from the canonical platform taxonomy:
@@ -27,7 +28,7 @@ export default function RegionalInterventions() {
       <Helmet>
         <title>Regional School Interventions · Education Impact Across Africa</title>
         <meta name="description" content="Browse verified NESA-Africa education interventions across the eight Africa regions — schools, needs, interventions and outcomes." />
-        <link rel="canonical" href="https://nesa.africa/impact/regional" />
+        <link rel="canonical" href={SITE_ORIGIN + "/impact/regional"} />
       </Helmet>
 
       <section className="bg-charcoal text-white px-4 py-16">

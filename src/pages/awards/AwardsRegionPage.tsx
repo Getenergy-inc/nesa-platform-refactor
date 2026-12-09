@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -61,7 +62,7 @@ export function AwardsRegionPage() {
       <Helmet>
         <title>{`${hub.name} Awards & Nominees | NESA-Africa 2026`}</title>
         <meta name="description" content={`Explore NESA-Africa 2026 nominees, award subcategories and regional education impact across ${hub.name}. ${hub.tagline}.`} />
-        <link rel="canonical" href={`https://nesa.africa/awards/regions/${hub.slug}`} />
+        <link rel="canonical" href={`${SITE_ORIGIN}/awards/regions/${hub.slug}`} />
       </Helmet>
 
       <div className="min-h-screen bg-charcoal">

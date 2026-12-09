@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // Friends of EduAid-Africa — the global funding, solidarity and participation
 // movement behind NESA-Africa Education Social Impact.
 //
@@ -52,7 +53,7 @@ export default function FriendsOfEduAidAfrica() {
           name="description"
           content="Friends of EduAid-Africa is the global funding and support movement helping advance Education for All across Africa — individuals, families, diaspora, companies and foundations backing verified education interventions."
         />
-        <link rel="canonical" href="https://nesa.africa/impact/friends-of-eduaid-africa" />
+        <link rel="canonical" href={SITE_ORIGIN + "/impact/friends-of-eduaid-africa"} />
       </Helmet>
 
       {/* Hero */}

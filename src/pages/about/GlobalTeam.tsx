@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { PROGRAMME } from "@/config/programme";
 // Meet Our Global Team — the people layer of NESA-Africa 2026.
 // Governance bodies, the volunteer/ambassador network, chapters and how to join.
@@ -134,7 +135,7 @@ export default function GlobalTeam() {
           name="description"
           content="The people behind NESA-Africa 2026 — the SCEF Board of Advisors, Nominee Research and Review Corps, independent judges, volunteers, ambassadors and local chapters across Africa and the diaspora."
         />
-        <link rel="canonical" href="https://nesa.africa/about/team" />
+        <link rel="canonical" href={SITE_ORIGIN + "/about/team"} />
       </Helmet>
 
       <div className="bg-charcoal">

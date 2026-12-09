@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -58,7 +59,7 @@ export function RegionHubPage() {
         <meta name="description" content={`${hub.tagline}. Discover education champions, cultural heritage, and edu-tourism in ${hub.name}. ${hub.countries.slice(0, 4).join(", ")} & more.`} />
         <meta property="og:title" content={`${hub.name} — NESA-Africa`} />
         <meta property="og:description" content={hub.tagline} />
-        <link rel="canonical" href={`https://nesa.africa/regions/${hub.slug}`} />
+        <link rel="canonical" href={`${SITE_ORIGIN}/regions/${hub.slug}`} />
       </Helmet>
 
       <div className="min-h-screen bg-charcoal">

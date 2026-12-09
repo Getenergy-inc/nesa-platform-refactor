@@ -45,7 +45,7 @@ export default function FAQPage({ embedded = false }: { embedded?: boolean }) {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>}
 
-      <main className="min-h-screen bg-charcoal text-white">
+      <div className="min-h-screen bg-charcoal text-white">
         {/* Hero */}
         <section className="relative border-b border-gold/15 py-16 sm:py-20">
           <div className="container px-4 sm:px-6 max-w-4xl text-center">
@@ -172,7 +172,7 @@ export default function FAQPage({ embedded = false }: { embedded?: boolean }) {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

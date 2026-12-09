@@ -5,7 +5,7 @@ import { CORRECTIONS_PATH, CORRECTIONS_TITLE, FORM_ERROR_NOTICE } from "@/config
 import { NOMINATION_RECOGNITION_FAQ } from "@/config/pageFAQs";
 import { CheckCircle2, MessageSquare, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -84,9 +84,9 @@ export default function Contact() {
         <div className="container mx-auto max-w-4xl px-4">
           {reference && <div role="status" className="mb-6 rounded-2xl border border-gold/40 bg-gold/10 p-6 text-center"><CheckCircle2 className="mx-auto h-10 w-10 text-gold" aria-hidden /><h2 className="mt-3 font-display text-2xl text-gold">Enquiry recorded</h2><p className="mt-2 text-white/75">Your case reference is <strong className="font-mono text-gold">{reference}</strong>. Keep it for future correspondence.</p><p className="mt-2 text-sm text-white/60">{tr("text16", 'This confirms recording only. It does not confirm delivery of an email, a response time, approval or an outcome.')}</p></div>}
           <Card>
-            <CardHeader><CardTitle id="contact-form-heading" className="scroll-mt-32 font-display text-2xl text-gold">{tr("text10", 'Send an enquiry')}</CardTitle></CardHeader>
+            <CardHeader><h2 id="contact-form-heading" className="scroll-mt-32 font-display text-2xl text-gold">{tr("text10", 'Send an enquiry')}</h2></CardHeader>
             <CardContent>
-              <form onSubmit={submit} className="space-y-5" aria-describedby={error ? "contact-form-error" : undefined}>
+              <form onSubmit={submit} className="space-y-5" aria-labelledby="contact-form-heading" aria-describedby={error ? "contact-form-error" : undefined}>
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="space-y-2"><Label htmlFor="contact-name">{tr("text0", 'Full name *')}</Label><Input id="contact-name" autoComplete="name" minLength={2} value={form.name} onChange={(event) => update("name", event.target.value)} required maxLength={160} /></div>
                   <div className="space-y-2"><Label htmlFor="contact-email">{tr("text1", 'Email address *')}</Label><Input id="contact-email" type="email" autoComplete="email" value={form.email} onChange={(event) => update("email", event.target.value)} required maxLength={320} /></div>

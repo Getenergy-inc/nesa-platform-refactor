@@ -3,7 +3,7 @@ import { smallNumber } from "@/config/publicCopy2026";
 import { ICON_JUDGING_CLOSE_LABEL } from "@/config/nominationWindows2026";
 
 export const TIMELINE_REVISED_ON = "2026-12-08";
-export const PROGRAMME_MEDIA_PATH = "/media/gala";
+export { ONLINE_PROGRAMME_PATH as PROGRAMME_MEDIA_PATH } from "@/config/publicRoutePaths";
 export const PROGRAMME_TITLE = PROGRAMME.name + " Online Recognition Programme";
 const weekday = formatProgrammeEnd("en-GB", { weekday: "long" });
 const date = formatProgrammeEnd();

@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import { toast } from "sonner";
 import { Mail, Lock, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -123,7 +123,7 @@ export default function Login() {
         >
           <Card className="border-white/10 bg-charcoal-light shadow-2xl">
             <CardHeader className="space-y-2 text-center pb-4">
-              <CardTitle className="font-display text-2xl text-white">Sign in to your authorised workspace</CardTitle>
+              <h1 className="font-display text-2xl font-semibold text-white">Sign in to your authorised workspace</h1>
               <CardDescription className="text-white/60">
                 Use only your assigned account.
               </CardDescription>

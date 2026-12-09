@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // Impact Reports — transparent programme reporting.
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -21,7 +22,7 @@ export default function ImpactReports() {
       <Helmet>
         <title>Impact Reports · NESA-Africa Education Social Impact</title>
         <meta name="description" content="Transparent reporting on funds received, allocation, interventions delivered, beneficiaries, outcomes and remaining needs across Africa." />
-        <link rel="canonical" href="https://nesa.africa/impact/reports" />
+        <link rel="canonical" href={SITE_ORIGIN + "/impact/reports"} />
       </Helmet>
 
       <section className="bg-charcoal text-white px-4 py-16">

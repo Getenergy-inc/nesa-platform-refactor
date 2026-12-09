@@ -5,6 +5,6 @@ export const FORM_ERROR_NOTICE = "Your submission has not been confirmed. Please
 export const DONATION_UNAVAILABLE = "Online donations are temporarily unavailable while giving controls are finalised.";
 export const VOLUNTEER_APPLICATION_NOTICE = "Submitting an application does not constitute appointment or onboarding. Selected applicants receive written terms before access or assignments are issued.";
 export const VOLUNTEER_TERMS = "There is no stipend, salary or allowance. Terms are agreed in writing.";
-export const CORRECTIONS_PATH = "/request-a-correction";
+export { CORRECTIONS_PATH } from "@/config/publicRoutePaths";
 export const CORRECTIONS_TITLE = "Request a correction / withdraw consent / report a concern";
 export const SPONSOR_FIREWALL = "Sponsorship does not secure nominations, shortlist positions, judging access, awards or favourable editorial treatment.";

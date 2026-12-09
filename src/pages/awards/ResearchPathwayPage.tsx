@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ export default function ResearchPathwayPage() {
   const pathway = research?.pathways.find((entry) => entry.slug === pathwaySlug);
   if (!research || !pathway) return <Navigate to="/recognition/categories" replace />;
   return <>
-    <Helmet><title>{`${pathway.title} | NESA-Africa`}</title><meta name="description" content={pathway.description} /><link rel="canonical" href={`https://nesa.africa/recognition/research/${research.categorySlug}/${pathway.slug}`} /></Helmet>
+    <Helmet><title>{`${pathway.title} | NESA-Africa`}</title><meta name="description" content={pathway.description} /><link rel="canonical" href={`${SITE_ORIGIN}/recognition/research/${research.categorySlug}/${pathway.slug}`} /></Helmet>
     <section className="border-b border-gold/20 bg-charcoal py-12 text-ivory"><div className="mx-auto max-w-6xl px-4">
       <Link to={`/recognition/subpage/${research.canonicalSlug}`} className="text-sm text-gold">Back to award category</Link>
       <h1 className="mt-5 font-serif text-3xl md:text-5xl">{pathway.title}</h1>

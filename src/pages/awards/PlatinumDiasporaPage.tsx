@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -177,7 +178,7 @@ export default function PlatinumDiasporaPage() {
           name="description"
           content="Discover 300 diaspora-led organisations across 8 African regions and 3 subcategories — infrastructure, program innovation, and teacher training — competing for Platinum Recognition at NESA-Africa 2026."
         />
-        <link rel="canonical" href="https://nesa.africa/awards/platinum-recognition/diaspora" />
+        <link rel="canonical" href={SITE_ORIGIN + "/awards/platinum-recognition/diaspora"} />
       </Helmet>
 
       <div className="min-h-screen bg-charcoal text-ivory">

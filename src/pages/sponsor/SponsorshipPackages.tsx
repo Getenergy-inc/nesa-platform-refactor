@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // /sponsorship-packages — Full catalogue of all NESA-Africa 2026 sponsorship
 // tiers with detailed benefits, governance rules, FAQ and an inquiry CTA.
 // Data-driven from SPONSOR_LANE_COPY so the page stays in sync with the
@@ -213,7 +214,7 @@ export default function SponsorshipPackages() {
           name="description"
           content="Full catalogue of NESA-Africa 2026 sponsorship packages — Blue Diamond, Gala, Africa Education Icon, Blue Garnet, Platinum, Influencers, EduAid-Africa, NESA-Africa TV, Sub-Category, RMSA and Supporter tiers. Benefits, limits, FAQs and inquiry form."
         />
-        <link rel="canonical" href="https://nesa.africa/sponsorship-packages" />
+        <link rel="canonical" href={SITE_ORIGIN + "/sponsorship-packages"} />
       </Helmet>
 
       {/* Hero */}

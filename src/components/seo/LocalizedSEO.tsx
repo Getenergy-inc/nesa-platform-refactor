@@ -1,9 +1,10 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { SUPPORTED_LOCALES } from "@/config/i18n.config";
 
-const SITE = "https://nesa.africa";
+const SITE = SITE_ORIGIN;
 
 interface LocalizedSEOProps {
   /** Localized page title (single string). */
@@ -55,7 +56,7 @@ export function LocalizedSEO({
   // Strip any existing ?lang= query and trailing slash duplication
   const path = (pathname ?? location.pathname) || "/";
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
-  const canonical = `${SITE}${cleanPath}${cleanPath === "/" ? "" : ""}?lang=${lang}`;
+  const canonical = SITE + cleanPath + (lang === "en" ? "" : "?lang=" + encodeURIComponent(lang));
   const xDefault = `${SITE}${cleanPath}`;
 
   return (

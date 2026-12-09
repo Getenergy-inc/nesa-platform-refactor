@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Globe, MapPin, ArrowRight, Compass } from "lucide-react";
@@ -29,7 +30,7 @@ export default function RegionsIndexPage() {
           name="description"
           content="Discover education champions, educational innovation, cultural heritage, local chapters, partnerships, and Afri-EduTourism opportunities across Africa and the diaspora."
         />
-        <link rel="canonical" href="https://nesa.africa/regions" />
+        <link rel="canonical" href={SITE_ORIGIN + "/regions"} />
       </Helmet>
       <div className="min-h-screen bg-charcoal text-ivory">
         {/* Hero */}

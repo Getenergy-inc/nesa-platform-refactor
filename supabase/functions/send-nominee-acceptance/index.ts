@@ -1,3 +1,4 @@
+import { PROGRAMME_IDENTITY, escapeHtml, NOMINATION_REVIEW_NOTICE, publicSiteOrigin } from "../_shared/public-email.ts";
 // Send nominee acceptance invitation email via Resend.
 // Mints (or reuses) an acceptance token, then emails the branded invitation.
 // Input: { nominee_id: string, resend?: boolean }
@@ -10,7 +11,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const APP_URL = Deno.env.get("PUBLIC_APP_URL") ?? "https://nesaafrica.lovable.app";
+const APP_URL = publicSiteOrigin(Deno.env.get("PUBLIC_APP_URL"));
 const RESEND_FROM = Deno.env.get("RESEND_FROM") ?? "NESA-Africa <noreply@nesaafrica.org>";
 
 const PATHWAY_LABEL: Record<string, string> = {
@@ -31,28 +32,26 @@ function buildEmailHtml(opts: {
   acceptUrl: string;
   pathway: string | null;
 }) {
-  const { name, acceptUrl, pathway } = opts;
+  const { acceptUrl, pathway } = opts;
   const pathwayLabel = pathway ? PATHWAY_LABEL[pathway] ?? null : null;
   const introTitle = pathwayLabel
     ? `You've been nominated as a ${pathwayLabel}`
-    : "You've been nominated for NESA-Africa 2026";
-  const noVotingNote = pathwayLabel
-    ? `<p style="font-size:13px;color:#555;margin:16px 0 0 0;"><strong>There is no public voting for the Influencer Education Impact Award.</strong> Recognition is based on verified impact and governance approval.</p>`
-    : "";
+    : "You've been nominated for " + PROGRAMME_IDENTITY.name;
+
 
   return `<!doctype html><html><body style="margin:0;padding:0;background:#f6f7f9;font-family:Arial,Helvetica,sans-serif;color:#111;">
   <div style="max-width:600px;margin:0 auto;background:#ffffff;padding:32px 28px;">
     <div style="text-align:center;margin-bottom:24px;">
-      <div style="display:inline-block;padding:6px 14px;border-radius:999px;background:#f5c518;color:#111;font-weight:700;letter-spacing:1px;font-size:11px;">NESA-AFRICA 2026</div>
+      <div style="display:inline-block;padding:6px 14px;border-radius:999px;background:#f5c518;color:#111;font-weight:700;letter-spacing:1px;font-size:11px;">${PROGRAMME_IDENTITY.name}</div>
     </div>
-    <h1 style="font-size:22px;margin:0 0 8px 0;color:#111;">Congratulations, ${name}!</h1>
-    <p style="font-size:15px;line-height:1.55;color:#333;margin:0 0 16px 0;">${introTitle}. Please review your nomination and accept to activate your public profile and private dashboard.</p>
+    <h1 style="font-size:22px;margin:0 0 8px 0;color:#111;">Review your nomination</h1>
+    <p style="font-size:15px;line-height:1.55;color:#333;margin:0 0 16px 0;">${escapeHtml(introTitle)}. Nominee consent.</p>
     <div style="text-align:center;margin:28px 0;">
-      <a href="${acceptUrl}" style="display:inline-block;background:#111;color:#f5c518;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:8px;">Accept my nomination</a>
+      <a href="${escapeHtml(acceptUrl)}" style="display:inline-block;background:#111;color:#f5c518;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:8px;">Accept my nomination</a>
     </div>
     <p style="font-size:13px;color:#555;margin:0 0 8px 0;">Or copy this secure link into your browser (single-use, expires in 30 days):</p>
-    <p style="font-size:12px;color:#333;word-break:break-all;background:#f6f7f9;padding:10px;border-radius:6px;">${acceptUrl}</p>
-    ${noVotingNote}
+    <p style="font-size:12px;color:#333;word-break:break-all;background:#f6f7f9;padding:10px;border-radius:6px;">${escapeHtml(acceptUrl)}</p>
+    <p>${NOMINATION_REVIEW_NOTICE}</p>
     <hr style="border:none;border-top:1px solid #eee;margin:28px 0;" />
     <p style="font-size:12px;color:#888;margin:0;">If you didn't expect this email, you can safely ignore it.</p>
     <p style="font-size:12px;color:#888;margin:6px 0 0 0;">NESA-Africa · New Education Standard Award Africa</p>

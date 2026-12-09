@@ -1,5 +1,5 @@
 # NESA-Africa robots.txt
-# Allow public marketing, awards, nominees, voting, media, and policy pages.
+# Allow public marketing, awards, nominees, media, and policy pages.
 # Disallow private dashboards, admin tooling, auth flows, and legacy aliases
 # that 301 to canonical URLs (no value in indexing the redirect source).
 
@@ -11,6 +11,10 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /nrc
 Disallow: /nrc/
+Disallow: /nrrc
+Disallow: /judges-arena
+Disallow: /volunteers/command-center$
+Disallow: /maintenance$
 Disallow: /olc
 Disallow: /olc/
 Disallow: /dashboard

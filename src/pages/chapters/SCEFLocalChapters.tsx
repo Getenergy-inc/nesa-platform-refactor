@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // SCEF Local Chapters & Friends of EduAid-Africa
 // Content model verified against santoscreations.org/chapters.
 // NOTE: This page introduces NO payment, wallet or ledger code.
@@ -133,7 +134,7 @@ export default function SCEFLocalChapters() {
         />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="canonical" href="https://nesa.africa/scef-local-chapters" />
+        <link rel="canonical" href={SITE_ORIGIN + "/scef-local-chapters"} />
       </Helmet>
 
       {/* Header */}

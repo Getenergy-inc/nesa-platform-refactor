@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // AwardSubpageTemplate — reusable 10-block layout for every award & directory subpage.
 // Order (locked by spec §9):
 //   1. Hero (compact, one H1, one primary + one secondary CTA)
@@ -278,7 +279,7 @@ export function AwardSubpageTemplate({ content }: { content: AwardSubpageContent
       <Helmet>
         <title>{content.seoTitle}</title>
         <meta name="description" content={content.metaDescription} />
-        <link rel="canonical" href={`https://nesa.africa${content.canonicalPath}`} />
+        <link rel="canonical" href={`${SITE_ORIGIN}${content.canonicalPath}`} />
         <meta property="og:title" content={content.seoTitle} />
         <meta property="og:description" content={content.metaDescription} />
         <meta property="og:type" content="website" />

@@ -55,7 +55,7 @@ export const VISION_2035_PILLARS = [
   "Long-term education legacy through the SCEF and EduAid-Africa ecosystem.",
 ] as const;
 
-export const NOMINATION_REVIEW_NOTICE = "Submitting a nomination begins a review process. It does not confirm identity verification, eligibility, shortlisting, judging or recognition.";
+export { NOMINATION_REVIEW_NOTICE } from "@/config/nominationReviewNotice";
 export const NOMINATION_REVIEW_STEPS = [
   "Nomination received.",
   "Completeness and duplicate check.",

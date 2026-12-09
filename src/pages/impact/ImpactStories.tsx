@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 // Impact Stories & Media — "Stories of Education Impact".
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -18,7 +19,7 @@ export default function ImpactStories() {
       <Helmet>
         <title>Impact Stories &amp; Media · NESA-Africa Education Social Impact</title>
         <meta name="description" content="Stories of Education Impact — school, teacher, learner and community stories, before-and-after documentation, video and photography from across Africa." />
-        <link rel="canonical" href="https://nesa.africa/impact/stories" />
+        <link rel="canonical" href={SITE_ORIGIN + "/impact/stories"} />
       </Helmet>
 
       <section className="bg-charcoal text-white px-4 py-16">

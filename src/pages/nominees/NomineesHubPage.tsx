@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -15,7 +16,7 @@ import { trackEvent } from "@/lib/analytics";
 import "@/features/landing/editorial/editorial.css";
 import "./nomineesEditorial.css";
 
-const CANONICAL = "https://nesa.africa/nominees";
+const CANONICAL = SITE_ORIGIN + "/nominees";
 const INTEGRITY = [
   { title: "No public voting", body: "Recognition is never bought or crowd-sourced. Publication follows the applicable research, verification and governance controls." },
   { title: "Evidence-led verification", body: "Nominees are assessed against documented, citable education impact — not popularity, follower count or self-declaration." },

@@ -1,13 +1,12 @@
+import { PROGRAMME_IDENTITY } from "@/config/programmeIdentity";
+import { getConfiguredNominationFormUrl } from "@/config/nomination/officialNominationUrl";
 import commonEnglish from "@/locales/en/common.json";
 import { NOMINATIONS_CLOSE_ISO } from "@/config/nominationWindows2026";
 
 export const onlineProgrammeDate = "2026-12-13";
 
 export const PROGRAMME = {
-  name: "NESA-Africa 2026",
-  publicIdentity: "The African Blue-Garnet Awards for Education",
-  host: "Santos Creations Educational Foundation",
-  hostShortName: "SCEF",
+  ...PROGRAMME_IDENTITY,
   onlineProgrammeDate,
   tierCount: 4,
   awardCount: 22,
@@ -90,22 +89,6 @@ export const PROHIBITED_TERMS = [
 ] as const;
 
 /** Optional public HTTPS Google Forms URL. No credential belongs in a Vite variable. */
-function getConfiguredNominationFormUrl(value: string | undefined): string | undefined {
-  if (!value) return undefined;
-  try {
-    const url = new URL(value.trim());
-    if (
-      url.origin === "https://docs.google.com" &&
-      !url.username && !url.password &&
-      /^\/forms\/d\/(?:e\/)?[^/]+\/viewform\/?$/.test(url.pathname) &&
-      !url.search && !url.hash
-    ) return url.href.replace(/\/$/, "");
-  } catch {
-    // Ignore malformed configuration and let the existing form adapter use its fallback.
-  }
-  return undefined;
-}
-
 export const NOMINATION_FORM_URL = getConfiguredNominationFormUrl(import.meta.env.VITE_NOMINATION_FORM_URL);
 
 export const PROGRAMME_END_DATE = onlineProgrammeDate;

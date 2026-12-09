@@ -58,3 +58,15 @@ export const AWARD_TIER_PATHS = {
   3: "/awards/platinum-certificate-categories",
   4: "/awards/blue-garnet-categories",
 } as const;
+
+export const INFLUENCER_FIELD_ALIASES: Readonly<Record<string, string>> = {
+  "music": "music",
+  "music-for-education": "music",
+  "african-music-icons-supporting-education": "music",
+  "sports": "sports",
+  "sports-for-education": "sports",
+  "african-sports-icons-supporting-education": "sports",
+  "social-media": "social-media",
+  "social-media-for-education": "social-media",
+  "african-social-media-influencers": "social-media",
+};

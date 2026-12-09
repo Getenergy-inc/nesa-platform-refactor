@@ -17,7 +17,7 @@ const BLOCKS = [
   { title: "Learn with the Academy", body: "Courses for teachers, volunteers and young people.", button: "Learn with the Academy", href: "#academy" },
 ];
 export default function GetInvolvedPage() {
-  return <main id="main-content">
+  return <div>
     <LeanHero title="Choose how you help" path="/get-involved" seoTitle="Get Involved With NESA-Africa and EduAid-Africa" description="Nominate, support a school, volunteer, join a chapter, partner or learn with the Academy." />
     <LeanSection title={NOMINATION_RECOGNITION_FAQ.title}><p>{NO_PUBLIC_VOTING} No AGC or Afri-Gold Coin voting.</p><LeanCtas ctas={[{ label: NOMINATION_RECOGNITION_FAQ.title, href: "/faqs#nomination-and-recognition-process" }]} /></LeanSection>
     {BLOCKS.map((block, index) => <LeanSection key={block.title} id={block.id} title={block.title} tone={index % 2 ? "dark" : "light"}><p>{block.body}</p><LeanCtas ctas={[{ label: block.button, href: block.href, primary: true }]} /></LeanSection>)}
@@ -27,5 +27,5 @@ export default function GetInvolvedPage() {
       <h3 className="mb-4 font-display text-xl">Register interest</h3><ParticipationInterestForm kind="academy" />
     </LeanSection>
     <div className="nesa-ed"><VolunteerBandSection /></div><RecognitionIntegrityLine />
-  </main>;
+  </div>;
 }

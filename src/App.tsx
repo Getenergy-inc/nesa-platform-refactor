@@ -1,3 +1,5 @@
+import { CORRECTION_REDIRECTS } from "@/config/publicRoutePaths";
+import { PublicRouteMetadata } from "@/components/seo/PublicRouteMetadata";
 import LeanImpactPage from "@/pages/impact/LeanImpactPage";
 import { Toaster } from "@/components/ui/toaster";
 import { WithOfficialNominationForm } from "@/components/nominate/OfficialNominationForm";
@@ -6,7 +8,7 @@ import { useEffect } from "react";
 import { IconNomineeDirectory, NomineeDirectoryPage, PublicNomineeProfile, RegionalNomineeDirectory } from "./pages/nominees/PublicNomineeViews";
 import ProgrammeTimeline from "./pages/ProgrammeTimeline";
 import { AFRICA_REGIONS } from "@/config/regions/africaRegions";
-import { AWARD_TIER_PATHS } from "@/config/awardCatalogue2026";
+import { AWARD_TIER_PATHS, INFLUENCER_FIELD_ALIASES } from "@/config/awardCatalogue2026";
 
 import { Navigate, useParams } from "react-router-dom";
 import { isValidRegionSlug, resolveLegacyRegionSlug } from "@/lib/regionClassifier";
@@ -27,12 +29,7 @@ const LegacyNrrcRedirect = () => {
 const LegacyInfluencerRedirect = () => {
   const { categorySlug, sub } = useParams();
   const slug = categorySlug ?? sub ?? "";
-  const fields: Record<string, string> = {
-    music: "music", "music-for-education": "music", "african-music-icons-supporting-education": "music",
-    sports: "sports", "sports-for-education": "sports", "african-sports-icons-supporting-education": "sports",
-    "social-media": "social-media", "social-media-for-education": "social-media", "african-social-media-influencers": "social-media",
-  };
-  const field = Object.hasOwn(fields, slug) ? fields[slug] : undefined;
+  const field = Object.prototype.hasOwnProperty.call(INFLUENCER_FIELD_ALIASES, slug) ? INFLUENCER_FIELD_ALIASES[slug] : undefined;
   return <Navigate to={AWARD_TIER_PATHS[2] + (field ? "/" + field : "")} replace />;
 };
 
@@ -483,7 +480,7 @@ const AttributionCapture = () => {
 
 // Wrapper component that applies PublicLayout
 const LEGACY_NOINDEX_PREFIXES = [
-  "/tickets", "/buy-your-ticket", "/gala", "/media/gala", "/programme-2026",
+  "/tickets", "/buy-your-ticket", "/gala", "/programme-2026",
   "/2027", "/2028", "/2029", "/2030", "/vision-2035", "/gallery", "/nrc",
   "/shop", "/buy-merchandise", "/merchandise", "/vote",
 ];
@@ -518,14 +515,14 @@ const App = () => (
                 <ScrollToTop />
                 <NominationLinkRouter />
                 <AttributionCapture />
+                <PublicRouteMetadata />
                 <LegacyRouteMetadata />
                 <Routes>
+                  {CORRECTION_REDIRECTS.map(([from, to]) => (
+                    <Route key={from} path={from} element={<Navigate to={to} replace />} />
+                  ))}
                   {/* Landing - has its own header/footer */}
                   <Route path="/" element={<NESALandingPage />} />
-                  <Route
-                    path="/programs/nesa-africa"
-                    element={<NESALandingPage />}
-                  />
                   <Route
                     path="/upcoming-events"
                     element={
@@ -576,9 +573,6 @@ const App = () => (
                       (Stage B: make the register's short/canonical paths resolve). */}
                   <Route path="/awards/influencer" element={<Navigate to="/awards/influencer-education-impact" replace />} />
                   <Route path="/judges/apply" element={<Navigate to="/judges" replace />} />
-                  <Route path="/gala/tickets" element={<Navigate to="/media/gala" replace />} />
-                  <Route path="/gala/attendance" element={<Navigate to="/media/gala" replace />} />
-                  <Route path="/prenominate" element={<Navigate to="/nominate" replace />} />
                   <Route path="/verify" element={<Navigate to="/certificates/verify" replace />} />
                   <Route path="/membership" element={<Navigate to="/get-involved" replace />} />
 
@@ -639,7 +633,6 @@ const App = () => (
                   <Route path="/about/eligibility" element={<Navigate to="/awards/eligibility" replace />} />
                   <Route path="/about/partners" element={<Navigate to="/sponsors" replace />} />
                   {/* /faqs is canonical (Phase D); /faq legacy points to it */}
-                  <Route path="/faq" element={<Navigate to="/faqs" replace />} />
 
                   {/* Awards sub-pages */}
                   <Route path="/awards/eligibility" element={<Navigate to="/awards#eligibility" replace />} />
@@ -677,7 +670,6 @@ const App = () => (
                   <Route path="/education-enabler-features" element={<Navigate to="/media#features" replace />} />
                   <Route path="/interviews" element={<Navigate to="/media#interviews" replace />} />
                   <Route path="/press-room" element={<Navigate to="/media#press" replace />} />
-                  <Route path="/gala/tables" element={<Navigate to="/media/gala" replace />} />
                   <Route path="/events/calendar" element={<Navigate to="/media#events" replace />} />
                   <Route path="/events/afri-edutourism" element={<Navigate to="/afri-edutourism" replace />} />
 
@@ -702,8 +694,6 @@ const App = () => (
                   <Route path="/organisations" element={<Navigate to="/education-enablers" replace />} />
                   <Route path="/organizations" element={<Navigate to="/education-enablers" replace />} />
                   <Route path="/enabler-database" element={<Navigate to="/education-enablers" replace />} />
-                  <Route path="/gala" element={<Navigate to="/media/gala" replace />} />
-                  <Route path="/gala/tickets" element={<Navigate to="/media/gala" replace />} />
                   <Route path="/partner" element={<Navigate to="/get-involved/partner" replace />} />
                   <Route path="/sponsor" element={<Navigate to="/sponsors" replace />} />
 
@@ -1109,9 +1099,6 @@ const App = () => (
 
 
                   {/* Core spec URLs — render existing content at canonical paths */}
-                  <Route path="/programme-2026" element={<Navigate to="/programme/2026" replace />} />
-                  <Route path="/programme/2026" element={<WithLayout><GalaConsolidated /></WithLayout>} />
-                  <Route path="/gala" element={<Navigate to="/media/gala" replace />} />
                   <Route path="/support" element={<WithLayout><SupportConsolidated /></WithLayout>} />
                   <Route path="/participate" element={<WithLayout><ParticipatePage /></WithLayout>} />
                   <Route path="/trust" element={<WithLayout><TrustIntegrityPage /></WithLayout>} />
@@ -1256,8 +1243,6 @@ const App = () => (
                     }
                   />
                   <Route path="/media/gala" element={<WithLayout><GalaConsolidated /></WithLayout>} />
-                  <Route path="/tickets" element={<Navigate to="/media/gala" replace />} />
-                  <Route path="/buy-your-ticket" element={<Navigate to="/media/gala" replace />} />
 
                   {/* Public commerce is retired in 2026; admin records are preserved. */}
                   <Route path="/shop" element={<Navigate to="/impact" replace />} />

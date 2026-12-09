@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -34,7 +35,7 @@ export default function SponsorHub() {
           name="description"
           content="Sponsor New Education Standard Award Africa (NESA-Africa) 2026 — &quot;The African Blue-Garnet Awards for Recognising Africa's Education Enablers.&quot; Align your brand with Africa's continental education recognition and impact platform: gala, awards, NESA-Africa TV, EduAid-Africa and Rebuild My School Africa."
         />
-        <link rel="canonical" href="https://nesa.africa/sponsor" />
+        <link rel="canonical" href={SITE_ORIGIN + "/sponsor"} />
       </Helmet>
 
       {/* Hero */}

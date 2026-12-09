@@ -12,8 +12,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { AFRICA_REGIONS } from "../src/config/regions/africaRegions.ts";
-import { AWARD_TIER_PATHS } from "../src/config/awardCatalogue2026.ts";
-import { CORRECTIONS_PATH } from "../src/config/publicSiteNotices.ts";
+import { AWARD_TIER_PATHS, INFLUENCER_FIELD_ALIASES } from "../src/config/awardCatalogue2026.ts";
+import { CORRECTIONS_PATH, CORRECTION_REDIRECTS } from "../src/config/publicRoutePaths.ts";
 
 const APP_TSX = resolve("src/App.tsx");
 const OUT = resolve("public/_redirects");
@@ -74,7 +74,6 @@ const legacy301: Array<[string, string]> = [
   ["/engage/contact-partnerships", "/partners"],
   ["/endorsement", "/endorse-nesa"],
   // Support aliases
-  ["/faq", "/faqs"],
   ["/support/faqs", "/faqs"],
   ["/support/contact", "/contact"],
   ["/support/help-desk", "/contact"],
@@ -126,17 +125,10 @@ const legacy301: Array<[string, string]> = [
   // Public programme and retired participation aliases
   ["/nominees/catalogue", "/nominees"],
   ["/nominees/gold-special-recognition", AWARD_TIER_PATHS[2]],
-  ...(["music", "social-media", "sports"] as const).flatMap((field): Array<[string, string]> => [
-    ["/nominees/gold-special-recognition/" + field + "-for-education", AWARD_TIER_PATHS[2] + "/" + field],
-    ["/nominees/gold-special-recognition/" + field + "-for-education/:nomineeSlug", AWARD_TIER_PATHS[2] + "/" + field],
+  ...Object.entries(INFLUENCER_FIELD_ALIASES).flatMap(([alias, field]): Array<[string, string]> => [
+    ["/nominees/gold-special-recognition/" + alias, AWARD_TIER_PATHS[2] + "/" + field],
+    ["/nominees/gold-special-recognition/" + alias + "/:nomineeSlug", AWARD_TIER_PATHS[2] + "/" + field],
   ]),
-  ["/tickets", "/media/gala"],
-  ["/buy-your-ticket", "/media/gala"],
-  ["/gala", "/media/gala"],
-  ["/programme-2026", "/programme/2026"],
-  ["/gala/tickets", "/media/gala"],
-  ["/gala/tables", "/media/gala"],
-  ["/gala/attendance", "/media/gala"],
   ["/nrc", "/nrrc"],
   ["/nrc/*", "/nrrc/:splat"],
   ["/events", "/programme/2026"],
@@ -194,16 +186,17 @@ const awardAliases = Array.from(source.matchAll(awardAliasPattern))
   .filter(([, to]) => /^\/awards\/(?:africa-education-icon|influencers-education-impact|platinum-certificate-categories|blue-garnet-categories|categories)(?:[/?]|$)/.test(to));
 const awardAliasSources = new Set(awardAliases.map(([from]) => from));
 
+const intendedRedirects = new Map<string, string>(CORRECTION_REDIRECTS);
 const legacyBlock = legacy301
-  .filter(([from]) => !awardAliasSources.has(from) && (!rawPaths.has(from) || FORCE_LIVE_ROUTE_REDIRECTS.has(from)))
-  .concat(awardAliases)
+  .filter(([from]) => !intendedRedirects.has(from) && !awardAliasSources.has(from) && (!rawPaths.has(from) || FORCE_LIVE_ROUTE_REDIRECTS.has(from)))
+  .concat(awardAliases, [...intendedRedirects])
   .map(([from, to]) => rule(from, to, 301))
   .join("\n");
 
 const unpublished2027Paths = new Set(["/about/nesa-africa-2027", "/about/2027"]);
 const unpublishedBlock = [...unpublished2027Paths].map((path) => rule(path, "/about", 302)).join("\n");
 
-const publicSpaPaths = spaPaths.filter((path) => !path.startsWith("/shop/") && !FORCE_LIVE_ROUTE_REDIRECTS.has(path) && !unpublished2027Paths.has(path) && !awardAliasSources.has(path));
+const publicSpaPaths = spaPaths.filter((path) => !path.startsWith("/shop/") && !intendedRedirects.has(path) && !FORCE_LIVE_ROUTE_REDIRECTS.has(path) && !unpublished2027Paths.has(path) && !awardAliasSources.has(path));
 const spaBlock = publicSpaPaths.map((p) => rule(p, "/index.html", 200)).join("\n");
 
 const tail = `
