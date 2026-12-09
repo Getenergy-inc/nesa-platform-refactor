@@ -59,3 +59,19 @@ BLOCKER: Approve and apply docs/protected-patches/2026-nrc-public-remit.patch to
 BLOCKER: Supply approved programme access and media records, and confirm any programme update registration or delivery mechanism. The page uses the existing Contact enquiry topic for update requests and displays the publication placeholder for broadcast details.
 
 BLOCKER: Verify the directory filters, regional and profile deep links, timeline, alias redirects, programme enquiries and ticket retirement in authorised staging QA. Review other legacy discovery surfaces against the publication checklist.
+
+BLOCKER: Supply authorised TV and webinar statuses, confirmed times and time zones, speakers, registration and viewing URLs, publication rights, descriptions, transcripts/captions and accessibility details. Supply approved press resources, journal and stories records with author, date, sources, consent, sponsored-material disclosures and publication decisions, plus editorial/correction policy and story selection methodology.
+
+BLOCKER: Supply approved impact measurements with dates and sources, approved programme status and geographic scope, sponsor records and permissions, written ambassador appointments and territories, chapter formation and reporting terms, and published volunteer dates, supervision, assessment and data access terms. Public pages use the available source copy and publication placeholders.
+
+BLOCKER: Supply approved regional EduAid-Africa school intake form destinations, school-specific privacy notice and eligibility and status rules. The regional selector displays the publication placeholder until a separate intake form is active.
+
+BLOCKER: Provide the 11 approved policy documents with owner, effective date, version and review dates. Confirm Contact topic ownership, safeguarding and complaints handling, spam protection, acknowledgement, delivery and monitored mailboxes in authorised QA.
+
+BLOCKER: Verify hosted invitation-only account creation, secure invitation and password-reset handling, and approved recovery for existing Google-only accounts. Confirm hosted signup settings against the existing nomination and protected onboarding flows.
+
+BLOCKER: Verify donation initiation denial, commerce redirect behavior, edge deployment and database policy effects in authorised staging, including retained historical payment, refund and reconciliation handling. Supply approved giving and commerce terms before reopening payments.
+
+BLOCKER: Review docs/protected-patches/2026-judge-help-faq.patch before changing the protected Judges Arena help scoring FAQ.
+
+BLOCKER: Complete staging review of affected routes, metadata, contact and correction submissions, responsive layouts, accessibility, FAQ variants, translated copy and hosting redirects. Legacy sponsorship-package pages and archived content outside the corrected route set still require review for physical-event copy. Push remains pending under the no-network instruction.

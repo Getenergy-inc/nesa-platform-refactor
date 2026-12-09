@@ -85,3 +85,12 @@ Audit entries marked fixed-pending-QA cite implementation commit 9cd37de0735519b
 - Prepared unapplied judge-readiness and NRC remit patches for protected-path approval.
 
 Audit entries marked fixed-pending-QA cite implementation commit 2f9bacd16c109017f193de3f3e0228239760a3aa.
+
+## Remaining public programme and participation pages
+
+- Updated media, TV, the planned webinar timetable, videos, journal and Education Stories and Updates. Publication-dependent content displays the approved status copy.
+- Updated Impact, Ecosystem, Programmes, Movement, Sponsors, Ambassadors and Chapters. The sponsor firewall is prominent. The school-support intake uses its regional form registry and displays the publication placeholder for pending forms.
+- Retained Contact validation, consent, spam trap and database-confirmed references. Routed topics and rights requests through the existing enquiry service. Added a library for the 11 policy documents and corrected shared participation and FAQ copy.
+- Replaced public signup with invitation-only copy and simplified unauthenticated sign-in. The password reset, post-authentication destination and existing role checks remain in place. Google sign-in was removed from the public login page because its public flow can initiate account creation.
+- Added shared volunteer notices and service-state wording. Retired online donations and public merchandise ordering in the route and server code and added an unapplied merchandise write-policy migration for staging.
+- Verified TypeScript syntax and local imports, hosting and sitemap entries, and the protected judge FAQ patch by static inspection. The protected patch was never applied. Build, runtime QA, migration execution and network actions were held. Audit rows marked fixed-pending-QA cite implementation commit 2b08e051e7ac37d0c2568bd98b2232b65c6bd078.
