@@ -1,3 +1,4 @@
+import { VolunteerApplicationNotice } from "@/components/volunteers/VolunteerApplicationNotice";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Trophy, Share2, BadgeCheck } from "lucide-react";
@@ -18,6 +19,7 @@ export default function VolunteerLeaderboard() {
         <div className="flex items-center gap-3 mb-2">
           <Trophy className="h-7 w-7 text-gold" />
           <h1 className="font-playfair text-4xl md:text-5xl text-gold font-bold">Leaderboard</h1>
+          <VolunteerApplicationNotice />
         </div>
         <p className="text-white/70 max-w-2xl">Top contributors ranked by contribution score, referrals, and tasks completed.</p>
 

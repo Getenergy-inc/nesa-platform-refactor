@@ -93,6 +93,9 @@ import NominateSchool from "./pages/impact/NominateSchool";
 import Dashboard from "./pages/Dashboard";
 import Unauthorized from "./pages/Unauthorized";
 import NotFound from "./pages/NotFound";
+import Maintenance from "./pages/Maintenance";
+import RequestCorrection from "./pages/RequestCorrection";
+import { CORRECTIONS_PATH } from "@/config/publicSiteNotices";
 import { IconJudgeGate } from "./features/iconJudges/IconJudgeGate";
 import IconJuryLayout from "./features/iconJudges/IconJuryLayout";
 import IconJurySignIn from "./pages/iconJury/SignIn";
@@ -636,7 +639,7 @@ const App = () => (
                   <Route path="/about/eligibility" element={<Navigate to="/awards/eligibility" replace />} />
                   <Route path="/about/partners" element={<Navigate to="/sponsors" replace />} />
                   {/* /faqs is canonical (Phase D); /faq legacy points to it */}
-                  <Route path="/faq" element={<Navigate to="/contact#faq" replace />} />
+                  <Route path="/faq" element={<Navigate to="/faqs" replace />} />
 
                   {/* Awards sub-pages */}
                   <Route path="/awards/eligibility" element={<Navigate to="/awards#eligibility" replace />} />
@@ -686,9 +689,9 @@ const App = () => (
                   <Route path="/get-involved/edutech" element={<WithLayout><EduTechLanePage /></WithLayout>} />
                   <Route path="/get-involved/influencers" element={<WithLayout><InfluencersLanePage /></WithLayout>} />
                   <Route path="/get-involved/partner" element={<Navigate to="/support#partner" replace />} />
-                  <Route path="/get-involved/category-sponsorship" element={<Navigate to="/sponsorship-packages" replace />} />
-                  <Route path="/get-involved/enabler-page-sponsorship" element={<Navigate to="/sponsorship-packages" replace />} />
-                  <Route path="/get-involved/gala-sponsorship" element={<Navigate to="/sponsorship-packages" replace />} />
+                  <Route path="/get-involved/category-sponsorship" element={<Navigate to="/sponsors" replace />} />
+                  <Route path="/get-involved/enabler-page-sponsorship" element={<Navigate to="/sponsors" replace />} />
+                  <Route path="/get-involved/gala-sponsorship" element={<Navigate to="/sponsors" replace />} />
                   <Route path="/get-involved/media-partnership" element={<Navigate to="/support#media" replace />} />
                   <Route path="/get-involved/fundraising-partner" element={<Navigate to="/support#fundraising" replace />} />
                   <Route path="/contact/partnerships" element={<Navigate to="/contact" replace />} />
@@ -836,7 +839,7 @@ const App = () => (
                     }
                   />
 
-                  {/* Trending nominees */}
+                  {/* Education Stories and Updates */}
                   <Route
                     path="/trending"
                     element={
@@ -1257,21 +1260,21 @@ const App = () => (
                   <Route path="/buy-your-ticket" element={<Navigate to="/media/gala" replace />} />
 
                   {/* Public commerce is retired in 2026; admin records are preserved. */}
-                  <Route path="/shop" element={<Navigate to="/" replace />} />
-                  <Route path="/shop/cart" element={<Navigate to="/" replace />} />
-                  <Route path="/shop/checkout" element={<Navigate to="/" replace />} />
-                  <Route path="/shop/bulk-orders" element={<Navigate to="/" replace />} />
-                  <Route path="/shop/orders/:id" element={<Navigate to="/" replace />} />
-                  <Route path="/shop/:slug" element={<Navigate to="/" replace />} />
-                  <Route path="/merchandise" element={<Navigate to="/" replace />} />
-                  <Route path="/merch" element={<Navigate to="/" replace />} />
-                  <Route path="/store" element={<Navigate to="/" replace />} />
-                  <Route path="/buy-merchandise" element={<Navigate to="/" replace />} />
-                  <Route path="/shop-now" element={<Navigate to="/" replace />} />
-                  <Route path="/cart" element={<Navigate to="/" replace />} />
-                  <Route path="/checkout" element={<Navigate to="/" replace />} />
-                  <Route path="/orders/:id" element={<Navigate to="/" replace />} />
-                  <Route path="/bulk-orders" element={<Navigate to="/" replace />} />
+                  <Route path="/shop" element={<Navigate to="/impact" replace />} />
+                  <Route path="/shop/cart" element={<Navigate to="/impact" replace />} />
+                  <Route path="/shop/checkout" element={<Navigate to="/impact" replace />} />
+                  <Route path="/shop/bulk-orders" element={<Navigate to="/impact" replace />} />
+                  <Route path="/shop/orders/:id" element={<Navigate to="/impact" replace />} />
+                  <Route path="/shop/:slug" element={<Navigate to="/impact" replace />} />
+                  <Route path="/merchandise" element={<Navigate to="/impact" replace />} />
+                  <Route path="/merch" element={<Navigate to="/impact" replace />} />
+                  <Route path="/store" element={<Navigate to="/impact" replace />} />
+                  <Route path="/buy-merchandise" element={<Navigate to="/impact" replace />} />
+                  <Route path="/shop-now" element={<Navigate to="/impact" replace />} />
+                  <Route path="/cart" element={<Navigate to="/impact" replace />} />
+                  <Route path="/checkout" element={<Navigate to="/impact" replace />} />
+                  <Route path="/orders/:id" element={<Navigate to="/impact" replace />} />
+                  <Route path="/bulk-orders" element={<Navigate to="/impact" replace />} />
 
                   {/* Auth - standalone layout (dark branded) */}
                   <Route path="/login" element={<Login />} />
@@ -1934,6 +1937,9 @@ const App = () => (
                     }
                   />
                   <Route path="/meet-the-team" element={<WithLayout><MeetOurGlobalTeam /></WithLayout>} />
+                  <Route path="/volunteers/webinar-host" element={<WithLayout><VolunteerVacancyPage /></WithLayout>} />
+                  <Route path="/volunteers/podcast-host" element={<WithLayout><VolunteerVacancyPage /></WithLayout>} />
+                  <Route path="/volunteers/production" element={<WithLayout><VolunteerVacancyPage /></WithLayout>} />
                   <Route path="/volunteers/:slug" element={<WithLayout><VolunteerProfile /></WithLayout>} />
                   <Route path="/volunteer-teams" element={<WithLayout><VolunteerTeams /></WithLayout>} />
                   <Route path="/volunteer-leaderboard" element={<WithLayout><VolunteerLeaderboard /></WithLayout>} />
@@ -2018,6 +2024,8 @@ const App = () => (
                       </WithLayout>
                     }
                   />
+                  <Route path={CORRECTIONS_PATH} element={<WithLayout><RequestCorrection /></WithLayout>} />
+                  <Route path="/maintenance" element={<Maintenance />} />
                   <Route path="/help-center" element={<Navigate to="/faqs" replace />} />
                   <Route path="/help" element={<Navigate to="/faqs" replace />} />
 

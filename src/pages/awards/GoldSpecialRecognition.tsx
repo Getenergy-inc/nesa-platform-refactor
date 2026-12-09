@@ -1,3 +1,4 @@
+import { NO_PUBLIC_VOTING } from "@/config/programme";
 import { Helmet } from "react-helmet-async";
 import { GoldSpecialRecognitionSection } from "@/components/nesa/GoldSpecialRecognitionSection";
 import { NESAHeader } from "@/components/nesa/NESAHeader";
@@ -39,7 +40,6 @@ export default function GoldSpecialRecognition() {
             { value: "Voices", label: "Driving Change" },
           ]}
           primaryCta={{ label: "Explore Gold Nominees", href: "/nominees?category=Influencers%20Education%20Impact%20Award" }}
-          secondaryCta={{ label: "Vote for Influencers", href: "/awards/gold-blue-garnet" }}
           watchCta={{ label: "Watch Impact Stories", href: "/media" }}
           imageAlt="Africa's top education influencers — creators, musicians, athletes"
         />
@@ -85,7 +85,7 @@ export default function GoldSpecialRecognition() {
           faqs={[
             { q: "Does follower count alone qualify?", a: "No. Reach matters, but it is one of three pillars — Education Impact and Development Contribution evidence is still required." },
             { q: "Can teams or labels be nominated?", a: "Yes, where a named lead figure represents the work and accepts the recognition responsibilities." },
-            { q: "Is public voting used?", a: "No. There is no public voting in 2026; recognition is governed by NRRC verification, the EDX Matrix and integrity rules." },
+            { q: "Is public voting used?", a: NO_PUBLIC_VOTING },
           ]}
         />
 

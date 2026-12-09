@@ -1,3 +1,4 @@
+import { DONATION_UNAVAILABLE } from "@/config/publicSiteNotices";
 /**
  * NESA-Africa Gala 2026 Configuration
  * Typed constants for tickets, donations, and payment methods
@@ -141,7 +142,7 @@ export interface FAQItem {
 export const GALA_FAQS: FAQItem[] = [
   {
     question: 'Can I donate monthly?',
-    answer: 'Yes — choose Monthly continuous donation and select your cause.',
+    answer: DONATION_UNAVAILABLE,
   },
 ];
 

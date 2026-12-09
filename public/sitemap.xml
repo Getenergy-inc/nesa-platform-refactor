@@ -381,4 +381,22 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://nesa.africa/request-a-correction</loc>
+  </url>
+  <url>
+    <loc>https://nesa.africa/policies</loc>
+  </url>
+  <url>
+    <loc>https://nesa.africa/faqs</loc>
+  </url>
+  <url>
+    <loc>https://nesa.africa/volunteers/webinar-host</loc>
+  </url>
+  <url>
+    <loc>https://nesa.africa/volunteers/podcast-host</loc>
+  </url>
+  <url>
+    <loc>https://nesa.africa/volunteers/production</loc>
+  </url>
 </urlset>

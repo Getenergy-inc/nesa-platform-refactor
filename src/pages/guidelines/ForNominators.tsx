@@ -1,3 +1,4 @@
+import { NOMINATION_REVIEW_NOTICE } from "@/config/publicCopy2026";
 /**
  * For Nominators - Guidelines Page
  * Step-by-step guide for nominators with ethical guidelines and FAQ
@@ -127,23 +128,19 @@ const FAQS = [
   },
   {
     question: "What happens after I submit a nomination?",
-    answer: "The NRRC (Nominee Research and Review Corps) reviews all nominations within 72 hours. The nominee receives an acceptance letter and you receive status updates via email.",
+    answer: NOMINATION_REVIEW_NOTICE,
   },
   {
     question: "Can I edit my nomination after submitting?",
-    answer: "No. Once submitted, nominations cannot be edited. However, the NRRC may request additional information during the verification process.",
-  },
-  {
-    question: "Do I earn any rewards for nominating?",
-    answer: "Yes! Verified nominations earn you AGC (Award Governance Credits) that can be used for voting. You also become part of the NESA Champion Nominators community.",
+    answer: "Use the corrections and consent route to request an update.",
   },
   {
     question: "What if my nominee declines the acceptance?",
-    answer: "The nomination is withdrawn. Nominees have the right to decline recognition. You may receive credit for the nomination effort.",
+    answer: "The nomination is withdrawn. Nominees have the right to decline recognition. ",
   },
   {
     question: "How do I know if my nominee was selected?",
-    answer: "You'll receive email notifications at each stage: NRRC clearance, competitive shortlisting (if applicable), and final results announcement.",
+    answer: "Recognition decision and formal notification.",
   },
   {
     question: "What evidence is most valuable?",

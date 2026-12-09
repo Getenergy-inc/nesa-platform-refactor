@@ -1,13 +1,11 @@
-import rawVideos from "@/data/videos.json";
-import { validateVideos } from "@/lib/validate";
-import { VideoGallery } from "@/components/VideoGallery";
+import { LeanSection } from "@/components/lean/LeanPage";
+import { PublicInformationPage, EmptyPublicDirectory } from "@/components/lean/PublicInformationPage";
 
-export default function VideosPage() {
-  const videos = validateVideos(rawVideos);
+export default function Videos() {
   return (
-    <div className="container mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-white mb-8">Videos</h1>
-      <VideoGallery videos={videos} />
-    </div>
+    <PublicInformationPage path="/videos" title="Videos" description="Authorised NESA-Africa videos."
+      links={[{ label: "NESA-Africa TV", href: "/media/tv" }]}>
+      <LeanSection><EmptyPublicDirectory /></LeanSection>
+    </PublicInformationPage>
   );
 }

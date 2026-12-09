@@ -79,7 +79,7 @@ Disallow: /partner
 Disallow: /partnerships
 Disallow: /engage/
 Disallow: /endorsement
-Disallow: /faqs
+Disallow: /faq$
 Disallow: /support
 Disallow: /support/
 Disallow: /nominee

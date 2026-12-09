@@ -1,3 +1,4 @@
+import { FORM_ERROR_NOTICE } from "@/config/publicSiteNotices";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,7 @@ export function ParticipationInterestForm({ kind }: { kind: InterestKind }) {
       if (requiredChoice) throw new Error(tr("requiredChoice", "Please choose at least one interest."));
       const saved = await submitContactEnquiry({ name: String(data.get("name") || ""), email: String(data.get("email") || ""), country: String(data.get("country") || ""), preferred_contact: "Email", enquiry_type: config.topic, subject: config.name, message: participationMessage(kind, values), consent: data.get("consent") === "on", website: String(data.get("website") || "") });
       setReference(saved);
-    } catch (err) { setError(err instanceof Error ? err.message : tr("error", "We could not save your enquiry. Please try again.")); }
+    } catch { setError(FORM_ERROR_NOTICE); }
     finally { setSaving(false); }
   }}>
     <div className="grid gap-4 sm:grid-cols-2">

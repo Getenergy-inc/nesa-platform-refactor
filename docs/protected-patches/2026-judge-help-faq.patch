@@ -1,0 +1,19 @@
+diff --git a/src/pages/judge/JudgeHelp.tsx b/src/pages/judge/JudgeHelp.tsx
+index fd0cf59e..b15902a6 100644
+--- a/src/pages/judge/JudgeHelp.tsx
++++ b/src/pages/judge/JudgeHelp.tsx
+@@ -1,4 +1,5 @@
+ import { Helmet } from "react-helmet-async";
++import { PUBLICATION_PENDING } from "@/config/programme";
+ import { JudgesArenaLayout } from "@/components/judge/JudgesArenaLayout";
+ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+ import { Button } from "@/components/ui/button";
+@@ -40,7 +41,7 @@ const FAQ_ITEMS = [
+   },
+   {
+     q: "How is the final score calculated?",
+-    a: "Jury scores account for 60% of the final Blue Garnet score. The remaining 40% comes from independent jury review. Your individual scores are aggregated with other jury members' scores for each nominee.",
++    a: PUBLICATION_PENDING,
+   },
+   {
+     q: "What should I look for in the evidence dossier?",

@@ -8,6 +8,19 @@
 #   3) Final /* /404.html 404 fallback so unknown URLs return a REAL 404 status
 
 # --- 1. Legacy 301 aliases ---
+/faq                                                         /faqs                301
+/merch                                                       /impact              301
+/merchandise                                                 /impact              301
+/buy-merchandise                                             /impact              301
+/shop                                                        /impact              301
+/shop/*                                                      /impact              301
+/store                                                       /impact              301
+/shop-now                                                    /impact              301
+/cart                                                        /impact              301
+/checkout                                                    /impact              301
+/orders/:id                                                  /impact              301
+/bulk-orders                                                 /impact              301
+
 /sponsorships                                                /sponsor             301
 /engage/sponsor                                              /sponsor             301
 /engage/partner                                              /partners            301
@@ -17,10 +30,10 @@
 /engage/volunteer                                            /volunteer           301
 /engage/volunteers                                           /volunteers          301
 /engage/community-chapter                                    /chapters            301
-/engage/store                                                /shop                301
+/engage/store                                                /impact              301
 /engage/contact-partnerships                                 /partners            301
 /endorsement                                                 /endorse-nesa        301
-/support/faqs                                                /faq                 301
+/support/faqs                                                /faqs                301
 /support/contact                                             /contact             301
 /support/help-desk                                           /contact             301
 /support/technical-support                                   /contact             301
@@ -80,7 +93,6 @@
 /media/gala                                                  /index.html         200
 /dashboard/wallet                                            /                    301
 /rebuild                                                     /support-a-special-needs-school 301
-/donate                                                      /support-a-special-needs-school 301
 /eduaid                                                      /support-a-special-needs-school 301
 /special-needs-education-support                             /support-a-special-needs-school 301
 /language                                                    /                    301
@@ -141,6 +153,13 @@
 /about/2027                                                  /about              302
 
 # --- 2. SPA routes (506 explicit paths from src/App.tsx) ---
+/request-a-correction                                        /index.html          200
+/maintenance                                                 /index.html          200
+/donate                                                      /index.html          200
+/volunteers/webinar-host                                     /index.html          200
+/volunteers/podcast-host                                     /index.html          200
+/volunteers/production                                       /index.html          200
+
 /nominees/north-africa                                       /index.html          200
 /nominees/north-africa/:categorySlug                         /index.html          200
 /nominees/north-africa/:categorySlug/:subcategorySlug        /index.html          200
@@ -389,7 +408,6 @@ nominee/:nomineeId                                           /index.html        
 /media/highlights                                            /index.html          200
 /payments/gfawzip                                            /index.html          200
 /policies/privacy                                            /index.html          200
-/shop/bulk-orders                                            /index.html          200
 /sponsor/packages                                            /index.html          200
 /volunteers/:slug                                            /index.html          200
 governance-review                                            /index.html          200
@@ -399,7 +417,6 @@ governance-review                                            /index.html        
 /admin/icon-jury                                             /index.html          200
 /afri-edutourism                                             /index.html          200
 /awards/timeline                                             /index.html          200
-/buy-merchandise                                             /index.html          200
 /dashboard/judge                                             /index.html          200
 /directory/:slug                                             /index.html          200
 /events/calendar                                             /index.html          200
@@ -413,7 +430,6 @@ governance-review                                            /index.html        
 /nrrc/onboarding                                             /index.html          200
 /olc/settlements                                             /index.html          200
 /regions/nigeria                                             /index.html          200
-/shop/orders/:id                                             /index.html          200
 /upcoming-events                                             /index.html          200
 /volunteer-teams                                             /index.html          200
 /volunteer/tasks                                             /index.html          200
@@ -474,7 +490,6 @@ voting/:groupId                                              /index.html        
 /profile/:slug                                               /index.html          200
 /radio-podcast                                               /index.html          200
 /regions/:slug                                               /index.html          200
-/shop/checkout                                               /index.html          200
 /special-needs                                               /index.html          200
 /sponsor/:slug                                               /index.html          200
 /subcategories                                               /index.html          200
@@ -518,14 +533,12 @@ voting/:groupId                                              /index.html        
 nominee/:slug                                                /index.html          200
 /account/otp                                                 /index.html          200
 /ambassadors                                                 /index.html          200
-/bulk-orders                                                 /index.html          200
 /help-center                                                 /index.html          200
 /icon-jury/*                                                 /index.html          200
 /judge-apply                                                 /index.html          200
 /judge/apply                                                 /index.html          200
 /judge/panel                                                 /index.html          200
 /media/shows                                                 /index.html          200
-/merchandise                                                 /index.html          200
 /nrrc/portal                                                 /index.html          200
 /nrrc/redeem                                                 /index.html          200
 /olc/members                                                 /index.html          200
@@ -550,10 +563,8 @@ nominee/:slug                                                /index.html        
 /nrrc/cases                                                  /index.html          200
 /nrrc/teams                                                  /index.html          200
 /olc/wallet                                                  /index.html          200
-/orders/:id                                                  /index.html          200
 /press-room                                                  /index.html          200
 /recipients                                                  /index.html          200
-/shop/:slug                                                  /index.html          200
 /volunteers                                                  /index.html          200
 assignments                                                  /index.html          200
 /admin/edx                                                   /index.html          200
@@ -565,13 +576,11 @@ assignments                                                  /index.html        
 /integrity                                                   /index.html          200
 /judge/coi                                                   /index.html          200
 /resources                                                   /index.html          200
-/shop/cart                                                   /index.html          200
 /vacancies                                                   /index.html          200
 /volunteer                                                   /index.html          200
 discussion                                                   /index.html          200
 /category                                                    /index.html          200
 /chapters                                                    /index.html          200
-/checkout                                                    /index.html          200
 /join-nrc                                                    /index.html          200
 /media/tv                                                    /index.html          200
 /movement                                                    /index.html          200
@@ -581,7 +590,6 @@ discussion                                                   /index.html        
 /policies                                                    /index.html          200
 /programs                                                    /index.html          200
 /register                                                    /index.html          200
-/shop-now                                                    /index.html          200
 /sponsors                                                    /index.html          200
 /timeline                                                    /index.html          200
 /trending                                                    /index.html          200
@@ -624,26 +632,21 @@ scoring                                                      /index.html        
 /links                                                       /index.html          200
 /login                                                       /index.html          200
 /media                                                       /index.html          200
-/merch                                                       /index.html          200
 /music                                                       /index.html          200
 /press                                                       /index.html          200
-/store                                                       /index.html          200
 /trust                                                       /index.html          200
 roster                                                       /index.html          200
 voting                                                       /index.html          200
 /auth                                                        /index.html          200
-/cart                                                        /index.html          200
 /faqs                                                        /index.html          200
 /help                                                        /index.html          200
 /jury                                                        /index.html          200
 /news                                                        /index.html          200
 /nrrc                                                        /index.html          200
-/shop                                                        /index.html          200
 /team                                                        /index.html          200
 audit                                                        /index.html          200
 notes                                                        /index.html          200
 /edx                                                         /index.html          200
-/faq                                                         /index.html          200
 /otp                                                         /index.html          200
 help                                                         /index.html          200
 /                                                            /index.html          200

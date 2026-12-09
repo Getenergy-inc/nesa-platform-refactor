@@ -1,3 +1,4 @@
+import { VolunteerApplicationNotice } from "@/components/volunteers/VolunteerApplicationNotice";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Quote } from "lucide-react";
@@ -27,6 +28,7 @@ export default function VolunteerStories() {
           <ArrowLeft className="h-4 w-4" /> Back
         </Link>
         <h1 className="font-playfair text-4xl md:text-5xl text-gold font-bold">Why We Volunteer</h1>
+        <VolunteerApplicationNotice />
         <p className="text-white/70 mt-2 max-w-2xl">Voices from across the movement — Africa and the diaspora.</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">

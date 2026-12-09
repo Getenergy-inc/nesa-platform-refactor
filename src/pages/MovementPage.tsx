@@ -1,17 +1,15 @@
-import { Helmet } from "react-helmet-async";
-import { SupportExperienceSection } from "@/components/nesa/SupportExperienceSection";
+import { PublicInformationPage } from "@/components/lean/PublicInformationPage";
+import { PUBLIC_ACTIONS_2026 } from "@/config/publicActions2026";
 
 export default function MovementPage() {
   return (
-    <>
-      <Helmet>
-        <title>Be Part of the Movement — NESA Africa</title>
-        <meta
-          name="description"
-          content="Attend the gala, wear the brand, play the anthem, or join a local chapter — four ways to celebrate and lead Africa's education movement."
-        />
-      </Helmet>
-      <SupportExperienceSection />
-    </>
+    <PublicInformationPage path="/movement" title="The Education Movement"
+      description="The movement is public education advocacy."
+      links={[
+        { label: "Share verified information", href: "/trending" },
+        PUBLIC_ACTIONS_2026.nominate,
+        { label: "Join a webinar", href: "/media/webinars" },
+        { label: "Support education action", href: "/impact" },
+      ]} />
   );
 }

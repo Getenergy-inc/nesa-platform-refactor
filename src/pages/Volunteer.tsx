@@ -1,3 +1,4 @@
+import { VolunteerApplicationNotice } from "@/components/volunteers/VolunteerApplicationNotice";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -114,6 +115,7 @@ export default function Volunteer() {
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
               Volunteer With <span className="text-nesa-gold">NESA-Africa and EduAid-Africa</span>
             </h1>
+            <VolunteerApplicationNotice />
             <p className="text-xl text-muted-foreground mb-8">
               Contribute your skills to education research, technology, media, community engagement and education-support services. Submitting an application does not constitute appointment or onboarding. Selected applicants receive written terms before access or assignments are issued.
             </p>

@@ -439,7 +439,7 @@ export const SNS_ATTEND_ITEMS = ["Regional EduTourism visits to approved schools
 export const SNS_FAQ = [
   { q: "Who runs this programme?", a: "Support a Special-Needs School Across Africa is a service of Rebuild My School Africa (RMSA), an EduAid-Africa programme of Santos Creations Educational Foundation (SCEF), presented jointly with NESA-Africa." },
   { q: "Is it part of the NESA-Africa awards?", a: "No. It is not a NESA-Africa award tier. " + "Regional school selection is separate from NESA-Africa award recognition. Donations, sponsorship and regional participation do not affect NESA-Africa judging or recognition decisions." },
-  { q: "Does a nomination guarantee a grant?", a: "No. A nomination begins verification. It does not guarantee publication, voting eligibility, funding, a grant or an intervention. Any support is subject to due diligence, available funds and written approval." },
+  { q: "Does a nomination guarantee a grant?", a: "No. A nomination begins verification. It does not guarantee publication, funding, a grant or an intervention. Any support is subject to due diligence, available funds and written approval." },
   { q: "What is EduTourism 2027?", a: "Regional visits in October–November 2027 to approved schools, alongside Regional Grant Awarding and Commissioning Ceremonies. Dates and host cities will be announced." },
   { q: "Can I choose a region?", a: "Yes. Donations and sponsorships can be directed to one of the eight regions or to where most needed." },
   { q: "How is children's privacy protected?", a: "We never publish children's names, diagnoses, identity documents, personal contacts or unapproved school data. Only verified and approved school profiles are shown." },

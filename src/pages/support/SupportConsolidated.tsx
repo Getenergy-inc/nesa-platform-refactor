@@ -56,7 +56,7 @@ export default function SupportConsolidated() {
       <section id="ambassadors"><Ambassadors /></section>
       <section id="chapters"><Chapters /></section>
       <section id="contact"><Contact /></section>
-      <section id="faq" aria-label="Help and FAQs"><FAQ /></section>
+      <section id="faq" aria-label="Help and FAQs"><FAQ embedded /></section>
     </>
   );
 }

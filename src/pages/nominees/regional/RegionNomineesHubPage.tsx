@@ -141,7 +141,7 @@ export default function RegionNomineesHubPage({ region: regionProp }: { region?:
           {!isLoading && regionNominees.length === 0 && (
             <div className="text-center py-16 rounded-2xl border border-gold/20 bg-charcoal-light/40">
               <Globe2 className="w-12 h-12 mx-auto text-gold/40 mb-4" />
-              <h3 className="font-display text-2xl text-ivory mb-2">{NO_AUTHORISED_RECORDS}{meta.name} yet</h3>
+              <h3 className="font-display text-2xl text-ivory mb-2">{NO_AUTHORISED_RECORDS}</h3>
               <p className="text-ivory/60 max-w-md mx-auto mb-6">
                 Be the first to nominate an education changemaker from {meta.name} for the 2026 NESA-Africa Awards.
               </p>

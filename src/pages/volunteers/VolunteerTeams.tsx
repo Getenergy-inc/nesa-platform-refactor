@@ -1,3 +1,4 @@
+import { VolunteerApplicationNotice } from "@/components/volunteers/VolunteerApplicationNotice";
 import { useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -43,6 +44,7 @@ export default function VolunteerTeams() {
           <ArrowLeft className="h-4 w-4" /> Back to Directory
         </Link>
         <h1 className="font-playfair text-4xl md:text-5xl text-gold font-bold">Volunteer Teams</h1>
+        <VolunteerApplicationNotice />
         <p className="text-white/70 mt-2 max-w-2xl">
           Every team powers a different facet of NESA-Africa — from engineering and design to storytelling, data,
           partnerships, and chapter coordination.

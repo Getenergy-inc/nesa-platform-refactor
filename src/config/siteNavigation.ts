@@ -1,6 +1,7 @@
 // Canonical NESA-Africa 2026 public navigation.
 // Owner-approved labels and destinations; route guards remain authoritative.
 import { AWARD_TIER_PATHS } from "@/config/awardCatalogue2026";
+import { CORRECTIONS_PATH } from "@/config/publicSiteNotices";
 import { TERMINOLOGY } from "@/config/programme";
 import { NOMINATE_CTA } from "./campaignPhase";
 
@@ -52,9 +53,9 @@ export const SITE_NAV: NavItem[] = [
 export const STANDARD_LINKS = {
   accessibility: { label: "Accessibility" },
   privacy: { label: "Privacy", href: "/policies#privacy" },
-  consent: { label: "Consent" },
-  safeguarding: { label: "Safeguarding" },
-  complaints: { label: "Complaints and corrections" },
+  consent: { label: "Consent", href: "/policies#consent" },
+  safeguarding: { label: "Safeguarding", href: "/policies#safeguarding" },
+  complaints: { label: "Complaints and corrections", href: CORRECTIONS_PATH },
   terms: { label: "Terms of use", href: "/policies#terms" },
 } satisfies Record<string, { label: string; href?: string }>;
 

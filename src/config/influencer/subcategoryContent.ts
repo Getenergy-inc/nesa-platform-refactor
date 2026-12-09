@@ -1,3 +1,4 @@
+import { NO_PUBLIC_VOTING } from "@/config/programme";
 // Content for the three dedicated Influencer Education Impact subcategory
 // pages. Aligned with the NESA-Africa 2026 recognition framework:
 //   Review method: NRC impact verification and governance approval.
@@ -468,7 +469,7 @@ export const INFLUENCER_SUBCATEGORIES: Record<
       },
       {
         q: "Is there public voting?",
-        a: "No. The 2026 recognition uses NRRC verification and governance approval.",
+        a: NO_PUBLIC_VOTING,
       },
     ],
     finalCta: {
@@ -676,7 +677,7 @@ export const INFLUENCER_SUBCATEGORIES: Record<
       },
       {
         q: "Is public voting used?",
-        a: "No. The 2026 process uses NRRC verification and governance approval.",
+        a: NO_PUBLIC_VOTING,
       },
     ],
     finalCta: {

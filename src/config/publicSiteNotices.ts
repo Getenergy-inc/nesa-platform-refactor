@@ -1,0 +1,10 @@
+export const EMPTY_DIRECTORY_NOTICE = "This does not mean no nominations or research activity exists.";
+export const NOT_FOUND_NOTICE = "This page could not be found. The link may be outdated or the content may have moved during the website update.";
+export const MAINTENANCE_NOTICE = "This service is temporarily unavailable while verification, security or content updates are completed.";
+export const FORM_ERROR_NOTICE = "Your submission has not been confirmed. Please review the highlighted fields or try again later.";
+export const DONATION_UNAVAILABLE = "Online donations are temporarily unavailable while giving controls are finalised.";
+export const VOLUNTEER_APPLICATION_NOTICE = "Submitting an application does not constitute appointment or onboarding. Selected applicants receive written terms before access or assignments are issued.";
+export const VOLUNTEER_TERMS = "There is no stipend, salary or allowance. Terms are agreed in writing.";
+export const CORRECTIONS_PATH = "/request-a-correction";
+export const CORRECTIONS_TITLE = "Request a correction / withdraw consent / report a concern";
+export const SPONSOR_FIREWALL = "Sponsorship does not secure nominations, shortlist positions, judging access, awards or favourable editorial treatment.";

@@ -1,3 +1,4 @@
+import { NO_PUBLIC_VOTING } from "@/config/programme";
 /**
  * Continue Recognition — Update Impact for NESA-Africa 2026
  * (formerly "Re-Nomination Guidelines")
@@ -30,7 +31,6 @@ import {
   ClipboardCheck,
   Sparkles,
   TrendingUp,
-  Vote,
   Users,
   Link2,
   Video,
@@ -57,16 +57,13 @@ const HERO_CTAS = [
 const PATHWAYS = [
   {
     title: "Blue Garnet Categories",
-    badge: "Voting-Driven",
-    cta: { label: "Vote", href: "/awards/gold-blue-garnet" },
-    icon: Vote,
+    badge: "Recognition",
+    cta: { label: "Explore the Awards", href: "/awards/blue-garnet-categories" },
+    icon: Award,
     accent: "border-blue-500/30 bg-blue-500/5",
     badgeClass: "border-blue-500/30 text-blue-400 bg-blue-500/10",
     points: [
-      "Independent jury review decides finalists",
-      "AGC participation rewards apply",
-      "Competitive recognition route",
-      "Two-stage Blue Garnet scoring",
+      "Independent judging, where applicable.",
     ],
   },
   {
@@ -78,7 +75,7 @@ const PATHWAYS = [
     badgeClass: "border-gold/40 text-gold bg-gold/10",
     points: [
       "Updated evidence strengthens the record",
-      "Category relevance reviewed by NRRC",
+      "Evidence review",
       "Recognition threshold checked",
       "Certificate subcategory applies",
     ],
@@ -182,12 +179,8 @@ const FAQ = [
     a: "Yes. Multiple updates are welcome — they strengthen the profile and improve the chance of meeting recognition thresholds.",
   },
   {
-    q: "How does this affect voting?",
-    a: "Updates do not replace votes. For Blue Garnet categories, voting still decides finalists. Other categories follow the impact-update subcategory.",
-  },
-  {
-    q: "Why do Blue Garnet categories use Vote instead?",
-    a: "Blue Garnet categories are competitive voting categories. Other recognition categories use impact updates and review to support certificate eligibility.",
+    q: "How are recognition decisions made?",
+    a: NO_PUBLIC_VOTING,
   },
   {
     q: "When can certificates be downloaded?",
@@ -276,8 +269,7 @@ export default function ContinueRecognition() {
             </CardHeader>
             <CardContent className="space-y-4 text-ivory/80 text-sm md:text-base leading-relaxed">
               <p>
-                For NESA-Africa, not all categories are <strong className="text-ivory">competitive Blue Garnet categories</strong>.
-                Blue Garnet categories are voting-driven.
+                {NO_PUBLIC_VOTING}
               </p>
               <p>
                 Other recognition categories use the <strong className="text-gold">Update Impact / Continue Recognition</strong>{" "}
@@ -296,7 +288,7 @@ export default function ContinueRecognition() {
         <section className="container mx-auto px-5 py-12 max-w-5xl">
           <div className="text-center mb-8">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
-              Voting vs Recognition Subcategories
+              Nomination and Recognition Process
             </h2>
             <p className="text-ivory/65 text-sm md:text-base max-w-2xl mx-auto">
               Two clear routes — choose the one that matches the nominee&apos;s category.

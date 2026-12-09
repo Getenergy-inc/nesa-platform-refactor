@@ -1,16 +1,17 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { NOT_FOUND_NOTICE } from "@/config/publicSiteNotices";
+import { PUBLIC_ACTIONS_2026 } from "@/config/publicActions2026";
 import { Helmet } from "react-helmet-async";
-import { Home, Search, Award, Users, ArrowRight, MapPin } from "lucide-react";
+import { Home, Search, Users, ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import nesaStamp from "@/assets/nesa-stamp.jpeg";
 
 const suggestedPages = [
   { icon: Home, label: "Home", href: "/", description: "Return to the landing page" },
-  { icon: Award, label: "Nominate", href: "/nominate", description: "Submit a nomination" },
   { icon: Users, label: "Nominees", href: "/nominees", description: "Explore nominees" },
-  { icon: Search, label: "Categories", href: "/categories", description: "Browse award categories" },
+  { icon: Search, label: "Categories", href: "/awards/categories", description: "Browse award categories" },
   { icon: MapPin, label: "Chapters", href: "/chapters", description: "Find your local chapter" },
 ];
 
@@ -51,7 +52,7 @@ const NotFound = () => {
             Page Not Found
           </h2>
           <p className="text-white/70 max-w-md mx-auto">
-            We couldn’t find the page you were looking for.
+            {NOT_FOUND_NOTICE}
           </p>
           <p className="text-white/40 text-xs mt-2">
             <code className="text-gold/70 bg-white/5 px-2 py-0.5 rounded">{location.pathname}</code>
@@ -104,7 +105,7 @@ const NotFound = () => {
               Explore Recognition Categories
             </Button>
           </Link>
-          <Link to="/nominate">
+          <a href={PUBLIC_ACTIONS_2026.nominate.href} target="_blank" rel="noopener noreferrer">
             <Button
               variant="outline"
               className="w-full sm:w-auto border-gold/40 text-gold hover:bg-gold/10 rounded-full px-7 gap-2"
@@ -112,7 +113,7 @@ const NotFound = () => {
               Start a Nomination
               <ArrowRight className="h-4 w-4" />
             </Button>
-          </Link>
+          </a>
         </motion.div>
       </div>
     </>

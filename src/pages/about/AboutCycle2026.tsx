@@ -1,3 +1,5 @@
+import { NOMINATIONS_OPEN_LABEL, NOMINATIONS_CLOSE_LABEL } from "@/config/nominationWindows2026";
+import { PROGRAMME_MEDIA_COPY } from "@/config/programmeSchedule2026";
 import { formatProgrammeEnd, PROGRAMME_END_LABEL, PROGRAMME, NO_PUBLIC_VOTING, TERMINOLOGY } from "@/config/programme";
 // About NESA-Africa 2026 — inaugural public award cycle.
 // Institutional-register refactor: seal-anchored hero (AU/UN),
@@ -106,9 +108,9 @@ export default function AboutCycle2026() {
           { name: "NESA-Africa 2026", path: "/about/nesa-africa-2026" },
         ]}
         faqs={[
-          { question: "When do NESA-Africa 2026 nominations open?", answer: "Public nominations are open 9 November 2026 – 31 March 2027." },
-          { question: "When is the NESA-Africa 2026 Online Recognition Programme?", answer: `The online programme takes place on ${PROGRAMME_END_LABEL} with approximately 20–30 invited live participants and up to nine Africa Education Icons.` },
-          { question: "Is there any public voting in the 2026 cycle?", answer: "No. There is no public voting mechanism at any stage of the 2026 cycle. Recognition is determined exclusively through Nominee Research and Review Corps verification, the EDI Matrix, and — for the Icon Award only — independent judging and Governance ratification." },
+          { question: "When do NESA-Africa 2026 nominations open?", answer: "Public nominations are open " + NOMINATIONS_OPEN_LABEL + " – " + NOMINATIONS_CLOSE_LABEL + "." },
+          { question: "When is the NESA-Africa 2026 Online Recognition Programme?", answer: PROGRAMME_MEDIA_COPY },
+          { question: "Is there any public voting in the 2026 cycle?", answer: NO_PUBLIC_VOTING },
         ]}
       />
 

@@ -1,3 +1,5 @@
+import { VolunteerApplicationNotice } from "@/components/volunteers/VolunteerApplicationNotice";
+import { PUBLICATION_PENDING } from "@/config/programme";
 import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useLocation, Navigate } from "react-router-dom";
@@ -81,6 +83,12 @@ export default function VolunteerVacancyPage() {
             {vacancy.title}
           </h1>
           <p className="mt-3 text-lg text-white/80">{vacancy.role}</p>
+          <VolunteerApplicationNotice />
+          <dl className="grid gap-4 py-3 sm:grid-cols-3">
+            {["Supervisor", "Assessment process", "Data access"].map(label => (
+              <div key={label}><dt className="font-semibold">{label}</dt><dd>{PUBLICATION_PENDING}</dd></div>
+            ))}
+          </dl>
           <div className="mt-6 flex flex-wrap gap-4 text-sm text-white/70">
             <span className="inline-flex items-center gap-2">
               <MapPin className="h-4 w-4 text-gold" /> {vacancy.location}
@@ -235,7 +243,7 @@ export default function VolunteerVacancyPage() {
               </Link>
             </Button>
             <Button asChild variant="ghost" className="text-white/80 hover:text-gold">
-              <Link to="/contact">Contact the team</Link>
+              <Link to="/contact?topic=volunteer">Contact the team</Link>
             </Button>
           </div>
         </section>

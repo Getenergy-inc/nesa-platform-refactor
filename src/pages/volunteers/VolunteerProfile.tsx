@@ -1,9 +1,11 @@
+import { NO_AUTHORISED_RECORDS } from "@/config/programme";
+import { VolunteerApplicationNotice } from "@/components/volunteers/VolunteerApplicationNotice";
 import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowLeft, MapPin, Trophy, Calendar, Globe, BadgeCheck, Award, Sparkles,
-  Linkedin, Twitter, Instagram, Facebook, Youtube, Github, Mail, Link2, Crown,
+  Linkedin, Twitter, Instagram, Facebook, Youtube, Github, Link2, Crown,
   Users, Target, Share2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,13 +25,12 @@ const fadeUp = {
 const SOCIAL_ICONS = {
   linkedin: Linkedin, twitter: Twitter, instagram: Instagram,
   facebook: Facebook, youtube: Youtube, github: Github,
-  website: Link2, email: Mail,
+  website: Link2,
 } as const;
 
 function normalizeSocialUrl(key: string, value: string): string | null {
   const trimmed = value.trim();
   if (!trimmed) return null;
-  if (key === "email") return trimmed.includes("@") ? `mailto:${trimmed}` : null;
   if (/^https?:\/\/(www\.)?(twitter|x|linkedin|instagram|facebook|youtube|github|tiktok)\.com\/?$/i.test(trimmed)) return null;
   if (trimmed.startsWith("http")) return trimmed;
   const map: Record<string, string> = {
@@ -57,6 +58,8 @@ export default function VolunteerProfile() {
       <div className="min-h-screen bg-charcoal pb-20 pt-20">
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-playfair text-3xl text-gold mb-3">Volunteer not found</h1>
+          <p>{NO_AUTHORISED_RECORDS}</p>
+          <VolunteerApplicationNotice />
           <Button asChild variant="outline" className="border-gold/40 text-gold">
             <Link to="/volunteers"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Directory</Link>
           </Button>
@@ -67,7 +70,7 @@ export default function VolunteerProfile() {
 
   const v = volunteer;
   const tier = tierFor(v.contributionScore);
-  const socials = Object.entries(v.socialLinks).filter(([, val]) => val);
+  const socials = Object.entries(v.socialLinks).filter(([key, value]) => key !== "email" && value);
 
   return (
     <div className="min-h-screen bg-charcoal pb-24">
@@ -76,6 +79,7 @@ export default function VolunteerProfile() {
         <meta name="description" content={v.bio ?? `${v.fullName} is a NESA-Africa volunteer contributing to ${v.teamSlug ? TEAM_LABELS[v.teamSlug] : "the movement"}.`} />
       </Helmet>
 
+      <div className="container mx-auto max-w-4xl px-4"><VolunteerApplicationNotice /></div>
       {/* HERO */}
       <section className="relative border-b border-gold/20 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-black via-charcoal to-black" />

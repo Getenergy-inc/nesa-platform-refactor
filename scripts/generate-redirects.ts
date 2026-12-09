@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { AFRICA_REGIONS } from "../src/config/regions/africaRegions.ts";
 import { AWARD_TIER_PATHS } from "../src/config/awardCatalogue2026.ts";
+import { CORRECTIONS_PATH } from "../src/config/publicSiteNotices.ts";
 
 const APP_TSX = resolve("src/App.tsx");
 const OUT = resolve("public/_redirects");
@@ -22,7 +23,7 @@ const OUT = resolve("public/_redirects");
 // ----------------------------------------------------------------------------
 const source = readFileSync(APP_TSX, "utf8");
 const routeRe = /<Route\s+path=["']([^"']+)["']/g;
-const rawPaths = new Set<string>();
+const rawPaths = new Set<string>([CORRECTIONS_PATH]);
 for (const m of source.matchAll(routeRe)) {
   rawPaths.add(m[1]);
 }
@@ -53,6 +54,10 @@ const spaPaths = Array.from(rawPaths)
 //    wild but are NOT defined as Routes in App.tsx). Each must redirect
 //    BEFORE the 200/SPA block so the canonical URL wins in the address bar.
 // ----------------------------------------------------------------------------
+const retiredCommercePaths = [
+  "/merch", "/merchandise", "/buy-merchandise", "/shop", "/shop/*",
+  "/store", "/shop-now", "/cart", "/checkout", "/orders/:id", "/bulk-orders",
+];
 const legacy301: Array<[string, string]> = [
   // Sponsorship / partnerships
   ["/sponsorship", "/sponsor"],
@@ -65,18 +70,17 @@ const legacy301: Array<[string, string]> = [
   ["/engage/volunteer", "/volunteer"],
   ["/engage/volunteers", "/volunteers"],
   ["/engage/community-chapter", "/chapters"],
-  ["/engage/store", "/shop"],
+  ["/engage/store", "/impact"],
   ["/engage/contact-partnerships", "/partners"],
   ["/endorsement", "/endorse-nesa"],
   // Support aliases
-  ["/faqs", "/faq"],
-  ["/support/faqs", "/faq"],
+  ["/faq", "/faqs"],
+  ["/support/faqs", "/faqs"],
   ["/support/contact", "/contact"],
   ["/support/help-desk", "/contact"],
   ["/support/technical-support", "/contact"],
   ["/support/nomination-support", "/contact"],
   ["/support/sponsorship-support", "/contact"],
-  ["/support", "/faq"],
   // About aliases
   ["/about/people", "/about"],
   ["/about/team", "/about"],
@@ -110,7 +114,7 @@ const legacy301: Array<[string, string]> = [
   ["/media/interviews-features", "/media"],
   ["/media/accreditation", "/media"],
   // Store
-  ["/buy-merchandise", "/shop"],
+  ...retiredCommercePaths.map((path): [string, string] => [path, "/impact"]),
   // Auth aliases not already in App.tsx
   ["/sign-in", "/login"],
   ["/sign-up", "/register"],
@@ -140,7 +144,6 @@ const legacy301: Array<[string, string]> = [
   ["/about/how-recognition-works", "/how-it-works"],
   ["/dashboard/wallet", "/"],
   ["/rebuild", "/support-a-special-needs-school"],
-  ["/donate", "/support-a-special-needs-school"],
   ["/eduaid", "/support-a-special-needs-school"],
   ["/special-needs-education-support", "/support-a-special-needs-school"],
   // Misc
@@ -178,7 +181,8 @@ const FORCE_LIVE_ROUTE_REDIRECTS = new Set([
   "/dashboard/votes",
   "/dashboard/wallet",
   "/rebuild",
-  "/donate",
+  "/faq",
+  ...retiredCommercePaths,
   "/eduaid",
   "/special-needs-education-support",
 ]);
@@ -199,7 +203,7 @@ const legacyBlock = legacy301
 const unpublished2027Paths = new Set(["/about/nesa-africa-2027", "/about/2027"]);
 const unpublishedBlock = [...unpublished2027Paths].map((path) => rule(path, "/about", 302)).join("\n");
 
-const publicSpaPaths = spaPaths.filter((path) => !FORCE_LIVE_ROUTE_REDIRECTS.has(path) && !unpublished2027Paths.has(path) && !awardAliasSources.has(path));
+const publicSpaPaths = spaPaths.filter((path) => !path.startsWith("/shop/") && !FORCE_LIVE_ROUTE_REDIRECTS.has(path) && !unpublished2027Paths.has(path) && !awardAliasSources.has(path));
 const spaBlock = publicSpaPaths.map((p) => rule(p, "/index.html", 200)).join("\n");
 
 const tail = `

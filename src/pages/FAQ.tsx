@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { FULL_FAQ_GROUPS } from "@/config/pageFAQs";
+import { SITE_ORIGIN } from "@/config/siteOrigin";
 
 export default function FAQPage({ embedded = false }: { embedded?: boolean }) {
   // Build FAQ JSON-LD for rich snippets
@@ -38,9 +39,9 @@ export default function FAQPage({ embedded = false }: { embedded?: boolean }) {
         <title>FAQ & Participation Guide | NESA-Africa 2026</title>
         <meta
           name="description"
-          content="Approved answers about free nomination, review, NRRC research, independent Icon judging, sponsorship independence and the online programme."
+          content="Approved answers about free nomination, review, Nominee Research Corps research, independent Icon judging, sponsorship independence and the online programme."
         />
-        <link rel="canonical" href="/faq" />
+        <link rel="canonical" href={`${SITE_ORIGIN}/faqs`} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>}
 
@@ -63,7 +64,7 @@ export default function FAQPage({ embedded = false }: { embedded?: boolean }) {
                 NESA-Africa 2026 — Frequently Asked Questions
               </h1>
               <p className="text-white/70 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-                Approved answers about nomination, recognition, NRRC research, independent judging and the Online Recognition Programme.
+                Approved answers about nomination, recognition, Nominee Research Corps research, independent judging and the Online Recognition Programme.
               </p>
             </motion.div>
 

@@ -1,3 +1,4 @@
+import { EMPTY_DIRECTORY_NOTICE } from "@/config/publicSiteNotices";
 import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { AWARD_DIRECTORY } from "@/config/awardDirectory2026";
@@ -84,7 +85,7 @@ function NomineeProfiles({ scope = {}, records = PUBLISHED_NOMINEES }: { scope?:
             </li>
           ))}
         </ul>
-      ) : <p role="status" className="mt-6 rounded-xl border border-gold/20 p-4 text-ivory/80">{NO_AUTHORISED_RECORDS}</p>}
+      ) : <p role="status" className="mt-6 rounded-xl border border-gold/20 p-4 text-ivory/80">{NO_AUTHORISED_RECORDS} {EMPTY_DIRECTORY_NOTICE}</p>}
     </section>
   );
 }
@@ -142,7 +143,7 @@ export function PublicNomineeProfile() {
             <ul className="mt-2 space-y-2">
               {record.evidence.map(({ label, url }) => <li key={url}><a className="text-gold underline" href={url} rel="noopener noreferrer">{label}</a></li>)}
             </ul>
-          ) : <p className="mt-2 text-ivory/80">{NO_AUTHORISED_RECORDS}</p>}
+          ) : <p className="mt-2 text-ivory/80">{NO_AUTHORISED_RECORDS} {EMPTY_DIRECTORY_NOTICE}</p>}
         </>
       )}
       <p className="mt-8 text-ivory/80">{PROFILE_REVIEW_NOTICE}</p>

@@ -1,3 +1,4 @@
+import { VolunteerApplicationNotice } from "@/components/volunteers/VolunteerApplicationNotice";
 /**
  * Volunteer Command Center — internal operations hub for NESA-Africa 2026.
  *
@@ -103,7 +104,7 @@ const SMAT_OBJECTIVES = [
     n: 4,
     title: "B2B Relationship & Sponsorship Pipeline",
     metric:
-      "250 verified corporate CSR executives, multinational foundations, and international development agencies for Platinum Certifications and Gala ticket sales.",
+      "Partnership enquiries and programme support.",
     execution:
       "Team Gamma — LinkedIn and email only; weekly case studies on NESA transparent funding metrics.",
   },
@@ -211,7 +212,7 @@ function SignInGate() {
           Sign in with your volunteer account to continue.
         </p>
         <Button asChild className="bg-gold text-charcoal hover:bg-gold/90">
-          <Link to="/auth/login?redirect=/volunteers/command-center">Sign in to continue</Link>
+          <Link to="/login?next=%2Fvolunteers%2Fcommand-center">Sign in to continue</Link>
         </Button>
       </div>
     </div>
@@ -238,6 +239,7 @@ export default function CommandCenter() {
       />
       <div className="min-h-screen bg-charcoal pt-14 sm:pt-16">
         <NESAHeader />
+        <div className="container mx-auto max-w-4xl px-4"><VolunteerApplicationNotice /></div>
 
         {!user ? (
           <SignInGate />

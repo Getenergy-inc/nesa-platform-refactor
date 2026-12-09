@@ -15,7 +15,7 @@ export const TEAM_LABELS: Record<TeamSlug, string> = {
   media: "Media & Content",
   data: "Data & Research",
   content: "Editorial & Writing",
-  gala: "Gala & Events",
+  gala: "Online Programme and Media",
   ambassadors: "Ambassadors",
   chapters: "Chapter Coordinators",
   partnerships: "Partnerships",

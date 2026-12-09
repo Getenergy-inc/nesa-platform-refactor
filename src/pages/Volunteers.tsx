@@ -1,3 +1,4 @@
+import { VolunteerApplicationNotice } from "@/components/volunteers/VolunteerApplicationNotice";
 import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
@@ -16,7 +17,6 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useVolunteers } from "@/hooks/useVolunteers";
-import { useGlobalTeamStats, formatStat } from "@/hooks/useGlobalTeamStats";
 import { TEAM_LABELS, type TeamSlug, tierFor, TIER_LABEL } from "@/lib/volunteersData";
 
 const fadeUp = {
@@ -28,29 +28,14 @@ const fadeUp = {
 
 const ROLE_LABELS: Record<string, string> = {
   volunteer: "Volunteer",
-  judge: "Judge",
-  nrc: "NRRC Member",
   leadership: "Team Leadership",
   other: "Other",
 };
 
 const LEADERSHIP_TEAMS = new Set(["chapters", "ambassadors", "partnerships"]);
 
-function CounterCard({ label, value, icon: Icon }: { label: string; value: number | string; icon: typeof Users }) {
-  return (
-    <motion.div {...fadeUp}>
-      <Card className="border-gold/20 bg-gradient-to-br from-charcoal to-black p-5 text-center hover:border-gold/50 transition">
-        <Icon className="h-6 w-6 text-gold mx-auto mb-2" />
-        <div className="font-playfair text-3xl text-gold font-bold">{value}</div>
-        <div className="text-xs text-white/60 mt-1 uppercase tracking-wider">{label}</div>
-      </Card>
-    </motion.div>
-  );
-}
-
 export default function Volunteers() {
   const { volunteers, loading } = useVolunteers();
-  const team_stats = useGlobalTeamStats();
   const [q, setQ] = useState("");
   const [country, setCountry] = useState<string>("all");
   const [region, setRegion] = useState<string>("all");
@@ -58,11 +43,6 @@ export default function Volunteers() {
   const [team, setTeam] = useState<string>("all");
   const [status, setStatus] = useState<"all" | "public" | "alumni">("all");
 
-  // Unified people list: volunteers (DB + published roster) merged with the
-  // public judge roster from useGlobalTeamStats. Roles coexist: rows sharing a
-  // `person_id` are the same human, so one card carries every role they hold.
-  // NRC members are counted and badged (via person_id) but never listed by
-  // name — `nrc_members` exposes no public name column.
   type Person = {
     key: string;
     name: string;
@@ -80,15 +60,11 @@ export default function Volunteers() {
   };
 
   const people = useMemo<Person[]>(() => {
-    const byName = new Map<string, Person>();
-    const byPerson = new Map<string, Person>();
     const out: Person[] = [];
-    const nrcIds = new Set(team_stats.nrcPersonIds);
 
     for (const v of volunteers) {
       const roleKey = v.teamSlug && LEADERSHIP_TEAMS.has(v.teamSlug) ? "leadership" : "volunteer";
       const roleKeys = [roleKey];
-      if (v.personId && nrcIds.has(v.personId)) roleKeys.push("nrc");
       const person: Person = {
         key: `v-${v.id}`,
         name: v.fullName,
@@ -105,44 +81,10 @@ export default function Volunteers() {
         searchText: `${v.fullName} ${v.role ?? ""} ${v.country ?? ""} ${v.headline ?? ""}`.toLowerCase(),
       };
       out.push(person);
-      byName.set(v.fullName.trim().toLowerCase(), person);
-      if (v.personId) byPerson.set(v.personId, person);
-    }
-
-    for (const j of team_stats.judgeList) {
-      // Real cross-role link first; normalised name only covers the static
-      // roster entries, which carry no person_id.
-      const existing =
-        (j.personId ? byPerson.get(j.personId) : undefined) ??
-        byName.get(j.name.trim().toLowerCase());
-      if (existing) {
-        if (!existing.roleKeys.includes("judge")) existing.roleKeys.push("judge");
-        existing.searchText += ` judge ${j.title ?? ""}`.toLowerCase();
-        continue;
-      }
-      const roleKeys = ["judge"];
-      if (j.personId && nrcIds.has(j.personId)) roleKeys.push("nrc");
-      const person: Person = {
-        key: `j-${j.id}`,
-        name: j.name,
-        photoUrl: j.photoUrl,
-        roleKeys,
-        roleLabel: j.title || "Judge",
-        country: j.country,
-        regionName: j.region,
-        href: j.slug ? `/judges/directory/${j.slug}` : undefined,
-        score: null,
-        verified: true,
-        visibility: "public",
-        searchText: `${j.name} ${j.title ?? ""} ${j.country ?? ""}`.toLowerCase(),
-      };
-      out.push(person);
-      byName.set(j.name.trim().toLowerCase(), person);
-      if (j.personId) byPerson.set(j.personId, person);
     }
 
     return out;
-  }, [volunteers, team_stats.judgeList, team_stats.nrcPersonIds]);
+  }, [volunteers]);
 
 
   const countries = useMemo(
@@ -166,12 +108,6 @@ export default function Volunteers() {
       return true;
     });
   }, [people, q, country, region, role, team, status]);
-
-  const stats = useMemo(() => ({
-    tasks: volunteers.reduce((s, v) => s + v.tasksCompleted, 0),
-    referrals: volunteers.reduce((s, v) => s + v.referralCount, 0),
-    hours: volunteers.length * 12,
-  }), [volunteers]);
 
   const featured = useMemo(
     () => volunteers.filter((v) => v.isFeatured || v.contributionScore > 800).slice(0, 6),
@@ -198,9 +134,7 @@ export default function Volunteers() {
             <h1 className="font-playfair text-4xl md:text-6xl text-gold font-bold mb-5 leading-tight">
               Global Volunteer Team
             </h1>
-            <p className="font-playfair text-2xl md:text-3xl text-ivory mb-4">
-              {formatStat(team_stats.people)} People
-            </p>
+            <VolunteerApplicationNotice />
             <p className="text-base md:text-lg text-white/80 max-w-3xl mx-auto leading-relaxed">
               Celebrating the contributors building Africa's education movement through technology,
               storytelling, data, media, partnerships, design, and community action.
@@ -218,25 +152,6 @@ export default function Volunteers() {
             </div>
           </motion.div>
         </div>
-      </section>
-
-      {/* STATS */}
-      <section className="container mx-auto px-4 -mt-10 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
-          <CounterCard label="Volunteers" value={formatStat(team_stats.volunteers)} icon={Users} />
-          <CounterCard label="Judges" value={formatStat(team_stats.judges)} icon={ShieldCheck} />
-          <CounterCard label="NRRC Members" value={formatStat(team_stats.nrcMembers)} icon={BadgeCheck} />
-          <CounterCard label="Countries" value={formatStat(team_stats.countries)} icon={Globe2} />
-          <CounterCard label="Active Chapters" value={formatStat(team_stats.activeChapters)} icon={MapPin} />
-          <CounterCard label="Tasks Done" value={stats.tasks} icon={Sparkles} />
-        </div>
-        <p className="mt-3 text-center text-[11px] text-white/40">
-          Live counts from the verified volunteer, judge, NRRC and chapter records. Volunteer, judge
-          and NRRC roles can coexist under one person record, so someone holding several roles is
-          counted once and shown on a single card carrying all of their role badges. NRRC members are
-          counted and badged, but not listed individually by name.
-        </p>
-
       </section>
 
       {/* FEATURED */}

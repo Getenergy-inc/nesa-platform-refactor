@@ -423,71 +423,10 @@ Deno.serve(async (req) => {
     }
 
     // ============================================================
-    // ROUTE: POST /shop/orders - Create order
-    // ============================================================
+    // Existing orders can still be reconciled and refunded.
     if (action === "orders" && req.method === "POST" && !subAction) {
-      const body = await req.json();
-      const { email, full_name, phone, impact_destination, referral_code, items } = body;
-
-      if (!email || !full_name || !items?.length) {
-        return errorResponse("Email, name, and items required");
-      }
-
-      const userId = await requireAuth();
-
-      // Calculate totals
-      const productIds = items.map((i: any) => i.product_id);
-      const { data: products } = await supabase
-        .from("products")
-        .select("id, price_usd")
-        .in("id", productIds);
-
-      let subtotal = 0;
-      const orderItems = items.map((item: any) => {
-        const product = products?.find((p: any) => p.id === item.product_id);
-        const price = product?.price_usd || 0;
-        subtotal += price * item.quantity;
-        return {
-          product_id: item.product_id,
-          product_name: item.product_name,
-          product_image_url: item.product_image_url,
-          quantity: item.quantity,
-          unit_price_usd: price,
-        };
-      });
-
-      // Create order
-      const { data: order, error: orderError } = await adminSupabase
-        .from("orders")
-        .insert({
-          user_id: userId,
-          email,
-          full_name,
-          phone,
-          subtotal_usd: subtotal,
-          shipping_usd: 0,
-          total_usd: subtotal,
-          impact_destination: impact_destination || "EDUAID_AFRICA",
-          referral_code,
-          status: "PENDING",
-        })
-        .select()
-        .single();
-
-      if (orderError) throw orderError;
-
-      // Create order items
-      const itemsWithOrderId = orderItems.map((item: any) => ({
-        ...item,
-        order_id: order.id,
-      }));
-
-      await adminSupabase.from("order_items").insert(itemsWithOrderId);
-
-      return respond(order);
+      return errorResponse("Merchandise ordering is temporarily unavailable.", 503);
     }
-
-    // ============================================================
     // ROUTE: POST /shop/webhooks/:provider - Payment webhooks
     // ============================================================
     if (action === "webhooks" && req.method === "POST") {
