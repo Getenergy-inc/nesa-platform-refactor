@@ -1,0 +1,69 @@
+diff --git a/src/components/judge/JudgeArenaGuard.tsx b/src/components/judge/JudgeArenaGuard.tsx
+--- a/src/components/judge/JudgeArenaGuard.tsx
++++ b/src/components/judge/JudgeArenaGuard.tsx
+@@ -8,6 +8,6 @@
+   children: ReactNode;
+ }
+ 
+-type JudgeStatus = "loading" | "not_logged_in" | "not_judge" | "otp_required" | "pending_approval" | "approved";
++type JudgeStatus = "loading" | "not_logged_in" | "not_judge" | "otp_required" | "pending_approval" | "lookup_error" | "approved";
+ 
+ /**
+@@ -65,18 +65,28 @@
+-          const { data: application } = await supabase
++          const { data: application, error } = await supabase
+             .from("judge_applications")
+             .select("status")
+             .eq("email", user.email?.toLowerCase())
+             .maybeSingle();
++
++          if (error) {
++            console.error("Error checking judge application:", error);
++            setStatus("lookup_error");
++            return;
++          }
++
++          if (!application) {
++            setStatus("pending_approval");
++            return;
++          }
+ 
+           // If application exists and is not fully approved/onboarded
+-          if (application) {
+-            const approvedStatuses = ["approved", "account_created", "onboarded"];
+-            if (!approvedStatuses.includes(application.status)) {
+-              setStatus("pending_approval");
+-              return;
+-            }
++          const approvedStatuses = ["approved", "account_created", "onboarded"];
++          if (!approvedStatuses.includes(application.status)) {
++            setStatus("pending_approval");
++            return;
+           }
+         } catch (error) {
+           console.error("Error checking judge application:", error);
+-          // If we can't verify, allow access (they have the role)
++          setStatus("lookup_error");
++          return;
+         }
+@@ -126,7 +126,20 @@
+   if (status === "pending_approval") {
+     return <Navigate to="/judge-status" replace />;
+   }
+ 
++  if (status === "lookup_error") {
++    return (
++      <div className="min-h-screen bg-charcoal flex items-center justify-center">
++        <div role="alert" className="text-center text-white">
++          <p className="mb-4 text-white/70">We couldn't verify your judge access. Please try again.</p>
++          <button type="button" onClick={() => window.location.reload()}>
++            Retry
++          </button>
++        </div>
++      </div>
++    );
++  }
++
+   // Approved - render children
+   return <>{children}</>;
+ }
