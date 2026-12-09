@@ -1,0 +1,64 @@
+
+> vite_react_shadcn_ts@0.0.0 guard:phase0
+> node scripts/check-phase0-publishing-guard.mjs
+
+Phase 0 guard BLOCKED protected governance/judges page changes:
+  - src/components/nrc/NRCDashboardLayout.tsx
+  - src/components/nrc/NRCLayout.tsx
+  - src/components/nrc/PublicNRCDirectorySection.tsx
+  - src/components/nrc/arena/NRCArenaLayout.tsx
+  - src/components/nrc/arena/NRCArenaPage.tsx
+  - src/components/nrc/arena/NRCOnboardingGate.tsx
+  - src/components/nrc/arena/NRCProtectedRoute.tsx
+  - src/pages/GovernancePage.tsx
+  - src/pages/judges-arena/ArenaDashboard.tsx
+  - src/pages/judges-arena/ArenaDiscussion.tsx
+  - src/pages/judges-arena/ArenaReview.tsx
+  - src/pages/judges/JudgesArenaLanding.tsx
+  - src/pages/judges/JudgesDirectory.tsx
+  - src/pages/judges/NomineePipeline.tsx
+  - src/pages/judges/PathwayWorkspace.tsx
+  - src/pages/nrc/NRCApplications.tsx
+  - src/pages/nrc/NRCApply.tsx
+  - src/pages/nrc/NRCMembers.tsx
+  - src/pages/nrc/NRCMyQueue.tsx
+  - src/pages/nrc/NRCPortal.tsx
+  - src/pages/nrc/NRCProfileRevisions.tsx
+  - src/pages/nrc/NRCScoringDashboard.tsx
+  - src/pages/nrc/NRCSettings.tsx
+  - src/pages/nrc/PublicNRCMemberProfile.tsx
+  - src/pages/nrc/arena/NRCArenaIndex.tsx
+  - src/pages/nrc/arena/NRCAuditLog.tsx
+  - src/pages/nrc/arena/NRCAutomation.tsx
+  - src/pages/nrc/arena/NRCCaseDetail.tsx
+  - src/pages/nrc/arena/NRCCases.tsx
+  - src/pages/nrc/arena/NRCDashboard.tsx
+  - src/pages/nrc/arena/NRCDirectory.tsx
+  - src/pages/nrc/arena/NRCDuplicates.tsx
+  - src/pages/nrc/arena/NRCEndorsements.tsx
+  - src/pages/nrc/arena/NRCHandoverGovernance.tsx
+  - src/pages/nrc/arena/NRCOnboarding.tsx
+  - src/pages/nrc/arena/NRCProfile.tsx
+  - src/pages/nrc/arena/NRCRedeem.tsx
+  - src/pages/nrc/arena/NRCReportsPage.tsx
+  - src/pages/nrc/arena/NRCSignIn.tsx
+  - src/pages/nrc/arena/NRCTeamDetail.tsx
+  - src/pages/nrc/arena/NRCTeams.tsx
+  - src/pages/nrc/dashboard/EDIAnalyticsDashboard.tsx
+  - src/pages/nrc/dashboard/NRCDashboardHome.tsx
+  - src/pages/nrc/dashboard/NRCFlaggedCases.tsx
+  - src/pages/nrc/dashboard/NRCIntakeQueue.tsx
+  - src/pages/nrc/dashboard/NRCIntakeReview.tsx
+  - src/pages/nrc/dashboard/NRCMergeTool.tsx
+  - src/pages/nrc/dashboard/NRCMyReviews.tsx
+  - src/pages/nrc/dashboard/NRCNomineeReview.tsx
+  - src/pages/nrc/dashboard/NRCNomineeTable.tsx
+  - src/pages/nrc/dashboard/NRCReports.tsx
+  * Approval status must be exactly "APPROVED"; the current security hold remains in force.
+  * A reviewed evidence-pack version is required.
+  * The cleared recovery revision must be a full 40- or 64-character Git commit hash.
+  * The independent security reviewer must be named.
+  * Reviewer independence must be explicitly confirmed.
+  * The independent security sign-off evidence reference is required.
+  * Security sign-off needs an ISO UTC timestamp ending in Z.
+Record valid independent security sign-off and exact written Phase 0 approval in docs/phase0/phase0-approval.json before retrying.
