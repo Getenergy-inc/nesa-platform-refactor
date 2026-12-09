@@ -102,7 +102,7 @@ export default function Login() {
         <title>Sign in to your authorised workspace | NESA-Africa</title>
         <meta name="description" content="Use only your assigned account." />
       </Helmet>
-      <div className="min-h-screen bg-charcoal flex flex-col items-center justify-center px-4 py-12">
+      <main className="min-h-screen bg-charcoal flex flex-col items-center justify-center px-4 py-12">
         {/* Logo */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -110,7 +110,7 @@ export default function Login() {
           className="mb-6"
         >
           <Link to="/" className="flex items-center gap-3">
-            <img src={nesaStamp} alt="NESA Africa" className="h-14 w-14 rounded-full object-contain" />
+            <img src={nesaStamp} alt="" className="h-14 w-14 rounded-full object-contain" />
             <span className="font-display text-xl font-bold text-white">NESA Africa</span>
           </Link>
         </motion.div>
@@ -190,7 +190,7 @@ export default function Login() {
             </CardFooter>
           </Card>
         </motion.div>
-      </div>
+      </main>
     </>
   );
 }

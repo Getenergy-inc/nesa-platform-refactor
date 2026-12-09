@@ -24,16 +24,10 @@ const labels: Record<string, string> = {
 };
 
 /** Layout defaults. Route-specific Helmet blocks can provide approved page copy. */
-export function PublicRouteMetadata({ layout = false }: { layout?: boolean }) {
+export function PublicRouteMetadata() {
   const { pathname } = useLocation();
   const path = pathname.replace(/\/$/, "") || "/";
-  if (aliases.has(path) || isPrivateOrUtilityPath(path)) {
-    return <Helmet><meta name="robots" content="noindex,follow" /></Helmet>;
-  }
-
-  if (!publicPaths.has(path)) {
-    return layout ? <Helmet><meta name="robots" content="noindex,follow" /></Helmet> : null;
-  }
+  const isNoIndex = aliases.has(path) || isPrivateOrUtilityPath(path) || !publicPaths.has(path);
   const label = labels[path] ?? path.split("/").filter(Boolean)
     .map(part => part.replace(/-/g, " ").replace(/^\w/, letter => letter.toUpperCase()))
     .join(" · ");
@@ -57,6 +51,7 @@ export function PublicRouteMetadata({ layout = false }: { layout?: boolean }) {
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
+      {isNoIndex && <meta name="robots" content="noindex,follow" />}
     </Helmet>
   );
 }

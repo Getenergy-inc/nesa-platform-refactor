@@ -1,4 +1,8 @@
-import { NOMINATIONS_OPEN_LABEL, NOMINATIONS_CLOSE_LABEL } from "@/config/nominationWindows2026";
+import {
+  NOMINATIONS_OPEN_LABEL,
+  NOMINATIONS_CLOSE_LABEL,
+  NOMINATION_WINDOW_LABEL,
+} from "@/config/nominationWindows2026";
 import { PROGRAMME_MEDIA_COPY } from "@/config/programmeSchedule2026";
 import { formatProgrammeEnd, PROGRAMME_END_LABEL, PROGRAMME, NO_PUBLIC_VOTING, TERMINOLOGY } from "@/config/programme";
 // About NESA-Africa 2026 — inaugural public award cycle.
@@ -42,7 +46,7 @@ const PHASES_2026: TimelinePhase[] = [
   },
   {
     phaseName: "Nominations Open",
-    window: "9 Nov 2026 – 31 Mar 2027",
+    window: NOMINATION_WINDOW_LABEL,
     status: "upcoming",
     spotlight: true,
     events: [
@@ -52,7 +56,7 @@ const PHASES_2026: TimelinePhase[] = [
   },
   {
     phaseName: "NRRC Verification",
-    window: "9 Nov 2026 – 31 Mar 2027",
+    window: NOMINATION_WINDOW_LABEL,
     status: "upcoming",
     events: [
       { date: "By 10 Sep", title: "Icon NRRC verification complete" },

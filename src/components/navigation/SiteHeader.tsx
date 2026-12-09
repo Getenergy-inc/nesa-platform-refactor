@@ -49,7 +49,8 @@ function isActive(pathname: string, href: string) {
 
 function BrandBlock() {
   return (
-    <Link to="/" className="flex items-center shrink-0 group" aria-label="NESA-Africa home">
+    <Link to="/" className="flex items-center shrink-0 group">
+      <span className="sr-only">NESA-Africa</span>
       <NESALogo variant="header" size="md" showTagline />
     </Link>
   );
@@ -243,9 +244,13 @@ function DesktopNav() {
           if (!hasPanel) {
             const active = isActive(location.pathname, item.href);
             return (
-              <Link key={item.href} to={item.href} data-preserve-nomination-route={item.href === "/nominate" ? "true" : undefined} className={triggerCls(active)} aria-current={active ? "page" : undefined}>
-                {t(`navigation.labels.${item.label}`, item.label)}
-              </Link>
+              <MenubarMenu key={item.href} value={item.href}>
+                <MenubarTrigger asChild className={triggerCls(active)}>
+                  <Link to={item.href} data-preserve-nomination-route={item.href === "/nominate" ? "true" : undefined} aria-current={active ? "page" : undefined}>
+                    {t(`navigation.labels.${item.label}`, item.label)}
+                  </Link>
+                </MenubarTrigger>
+              </MenubarMenu>
             );
           }
           return (

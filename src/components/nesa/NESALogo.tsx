@@ -55,7 +55,7 @@ export const NESALogo = forwardRef<HTMLDivElement, NESALogoProps>(
           <div className="relative flex items-center justify-center h-full aspect-square">
             <img
               src={nesaStamp}
-              alt="NESA Africa"
+              alt=""
               className="h-full w-full object-contain rounded-full ring-1 ring-gold/40"
             />
           </div>

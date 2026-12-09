@@ -3,6 +3,7 @@
  * Every public surface imports these values; no earlier September/October/
  * November windows remain valid.
  */
+// TODO(CVO): Confirm the nomination-window dates; do not change them without approval.
 export const NOMINATIONS_OPEN_ISO = "2026-11-09";
 export const NOMINATIONS_CLOSE_ISO = "2027-03-31";
 export const NOMINATIONS_OPEN_LABEL = "9 November 2026";

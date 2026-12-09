@@ -159,11 +159,14 @@ export function IconNomineeDirectory() {
   if ((sub && !field && !pathway) || (cls && (!field || !pathway))) return <Navigate to={ICON_NOMINEE_PATH} replace />;
 
   const path = [ICON_NOMINEE_PATH, sub, cls].filter(Boolean).join("/");
-  const title = pathway ? field ? field.name + " · " + pathway.name : pathway.name : field?.name ?? "Africa Education Icon";
+  const title = pathway ? field ? field.name + " · " + pathway.name : pathway.name : field?.name ?? "Africa Education Icon Nominees";
+  const description = field || pathway
+    ? "The programme’s highest recognition tier honours exceptional, sustained and verifiable contribution to African education."
+    : "Explore the Africa Education Icon nomination directory and its participation pathways.";
   return (
     <div className={pageClass}>
       <Link to={field || pathway ? ICON_NOMINEE_PATH : DIRECTORY_PATH} className="mb-5 inline-block text-gold underline">{field || pathway ? "Africa Education Icon" : NOMINEE_DIRECTORY_TITLE}</Link>
-      <NomineeHeader title={title} description="The programme’s highest recognition tier honours exceptional, sustained and verifiable contribution to African education." path={path} />
+      <NomineeHeader title={title} description={description} path={path} />
       {field && <div className="mt-5"><h2 className="font-display text-2xl">Field purpose and evidence</h2><p className="mt-2">{field.purpose}</p><p className="mt-2">{field.field?.evidenceSummary ?? PUBLICATION_PENDING}</p></div>}
       {pathway && <div className="mt-5"><h2 className="font-display text-2xl">Who is eligible</h2><p className="mt-2">{pathway.eligibility}</p></div>}
       {!field && <ul className="mt-5 flex flex-wrap gap-5">{ICON_FIELDS.map((entry) => <li key={entry.slug}><Link className="text-gold underline" to={ICON_NOMINEE_PATH + "/" + entry.routeSlug}>{entry.name}</Link></li>)}</ul>}

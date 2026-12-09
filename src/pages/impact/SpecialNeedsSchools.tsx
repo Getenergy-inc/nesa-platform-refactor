@@ -412,7 +412,7 @@ export default function SpecialNeedsSchools() {
   const title = "Support a Special-Needs School Across Africa | EduAid-Africa";
   const description = SCHOOL_SUPPORT_PUBLIC
     ? SNS_DESCRIPTION
-    : PUBLICATION_PENDING;
+    : "Special-needs school support is pending verification and publication approval.";
   const jsonLd = {
     "@context": "https://schema.org", "@type": "NGO", name: "EduAid-Africa", url: "https://eduaid.africa",
     parentOrganization: { "@type": "Organization", name: "Santos Creations Educational Foundation", url: "https://santoscreations.org" },

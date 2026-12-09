@@ -284,9 +284,9 @@ function DirectoryCard({
           {form.judged ? "Icon Judging" : "NRRC Research and Review"}
         </Badge>
       </div>
-      <h4 className="font-playfair text-base leading-snug text-foreground group-hover:text-gold">
+      <h3 className="font-playfair text-base leading-snug text-foreground group-hover:text-gold">
         {title}
-      </h4>
+      </h3>
       <p className="mt-2 text-xs text-foreground/65">{form.purpose}</p>
       <p className="mt-2 text-[11px] text-foreground/50">
         {form.selectorLabel}
@@ -363,7 +363,7 @@ function FormDirectory({
 
         <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Select value={tier} onValueChange={(v) => setTier(v as TierSlug | "all")}>
-            <SelectTrigger className="bg-[#15181f] border-[#2b3140]">
+            <SelectTrigger aria-label="Filter by tier" className="bg-[#15181f] border-[#2b3140]">
               <SelectValue placeholder="Tier" />
             </SelectTrigger>
             <SelectContent>
@@ -375,7 +375,7 @@ function FormDirectory({
             </SelectContent>
           </Select>
           <Select value={nomineeType} onValueChange={setNomineeType}>
-            <SelectTrigger className="bg-[#15181f] border-[#2b3140]">
+            <SelectTrigger aria-label="Filter by nominee type" className="bg-[#15181f] border-[#2b3140]">
               <SelectValue placeholder="Nominee type" />
             </SelectTrigger>
             <SelectContent>
@@ -387,7 +387,7 @@ function FormDirectory({
             </SelectContent>
           </Select>
           <Select value={region} onValueChange={setRegion}>
-            <SelectTrigger className="bg-[#15181f] border-[#2b3140]">
+            <SelectTrigger aria-label="Filter by region" className="bg-[#15181f] border-[#2b3140]">
               <SelectValue placeholder="Region" />
             </SelectTrigger>
             <SelectContent>
@@ -819,7 +819,7 @@ export default function NominateHub2026() {
             Every category is assessed against ten evidence-driven indicators.
             Each category page carries its own weighted version — the standard
             below is the shared foundation.{" "}
-            <Link to="/governance#edi-matrix" className="text-gold underline-offset-2 hover:underline">
+            <Link to="/governance#edi-matrix" className="text-gold underline underline-offset-2 hover:underline">
               Read the full methodology →
             </Link>
           </p>

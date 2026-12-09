@@ -78,6 +78,8 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 async function assertPublicCopy(page: Page) {
   const { findProhibited } = await import("../../scripts/check-legacy-terms.mjs");
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  await expect(page.locator('meta[name="description"]')).toHaveCount(1);
   const out = await page.evaluate(() => ({
     text: document.body.innerText,
     title: document.title,
@@ -89,7 +91,6 @@ async function assertPublicCopy(page: Page) {
   expect(out.title.trim()).not.toBe("");
   expect(out.canonicals).toHaveLength(1);
   expect(new URL(out.canonicals[0]).origin).toBe(SITE_ORIGIN);
-  expect(await page.locator('meta[name="description"]').count()).toBe(1);
   const values = [out.text, out.title, ...out.metadata, ...out.jsonLd];
   for (const value of values) {
     expect(value).not.toMatch(/lovable\.app/i);
@@ -178,13 +179,13 @@ for (const path of PUBLIC_CORRECTION_ROUTES) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     await expect(page.locator("body")).not.toContainText("This page could not be found.");
+    await assertPublicCopy(page);
+    await assertNominationLinks(page);
     const filename = path === "/" ? "home" : path.slice(1).replaceAll("/", "__");
     await page.screenshot({
       path: resolve("docs/evidence/screenshots", testInfo.project.name, filename + ".png"),
       animations: "disabled",
     });
-    await assertPublicCopy(page);
-    await assertNominationLinks(page);
   });
 }
 

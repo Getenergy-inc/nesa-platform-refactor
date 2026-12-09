@@ -81,12 +81,12 @@ export default function AwardsPage() {
                     <h2 className="font-display text-2xl text-ivory">Tier {tier.tier} — {name}</h2>
                     <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ivory/85">
                       {AWARD_DIRECTORY.filter((award) => award.tier === tier.tier).map((award) => (
-                        <li key={award.slug}><Link to={award.href} className="underline decoration-gold/50 hover:text-gold">{award.name.replace(" - ", " — ")}.</Link></li>
+                        <li key={award.slug}><Link to={award.href} className="inline-flex min-h-6 items-center underline decoration-gold/50 hover:text-gold">{award.name.replace(" - ", " — ")}.</Link></li>
                       ))}
                     </ol>
                     {tier.tier === 1 && <p className="mt-4 text-sm text-ivory/75">Each Icon field is reviewed through the participation pathways: Africans in Africa, Africans in the Diaspora and Friends of Africa.</p>}
                     {tier.tier === 2 && <p className="mt-4 text-sm text-ivory/75">Follower count alone is not education impact. There is no public vote in 2026.</p>}
-                    <Link to={AWARD_TIER_PAGES[tier.tier].href} className="mt-auto pt-5 text-sm font-semibold text-gold hover:underline" aria-label={`Explore ${name}`}>Explore tier <ArrowRight className="inline h-4 w-4" aria-hidden /></Link>
+                    <Link to={AWARD_TIER_PAGES[tier.tier].href} className="mt-auto pt-5 text-sm font-semibold text-gold hover:underline">Explore tier <ArrowRight className="inline h-4 w-4" aria-hidden /></Link>
                   </div>
                 </article>
               );
