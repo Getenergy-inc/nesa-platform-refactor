@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Loader2, Search, CheckCircle2, XCircle, Eye, EyeOff } from "lucide-react";
@@ -33,7 +33,8 @@ type VolunteerRow = {
 };
 
 export default function AdminVolunteersCMS() {
-  const { user, loading: authLoading } = useAuth();
+  const { user, hasRole, rolesError, loading: authLoading } = useAuth();
+  const isAdmin = !!user && !rolesError && hasRole("admin");
   const [rows, setRows] = useState<VolunteerRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
@@ -41,7 +42,7 @@ export default function AdminVolunteersCMS() {
   const [tab, setTab] = useState<"volunteers" | "tasks">("volunteers");
   const [tasks, setTasks] = useState<any[]>([]);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     const { data, error } = await supabase
       .from("volunteers")
@@ -53,9 +54,9 @@ export default function AdminVolunteersCMS() {
     if (error) toast.error(error.message);
     setRows((data || []) as VolunteerRow[]);
     setLoading(false);
-  };
+  }, []);
 
-  const loadTasks = async () => {
+  const loadTasks = useCallback(async () => {
     const { data, error } = await supabase
       .from("volunteer_tasks")
       .select("*")
@@ -63,12 +64,14 @@ export default function AdminVolunteersCMS() {
       .limit(300);
     if (error) toast.error(error.message);
     setTasks(data || []);
-  };
+  }, []);
 
   useEffect(() => {
-    load();
-    loadTasks();
-  }, []);
+    if (!authLoading && isAdmin) {
+      void load();
+      void loadTasks();
+    }
+  }, [authLoading, isAdmin, load, loadTasks]);
 
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -99,6 +102,7 @@ export default function AdminVolunteersCMS() {
 
   if (authLoading) return null;
   if (!user) return <Navigate to="/login" replace />;
+  if (rolesError || !hasRole("admin")) return <Navigate to="/unauthorized" replace />;
 
   return (
     <DashboardLayout>

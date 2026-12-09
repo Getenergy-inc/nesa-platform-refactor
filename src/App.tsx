@@ -1641,48 +1641,48 @@ const App = () => (
                   <Route path="/olc/settlements" element={<OLCSettlements />} />
 
                   {/* Admin Routes - use their own layout */}
-                  <Route path="/admin" element={<AdminDashboard />} />
-                  <Route path="/admin/orders" element={<AdminOrders />} />
-                  <Route path="/admin/impact" element={<AdminImpact />} />
+                  <Route path="/admin" element={<ProtectedRoute requiredRoles={["admin"]}><AdminDashboard /></ProtectedRoute>} />
+                  <Route path="/admin/orders" element={<ProtectedRoute requiredRoles={["admin"]}><AdminOrders /></ProtectedRoute>} />
+                  <Route path="/admin/impact" element={<ProtectedRoute requiredRoles={["admin"]}><AdminImpact /></ProtectedRoute>} />
                   <Route
                     path="/admin/nominee-images"
-                    element={<AdminBareShell><AdminNomineeImages /></AdminBareShell>}
+                    element={<ProtectedRoute requiredRoles={["admin"]}><AdminBareShell><AdminNomineeImages /></AdminBareShell></ProtectedRoute>}
                   />
                   <Route
                     path="/admin/nominee-media"
-                    element={<AdminBareShell><AdminNomineeMediaLibrary /></AdminBareShell>}
+                    element={<ProtectedRoute requiredRoles={["admin"]}><AdminBareShell><AdminNomineeMediaLibrary /></AdminBareShell></ProtectedRoute>}
                   />
                   <Route
                     path="/admin/nominee-profiles"
-                    element={<AdminBareShell><AdminNomineeProfiles /></AdminBareShell>}
+                    element={<ProtectedRoute requiredRoles={["admin"]}><AdminBareShell><AdminNomineeProfiles /></AdminBareShell></ProtectedRoute>}
                   />
-                  <Route path="/admin/voting" element={<Navigate to="/admin" replace />} />
-                  <Route path="/admin/rebuild" element={<AdminRebuild />} />
-                  <Route path="/admin/edx" element={<AdminEDXAnalytics />} />
-                  <Route path="/admin/contributor-photos" element={<AdminContributorPhotos />} />
-                  <Route path="/admin/contributors" element={<AdminContributorsCMS />} />
-                  <Route path="/admin/volunteers" element={<AdminVolunteersCMS />} />
-                  <Route path="/admin/recruitment" element={<AdminRecruitmentTracker />} />
-                  <Route path="/admin/ngo-review" element={<AdminNGOReviewQueue />} />
-                  <Route path="/admin/research-staging" element={<AdminResearchStaging />} />
+                  <Route path="/admin/voting" element={<ProtectedRoute requiredRoles={["admin"]}><Navigate to="/admin" replace /></ProtectedRoute>} />
+                  <Route path="/admin/rebuild" element={<ProtectedRoute requiredRoles={["admin"]}><AdminRebuild /></ProtectedRoute>} />
+                  <Route path="/admin/edx" element={<ProtectedRoute requiredRoles={["admin"]}><AdminEDXAnalytics /></ProtectedRoute>} />
+                  <Route path="/admin/contributor-photos" element={<ProtectedRoute requiredRoles={["admin"]}><AdminContributorPhotos /></ProtectedRoute>} />
+                  <Route path="/admin/contributors" element={<ProtectedRoute requiredRoles={["admin"]}><AdminContributorsCMS /></ProtectedRoute>} />
+                  <Route path="/admin/volunteers" element={<ProtectedRoute requiredRoles={["admin"]}><AdminVolunteersCMS /></ProtectedRoute>} />
+                  <Route path="/admin/recruitment" element={<ProtectedRoute requiredRoles={["admin"]}><AdminRecruitmentTracker /></ProtectedRoute>} />
+                  <Route path="/admin/ngo-review" element={<ProtectedRoute requiredRoles={["admin"]}><AdminNGOReviewQueue /></ProtectedRoute>} />
+                  <Route path="/admin/research-staging" element={<ProtectedRoute requiredRoles={["admin"]}><AdminResearchStaging /></ProtectedRoute>} />
                   <Route path="/admin/contact-enquiries" element={<ProtectedRoute requiredRoles={["admin"]}><AdminBareShell><AdminContactEnquiries /></AdminBareShell></ProtectedRoute>} />
-                  <Route path="/admin/nominee-media" element={<AdminNomineeMedia />} />
+                  <Route path="/admin/nominee-media" element={<ProtectedRoute requiredRoles={["admin"]}><AdminNomineeMedia /></ProtectedRoute>} />
 
-                  <Route path="/admin/subcategories" element={<AdminPathwaysCMS />} />
-                  <Route path="/admin/gallery" element={<AdminBareShell><AdminGalleryCMS /></AdminBareShell>} />
-                  <Route path="/admin/icon-migration" element={<AdminIconMigrationVerification />} />
-                  <Route path="/admin/icon-portrait-gaps" element={<AdminIconPortraitGaps />} />
+                  <Route path="/admin/subcategories" element={<ProtectedRoute requiredRoles={["admin"]}><AdminPathwaysCMS /></ProtectedRoute>} />
+                  <Route path="/admin/gallery" element={<ProtectedRoute requiredRoles={["admin"]}><AdminBareShell><AdminGalleryCMS /></AdminBareShell></ProtectedRoute>} />
+                  <Route path="/admin/icon-migration" element={<ProtectedRoute requiredRoles={["admin"]}><AdminIconMigrationVerification /></ProtectedRoute>} />
+                  <Route path="/admin/icon-portrait-gaps" element={<ProtectedRoute requiredRoles={["admin"]}><AdminIconPortraitGaps /></ProtectedRoute>} />
                   <Route
                     path="/admin/bulk-import"
-                    element={<BulkImportNominees />}
+                    element={<ProtectedRoute requiredRoles={["admin"]}><BulkImportNominees /></ProtectedRoute>}
                   />
                   <Route
                     path="/admin/youtube-pipeline"
-                    element={<AdminBareShell><YouTubePipeline /></AdminBareShell>}
+                    element={<ProtectedRoute requiredRoles={["admin"]}><AdminBareShell><YouTubePipeline /></AdminBareShell></ProtectedRoute>}
                   />
                   <Route
                     path="/admin/bulk-seed"
-                    element={<AdminBareShell><BulkSeedNominees /></AdminBareShell>}
+                    element={<ProtectedRoute requiredRoles={["admin"]}><AdminBareShell><BulkSeedNominees /></AdminBareShell></ProtectedRoute>}
                   />
 
                   {/* Support */}
