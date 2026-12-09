@@ -25,4 +25,19 @@ Candidate fixture, example or placeholder locations. Review any actual values pr
 - `supabase/functions/seed-nominees/index.ts`
 - `src/integrations/supabase/previewAuthStorage.ts`
 
+- src/locales/en/nomination.json
+- src/locales/zh/nomination.json
+- src/locales/ar/nomination.json
+- src/locales/ig/nomination.json
+- src/locales/am/nomination.json
+- src/locales/hi/nomination.json
+- src/pages/shop/Checkout.tsx
+- src/pages/auth/ForgotPassword.tsx
+- src/pages/nrc/NRCMembers.tsx
+- src/pages/admin/AdminContributorsCMS.tsx
+- src/pages/eduaid/RebuildRegionalPortal.tsx
+- src/pages/NomineeAccept.tsx
+- src/components/nominees/RenominateModal.tsx
+- src/components/nominee-dashboard/NomineeProfileForm.tsx
+
 The filename-only static search in the scoped text sources did not return matches for private-key headers or common live-key patterns. This does not establish secret-free history or hosted configuration. Independently audit repository history, deployment variables, provider dashboards and generated assets using approved private tooling. Keep secret values and personal data out of evidence files.

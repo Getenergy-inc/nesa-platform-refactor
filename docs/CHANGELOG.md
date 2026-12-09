@@ -94,3 +94,11 @@ Audit entries marked fixed-pending-QA cite implementation commit 2f9bacd16c10901
 - Replaced public signup with invitation-only copy and simplified unauthenticated sign-in. The password reset, post-authentication destination and existing role checks remain in place. Google sign-in was removed from the public login page because its public flow can initiate account creation.
 - Added shared volunteer notices and service-state wording. Retired online donations and public merchandise ordering in the route and server code and added an unapplied merchandise write-policy migration for staging.
 - Verified TypeScript syntax and local imports, hosting and sitemap entries, and the protected judge FAQ patch by static inspection. The protected patch was never applied. Build, runtime QA, migration execution and network actions were held. Audit rows marked fixed-pending-QA cite implementation commit 2b08e051e7ac37d0c2568bd98b2232b65c6bd078.
+
+## Public release inputs and isolated verification
+
+- Added configured canonical metadata, a curated sitemap input, confirmed redirect inputs and approved online programme destination. Removed award Event schema. Left generated sitemap and redirect outputs for isolated regeneration.
+- Added route-level skip navigation and reduced-motion support, removed mobile zoom caps, and improved Contact and login heading associations.
+- Updated nomination acknowledgement and consent rendering. Restricted queue dispatch to registered email workflows and stopped simulated migration sends. Documented hosted template and automation ownership.
+- Added static legacy detection, Playwright specifications, evidence index, release checklist, rollback and pending database inventory/retirement SQL. Recorded the protected security and arena SEO proposal as an unapplied diff.
+- The scripts, specs, generators and SQL were left unrun. Audit entries marked fixed-pending-QA cite implementation commit 10b94a308fa9242dd0641baeb80908e665279ede.

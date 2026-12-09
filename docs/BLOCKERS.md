@@ -75,3 +75,13 @@ BLOCKER: Verify donation initiation denial, commerce redirect behavior, edge dep
 BLOCKER: Review docs/protected-patches/2026-judge-help-faq.patch before changing the protected Judges Arena help scoring FAQ.
 
 BLOCKER: Complete staging review of affected routes, metadata, contact and correction submissions, responsive layouts, accessibility, FAQ variants, translated copy and hosting redirects. Legacy sponsorship-package pages and archived content outside the corrected route set still require review for physical-event copy. Push remains pending under the no-network instruction.
+
+BLOCKER: Regenerate sitemap and hosting redirects in the authorised isolated release environment. Resolve stale audit destinations, including legacy participation aliases whose destinations disagree with current declarations. The addendum gives a generic 410 rule and names no specific 410 route. Obtain written decisions on permanent removals and any legacy public URLs to keep indexable.
+
+BLOCKER: Check the official Google Form acknowledgement and hosted Auth, Contact, evidence-request, consent, programme-update and payment/provider templates and triggers. Approve the missing wording and sender settings, reconcile queued historic receipts lacking persisted fields, and confirm service-authenticated scheduling before enabling email.
+
+BLOCKER: Review docs/protected-patches/2026-security-claims-and-arena-origin.patch with the existing protected diffs for overlapping arena metadata and governance claims before applying a single approved protected update.
+
+BLOCKER: Review and approve docs/DB-HANDOFF.md and the NOT_APPLIED drafts before any database or provider action. Confirm live-only grants, webhook and scheduler inventory and historic reconciliation in authorised staging.
+
+BLOCKER: Run the written legacy scanner, route specs and metadata/accessibility checks in the authorised isolated preview. Remaining legacy source copy, placeholders, protected metadata, localized content, archived assets and stale route-inventory rows can still fail inspection. No desktop/mobile screenshots or runtime assertions have been recorded. Push is pending under the no-network instruction.
