@@ -2,9 +2,10 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { installChunkReloadHandler } from "./lib/chunkReload";
+import { isOfflineVerification } from "./config/offlineVerification";
 import "./index.css";
 
-if (import.meta.env.VITE_OFFLINE_VERIFICATION !== "true") {
+if (!isOfflineVerification(import.meta.env.DEV, import.meta.env.VITE_OFFLINE_VERIFICATION)) {
   void import("./external-fonts.css");
 }
 

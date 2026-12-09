@@ -3,6 +3,7 @@ import { ExternalLink, AlertCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { FormStatus } from "@/config/nomination/types";
 import { OfficialNominationForm } from "@/components/nominate/OfficialNominationForm";
+import { isOfflineVerification } from "@/config/offlineVerification";
 
 interface Props {
   title: string;
@@ -38,8 +39,7 @@ export function GoogleFormDisplay({
 }: Props) {
   const isActive =
     status === "Active" && Boolean(formEmbedUrl) && Boolean(formPublicUrl);
-  const offlineVerification =
-    import.meta.env.VITE_OFFLINE_VERIFICATION === "true";
+  const offlineVerification = isOfflineVerification(import.meta.env.DEV, import.meta.env.VITE_OFFLINE_VERIFICATION);
 
   if (status === "Closed") {
     return (

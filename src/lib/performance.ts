@@ -1,10 +1,12 @@
 // Performance utilities for faster loading
 
+import { isOfflineVerification } from "@/config/offlineVerification";
+
 /**
  * Preload critical resources
  */
 export function preloadCriticalResources() {
-  if (import.meta.env.VITE_OFFLINE_VERIFICATION === "true") return;
+  if (isOfflineVerification(import.meta.env.DEV, import.meta.env.VITE_OFFLINE_VERIFICATION)) return;
 
   // Preload critical fonts
   const fontLinks = [

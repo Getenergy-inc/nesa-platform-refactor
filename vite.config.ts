@@ -14,6 +14,9 @@ const FALLBACK_SUPABASE_PUBLISHABLE_KEY =
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
+  if (mode !== "development" && env.VITE_OFFLINE_VERIFICATION === "true") {
+    console.warn("VITE_OFFLINE_VERIFICATION is ignored outside development mode.");
+  }
 
   return {
   define: {

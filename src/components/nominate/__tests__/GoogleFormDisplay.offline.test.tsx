@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { GoogleFormDisplay } from "../GoogleFormDisplay";
+import { isOfflineVerification } from "@/config/offlineVerification";
 
 const formProps = {
   title: "Test nomination form",
@@ -38,5 +39,11 @@ describe("GoogleFormDisplay offline verification", () => {
       "src",
       formProps.formEmbedUrl,
     );
+  });
+
+  it("ignores the verification flag outside development mode", () => {
+    expect(isOfflineVerification(false, "true")).toBe(false);
+    expect(isOfflineVerification(true, "false")).toBe(false);
+    expect(isOfflineVerification(true, "true")).toBe(true);
   });
 });
