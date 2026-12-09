@@ -1,11 +1,16 @@
 # Discrepancy snapshot
 
-Static reconciliation after implementation commit 10b94a308fa9242dd0641baeb80908e665279ede.
+Updated after the isolated rendered crawl and focused public Playwright run on
+2026-12-09.
 
 | Status | Count |
 | --- | ---: |
-| fixed-pending-QA | 157 |
-| open | 418 |
+| fixed-verified | 12 |
+| fixed-pending-QA | 146 |
+| open | 417 |
 | blocked | 1 |
 
-Source: [discrepancy register](../audit/discrepancy-register.csv). This records source changes and open decisions. No row was closed as a result of browser or staging QA.
+Only the 12 rows with direct route-crawl or test evidence are marked
+`fixed-verified`; every other row remains open, pending QA, or blocked. The
+remaining unresolved Critical/High rows are listed in
+[open-critical-high-issues.csv](open-critical-high-issues.csv).

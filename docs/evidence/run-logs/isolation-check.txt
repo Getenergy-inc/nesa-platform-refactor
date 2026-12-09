@@ -1,0 +1,14 @@
+Network isolation evidence
+==========================
+
+The build and browser crawl ran inside a network namespace with external
+interfaces and external routes disabled. Loopback was the only available
+network interface.
+
+The browser crawl observed zero requests to non-local hosts. Failed requests
+recorded in route-crawl.csv were limited to 127.0.0.1, the dummy local
+Supabase endpoint; no live service was contacted. The HTML shell's preconnect
+and DNS-prefetch hints were not allowed to resolve a live hostname.
+
+The ignored .env.local override was verified before execution. Its values are
+not included here. Tracked .env values were not inspected.

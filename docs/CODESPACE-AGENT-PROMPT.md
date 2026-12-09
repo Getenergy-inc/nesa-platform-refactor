@@ -1,3 +1,5 @@
+**GitHub authentication note.** Use the Codespaces-provided `GITHUB_TOKEN` when GitHub authentication is required. It is expected to be available in the Codespaces environment and may only be used for pushing changes to the user's fork, `ZainabTravadi/nesa-platform-refactor`. Do not request additional GitHub sign-ins or expose, print, or persist the token.
+
 # Codespace agent prompt
 
 **Environment note.** Use a disposable Codespace for approved isolated verification. The tracked .env comes from the Lovable base and was accepted after a names-only review. Do not read or print its values. Before any run, create an ignored .env.local that overrides all three tracked variables with the dummy values below. Use synthetic data and do not contact live Supabase, forms, or payment and email providers.

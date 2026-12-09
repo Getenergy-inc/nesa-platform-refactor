@@ -1,0 +1,45 @@
+# CVO inputs and decisions
+
+No separate CVO email was present in the repository evidence reviewed for this
+handoff. This list reflects only the requested decision topics; it does not
+invent missing policy, names, dates, URLs, or category mappings.
+
+| Decision | Current state |
+| --- | --- |
+| Phase 0 message and sign-off | Pending written message, named approver, and sign-off. The guard remains blocked. |
+| Production approver | Pending named owner. |
+| Last production build commit/date | Pending authoritative deployment record. |
+| AGC retirement | **decision pending: retire (default)**. `LEGACY_AGC_FEATURES` remains false; no legacy feature is deleted. |
+| 90 subcategories | Count is retained, but the authoritative names and mappings are not present in the current `SUBCATEGORIES` list. CVO must supply the complete approved source; no names are inferred. |
+| Programme start time and viewing link | Pending approved time and link. The existing date is not a confirmed start time or viewing destination. |
+| 2027 page | Pending decision and reviewed copy. |
+| 11 policies | Pending the 11 authoritative policies and publication metadata. |
+| Google-only accounts | Pending policy confirmation and DB staging verification. |
+| Partner logos | Pending approved assets and publication permissions. |
+| Regional assignments | Pending an authoritative mapping, if assignments are intended. ISO country choices do not imply programme-region assignment. |
+| School intake | Pending criteria, verification evidence, and explicit publication approval. School support remains fail-closed. |
+| Media records | Pending source, consent, and publication approval for each record. |
+
+## Legacy routes (default retired)
+
+The following legacy wallet, commerce, claim, top-up, sponsor, OLC, rebuild,
+and admin finance/AGC routes are gated by `LEGACY_AGC_FEATURES=false`. Their
+existing code is retained. Routes redirect to `/` while the flag is false;
+the public sponsors directory remains available. This is a reversible default,
+not a claim that CVO has made the final retirement decision.
+
+| Route family | Replacement while disabled |
+| --- | --- |
+| `/wallet`, `/dashboard/wallet`, `/wallet/gfawzip`, `/payments/gfawzip`, `/getfinance`, `/gfawzip-wallet` | `/` |
+| `/wallet/top-up`, `/wallet/topup`, `/top-up`, `/topup` | `/` |
+| `/shop`, `/shop/cart`, `/shop/checkout`, `/shop/bulk-orders`, `/shop/orders/:id`, `/shop/:slug` | `/` |
+| `/merchandise`, `/merch`, `/store`, `/buy-merchandise`, `/shop-now`, `/cart`, `/checkout`, `/bulk-orders` | `/` |
+| `/claim-profile`, `/education-enablers/claim-profile`, `/education-enablers/submit-evidence`, `/education-enablers/verification` | `/` |
+| `/sponsor`, `/sponsor/:slug`, `/sponsorship`, `/sponsorship-packages`, `/sponsor/packages`, `/sponsors/:slug`, `/become-a-sponsor`, `/become-sponsor` | `/` or `/sponsors` for the existing alias routes |
+| `/olc/*` | `/` |
+| `/rebuild`, `/rebuild-my-school`, `/impact/rebuild-my-school-africa` | `/` |
+| `/admin/orders`, `/admin/rebuild`, `/admin/edx`, `/admin/finance`, `/admin/agc`, `/admin/transactions` | `/` |
+
+The exact canonical route declarations and legacy-prefix matching remain in
+`src/App.tsx` and `src/config/publicRoutePaths.ts`; this table is a decision
+handoff, not an exhaustive route implementation.

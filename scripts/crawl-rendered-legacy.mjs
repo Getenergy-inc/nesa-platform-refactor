@@ -73,7 +73,7 @@ function routeClass(route) {
 const routeRows = [...routeSources.entries()]
   .map(([route, sources]) => ({ route, sources: [...sources].sort().join("|"), class: routeClass(route) }))
   .sort((left, right) => left.route.localeCompare(right.route));
-const csv = value => `"${String(value ?? "").replaceAll('"', '""')}"`;
+const csv = value => `"${String(value ?? "").replace(/[ \t]+$/gm, "").replaceAll('"', '""')}"`;
 const encodeCsv = (headers, rows) =>
   [headers.map(csv).join(","), ...rows.map(row => headers.map(key => csv(row[key])).join(","))].join("\n") + "\n";
 
