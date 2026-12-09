@@ -2,12 +2,8 @@
 // Source: "NESA-Africa 2026 — CORRECTED Complete Timeline Set".
 // 8 July 2026 – 28 December 2027 (recognition cycle + legacy phase).
 //
-// Governance notes carried from the corrected source document:
-//  • Public nominations open 6 September 2026 (supersedes 30 August).
-//  • Africa Education Icon nominations: 6 September – 6 October 2026.
-//  • Gold-Blue Garnet, Platinum & Influencer Education Impact:
-//    6 September – 21 November 2026.
-//  • Online Recognition Programme: see the shared programme date.
+// Public nomination dates use the shared 9 November 2026 – 31 March 2027
+// window. The Online Recognition Programme uses the shared programme date.
 //  • Retired terminology: "voting", "public vote", "winners" (outside the Icon
 //    judges-only internal ranking). Gold-Blue Garnet, Platinum and Influencer
 //    Education Impact are NRC-verified Certificates of Recognition.
@@ -20,13 +16,15 @@
 // banner and any dated milestone lookups site-wide.
 
 import {
-  CERTIFICATE_WINDOW_CLOSE_LABEL,
   CERTIFICATE_WINDOW_LABEL,
-  ICON_WINDOW_CLOSE_LABEL,
   ICON_WINDOW_LABEL,
+  NOMINATIONS_CLOSE_ISO,
+  NOMINATIONS_CLOSE_LABEL,
+  NOMINATIONS_OPEN_ISO,
   NOMINATIONS_OPEN_LABEL,
+  NOMINATION_WINDOW_LABEL,
 } from "@/config/nominationWindows2026";
-import { PROGRAMME_END_DATE, PROGRAMME_END_LABEL } from "@/config/programme";
+import { NO_PUBLIC_VOTING, PROGRAMME_END_DATE, PROGRAMME_END_LABEL, PUBLICATION_PENDING } from "@/config/programme";
 
 export type MasterTimelineTrack =
   | "activation"
@@ -62,17 +60,15 @@ export interface MasterTimelineEntry {
 }
 
 /**
- * Two explicit nomination windows — Icon closes early so judges can complete
- * their review, while the other three tiers stay open to 21 November so
- * nominees have time to request physical printed certificates before the Gala.
+ * All four recognition tiers use the same public nomination window. Detailed
+ * review dates remain pending confirmation.
  */
 export const MASTER_TIMELINE_NOMINATION_WINDOWS = [
   {
     id: "icon",
     tier: "Africa Education Icon",
     window: ICON_WINDOW_LABEL,
-    verification:
-      "NRRC reviews all Icon nominees 7 – 20 October, then pushes verified dossiers to the Judges Arena.",
+    verification: PUBLICATION_PENDING,
     href: "/nominate?tier=icon",
   },
   {
@@ -100,8 +96,8 @@ export const MASTER_TIMELINE_NOMINATION_WINDOWS = [
 
 export const MASTER_TIMELINE_PUBLIC_NOTICE = {
   title: `Public Nominations Open ${NOMINATIONS_OPEN_LABEL}`,
-  body: `Africa Education Icon Award: ${ICON_WINDOW_LABEL}. Education Impact Certificates (all six recognition families): ${CERTIFICATE_WINDOW_LABEL} — the longer window gives nominees time to request physical printed certificates ahead of the Gala.`,
-  effectiveDate: "2026-09-06T00:00:00Z",
+  body: `Public nominations for all four recognition tiers are open ${NOMINATION_WINDOW_LABEL}. The online recognition programme is scheduled for ${PROGRAMME_END_LABEL}. ${NO_PUBLIC_VOTING}`,
+  effectiveDate: `${NOMINATIONS_OPEN_ISO}T00:00:00Z`,
   ctaLabel: "Submit a Nomination",
   ctaHref: "/nominate",
 } as const;
@@ -200,7 +196,7 @@ export const MASTER_TIMELINE_2026: MasterTimelineEntry[
   {
     id: "public-nominations-open",
     dateLabel: `From ${NOMINATIONS_OPEN_LABEL}`,
-    startsAt: "2026-09-06T00:00:00Z",
+    startsAt: `${NOMINATIONS_OPEN_ISO}T00:00:00Z`,
     milestone: "Public Nominations Open — All 4 Tiers",
     activity:
       "Nominations open for Africa Education Icon, Gold-Blue Garnet, Platinum Recognition and Influencer Education Impact.",
@@ -212,8 +208,8 @@ export const MASTER_TIMELINE_2026: MasterTimelineEntry[
   {
     id: "icon-nominations",
     dateLabel: ICON_WINDOW_LABEL,
-    startsAt: "2026-09-06T00:00:00Z",
-    endsAt: "2026-10-06T23:59:59Z",
+    startsAt: `${NOMINATIONS_OPEN_ISO}T00:00:00Z`,
+    endsAt: `${NOMINATIONS_CLOSE_ISO}T23:59:59Z`,
     milestone: "Africa Education Icon Nominations",
     activity:
       "Receive nominations and evidence for the three Icon subcategories across three origin groups (2006–2026 eligibility window).",
@@ -225,12 +221,12 @@ export const MASTER_TIMELINE_2026: MasterTimelineEntry[
   {
     id: "tier234-nominations",
     dateLabel: CERTIFICATE_WINDOW_LABEL,
-    startsAt: "2026-09-06T00:00:00Z",
-    endsAt: "2026-11-21T23:59:59Z",
+    startsAt: `${NOMINATIONS_OPEN_ISO}T00:00:00Z`,
+    endsAt: `${NOMINATIONS_CLOSE_ISO}T23:59:59Z`,
     milestone:
       "Gold-Blue Garnet, Platinum & Influencer Education Impact Nominations",
     activity:
-      "Extended nomination window so nominees have time to request physical printed certificates ahead of the Gala.",
+      "Accept nominations during the shared public window and route completed records through the established review process.",
     outcome: "NRRC-verified Certificates of Recognition pipeline",
     track: "nominations",
     href: "/nominate",
@@ -328,8 +324,8 @@ export const MASTER_TIMELINE_2026: MasterTimelineEntry[
   },
   {
     id: "icon-nominations-close",
-    dateLabel: `Tuesday, ${ICON_WINDOW_CLOSE_LABEL}`,
-    startsAt: "2026-10-06T00:00:00Z",
+    dateLabel: NOMINATIONS_CLOSE_LABEL,
+    startsAt: `${NOMINATIONS_CLOSE_ISO}T00:00:00Z`,
     milestone: "Africa Education Icon Nominations Close",
     activity: "Close Icon nominations and hand the pool to the NRRC.",
     outcome: "Begin NRRC review of all Icon nominees",
@@ -545,8 +541,8 @@ export const MASTER_TIMELINE_2026: MasterTimelineEntry[
   },
   {
     id: "tier234-nominations-close",
-    dateLabel: `Saturday, ${CERTIFICATE_WINDOW_CLOSE_LABEL}`,
-    startsAt: "2026-11-21T00:00:00Z",
+    dateLabel: NOMINATIONS_CLOSE_LABEL,
+    startsAt: `${NOMINATIONS_CLOSE_ISO}T00:00:00Z`,
     milestone:
       "Gold-Blue Garnet, Platinum & Influencer Education Impact Nominations Close",
     activity:
@@ -609,7 +605,7 @@ export const MASTER_TIMELINE_2026: MasterTimelineEntry[
   },
   {
     id: "impact-legacy",
-    dateLabel: "22 December 2026 – 13 December 2027",
+    dateLabel: "22 December 2026 – 28 December 2027",
     startsAt: "2026-12-22T00:00:00Z",
     endsAt: "2027-12-28T23:59:59Z",
     milestone: "Impact & Legacy Phase",

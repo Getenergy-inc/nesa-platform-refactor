@@ -4,6 +4,10 @@ import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { installChunkReloadHandler } from "./lib/chunkReload";
 import "./index.css";
 
+if (import.meta.env.VITE_OFFLINE_VERIFICATION !== "true") {
+  void import("./external-fonts.css");
+}
+
 // Initialize i18n
 import "./lib/i18n";
 

@@ -15,6 +15,8 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { HOME_INTEGRITY_STATEMENT } from "@/config/publicCopy2026";
+import { NO_PUBLIC_VOTING } from "@/config/programme";
 
 /* ---------- Primitives ---------- */
 
@@ -77,9 +79,7 @@ export function SponsorNonInfluenceNote({ className }: { className?: string }) {
       title="Sponsors Do Not Influence Results"
       className={className}
     >
-      Sponsorship, partnership and donations never affect nominations, judging,
-      scoring, or winner selection. Commercial relationships are firewalled from
-      the EDI scoring engine and Blue Garnet finalist process.
+      {HOME_INTEGRITY_STATEMENT} {NO_PUBLIC_VOTING}
     </TrustCard>
   );
 }

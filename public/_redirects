@@ -150,15 +150,15 @@
 /categories/islamic-education-impact-africa                  /awards/platinum-certificate-categories/islamic-education-africa 301
 /categories/christian-education-impact-africa                /awards/platinum-certificate-categories/christian-education-africa 301
 /nominees/gold-special-recognition                           /awards/influencers-education-impact 301
-/tickets                                                     /media/gala          301
-/buy-your-ticket                                             /media/gala          301
-/gala                                                        /media/gala          301
-/gala/tickets                                                /media/gala          301
-/gala/attendance                                             /media/gala          301
-/gala/tables                                                 /media/gala          301
-/programme/2026                                              /media/gala          301
-/programme-2026                                              /media/gala          301
-/events/tickets                                              /media/gala          301
+/tickets                                                     /programme/2026      301
+/buy-your-ticket                                             /programme/2026      301
+/gala                                                        /programme/2026      301
+/gala/tickets                                                /programme/2026      301
+/gala/attendance                                             /programme/2026      301
+/gala/tables                                                 /programme/2026      301
+/media/gala                                                  /programme/2026      301
+/programme-2026                                              /programme/2026      301
+/events/tickets                                              /programme/2026      301
 /prenominate                                                 /nominate            301
 /submit-nomination                                           /nominate            301
 /nominate/all                                                /nominate            301
@@ -169,7 +169,7 @@
 /about/nesa-africa-2027                                      /about               302
 /about/2027                                                  /about               302
 
-# --- 2. SPA routes (493 explicit paths from src/App.tsx) ---
+# --- 2. SPA routes (502 explicit paths from src/App.tsx) ---
 /nominees/gold-special-recognition/:categorySlug/:nomineeSlug /index.html          200
 /nominees/indian-ocean-islands/:categorySlug/:subcategorySlug /index.html          200
 /recognition/gold-blue-garnet/:categorySlug/:subcategorySlug /index.html          200
@@ -369,6 +369,7 @@ pathways/:pathwaySlug                                        /index.html        
 /about/how-it-works                                          /index.html          200
 /about/verification                                          /index.html          200
 /admin/contributors                                          /index.html          200
+/admin/transactions                                          /index.html          200
 /awards/:tier/about                                          /index.html          200
 /awards/eligibility                                          /index.html          200
 /certificates/guide                                          /index.html          200
@@ -470,16 +471,19 @@ nominee-pipeline                                             /index.html        
 /nrrc/dashboard                                              /index.html          200
 /nrrc/directory                                              /index.html          200
 /policies/terms                                              /index.html          200
+/programme/2026                                              /index.html          200
 /region/nigeria                                              /index.html          200
 /reset-password                                              /index.html          200
 /sponsors/:slug                                              /index.html          200
 /wallet/gfawzip                                              /index.html          200
 voting/:groupId                                              /index.html          200
 /account/login                                               /index.html          200
+/admin/finance                                               /index.html          200
 /admin/gallery                                               /index.html          200
 /admin/rebuild                                               /index.html          200
 /auth/register                                               /index.html          200
 /chapters/join                                               /index.html          200
+/claim-profile                                               /index.html          200
 /eduaid-africa                                               /index.html          200
 /gallery/:slug                                               /index.html          200
 /gfawzip/links                                               /index.html          200
@@ -505,6 +509,7 @@ voting/:groupId                                              /index.html        
 /sponsor/:slug                                               /index.html          200
 /subcategories                                               /index.html          200
 /volunteer-bod                                               /index.html          200
+/wallet/top-up                                               /index.html          200
 /about/judges                                                /index.html          200
 /admin/impact                                                /index.html          200
 /admin/orders                                                /index.html          200
@@ -541,6 +546,7 @@ voting/:groupId                                              /index.html        
 /region/:slug                                                /index.html          200
 /unauthorized                                                /index.html          200
 /verify/:hash                                                /index.html          200
+/wallet/topup                                                /index.html          200
 nominee/:slug                                                /index.html          200
 /account/otp                                                 /index.html          200
 /ambassadors                                                 /index.html          200
@@ -569,7 +575,6 @@ nominee/:slug                                                /index.html        
 /judge/chat                                                  /index.html          200
 /judge/help                                                  /index.html          200
 /judgeapply                                                  /index.html          200
-/media/gala                                                  /index.html          200
 /membership                                                  /index.html          200
 /nrrc/apply                                                  /index.html          200
 /nrrc/cases                                                  /index.html          200
@@ -579,6 +584,7 @@ nominee/:slug                                                /index.html        
 /recipients                                                  /index.html          200
 /volunteers                                                  /index.html          200
 assignments                                                  /index.html          200
+/admin/agc                                                   /index.html          200
 /admin/edx                                                   /index.html          200
 /companies                                                   /index.html          200
 /dashboard                                                   /index.html          200
@@ -631,6 +637,7 @@ pathways                                                     /index.html        
 /region                                                      /index.html          200
 /signin                                                      /index.html          200
 /signup                                                      /index.html          200
+/top-up                                                      /index.html          200
 /verify                                                      /index.html          200
 /videos                                                      /index.html          200
 /wallet                                                      /index.html          200
@@ -640,6 +647,7 @@ scoring                                                      /index.html        
 /about                                                       /index.html          200
 /admin                                                       /index.html          200
 /award                                                       /index.html          200
+/claim                                                       /index.html          200
 /icons                                                       /index.html          200
 /judge                                                       /index.html          200
 /links                                                       /index.html          200
@@ -647,6 +655,7 @@ scoring                                                      /index.html        
 /media                                                       /index.html          200
 /music                                                       /index.html          200
 /press                                                       /index.html          200
+/topup                                                       /index.html          200
 /trust                                                       /index.html          200
 roster                                                       /index.html          200
 voting                                                       /index.html          200

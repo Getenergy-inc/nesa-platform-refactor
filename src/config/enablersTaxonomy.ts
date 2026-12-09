@@ -1,5 +1,6 @@
 // Education Enablers taxonomy — RECs, sectors, EdTech subcategories.
 // Feeds the desktop mega menu and the mobile accordion drawer.
+import { LEGACY_AGC_FEATURES } from "@/config/programme";
 
 export interface TaxonomyItem {
   slug: string;
@@ -69,7 +70,7 @@ export const EDTECH_SUBCATS: TaxonomyItem[] = [
 // Enabler action links (right column of the mega menu).
 export const ENABLER_ACTIONS: TaxonomyItem[] = [
   { slug: "nominate", label: "Submit a Nomination", href: "/nominate" },
-  { slug: "claim-profile", label: "Claim or Update an Organisation Profile", href: "/education-enablers/claim-profile" },
+  ...(LEGACY_AGC_FEATURES ? [{ slug: "claim-profile", label: "Claim or Update an Organisation Profile", href: "/education-enablers/claim-profile" }] : []),
   { slug: "submit-evidence", label: "Submit Programme Evidence", href: "/education-enablers/submit-evidence" },
   { slug: "verification", label: "Become a Verified Education Enabler", href: "/education-enablers/verification" },
   { slug: "partner", label: "Partner with NESA-Africa", href: "/get-involved/partner" },

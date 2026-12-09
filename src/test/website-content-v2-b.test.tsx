@@ -17,7 +17,7 @@ beforeAll(() => {
 describe("Website Content v2 Message B actions", () => {
   it("opens the canonical nomination form in a new tab from the nomination guide", () => {
     render(<MemoryRouter><NominationGuide2026 /></MemoryRouter>);
-    const action = screen.getByRole("link", { name: "Open the nomination form" });
+    const action = screen.getByRole("link", { name: "Open the Official Nomination Form" });
     expect(action).toHaveAttribute("href", PUBLIC_ACTIONS_2026.nominate.href);
     expect(action).toHaveAttribute("target", "_blank");
     expect(action).toHaveAttribute("rel", expect.stringContaining("noopener"));

@@ -5,6 +5,7 @@ import {
   EDUAID_WEBINAR_SERIES_2026,
   EDUAID_CONTENT_BOUNDARY,
 } from "@/data/eduaidWebinarSeries2026";
+import { ICON_JUDGING_WINDOW_LABEL } from "@/config/nominationWindows2026";
 import {
   checkIconBoundary,
   formatIconBoundaryViolations,
@@ -42,7 +43,7 @@ function* walk(p: string): Generator<string> {
 describe("Icon content boundary — Episodes 4 and 7", () => {
   it("the boundary applies to exactly Episodes 4 and 7", () => {
     expect(BOUNDARY_EPISODES.map((e) => e.episode)).toEqual([4, 7]);
-    expect(EDUAID_CONTENT_BOUNDARY.iconJudgingWindow).toContain("24 November 2026");
+    expect(EDUAID_CONTENT_BOUNDARY.iconJudgingWindow).toBe(ICON_JUDGING_WINDOW_LABEL);
   });
 
   it("has a non-empty Icon nominee roster to check against", () => {

@@ -17,7 +17,7 @@ export function GalaBandSection() {
       </div>
       <p className="mx-auto mt-6 max-w-2xl text-white/70">{t("landingLean.programme.scope", "A focused online programme with about 20–30 invited live participants, principally recognising up to nine Africa Education Icons, supported by approved Certificates of Recognition, interviews, documentaries and education-impact media.")}</p>
       <p className="mx-auto mt-4 max-w-2xl text-white/70">{PROGRAMME_PUBLIC_NOTICE}</p>
-      <p className="mx-auto mt-4 max-w-2xl text-white/70">{t("landingLean.programme.noPhysical", "No public physical gala, ticket sale, corporate table or public venue is authorised.")}</p>
+      <p className="mx-auto mt-4 max-w-2xl text-white/70">{t("landingLean.programme.noPhysical", "No public physical gala, ticket sale, corporate table or public venue is currently authorised.")}</p>
       <div className="ed-hero-cta-row" style={{ justifyContent: "center" }}>
         <button type="button" onClick={downloadProgrammeCalendar} className="ed-btn-ghost">{t("landingLean.programme.calendar", "Add to calendar (.ics)")}</button>
         <Link to="/programme/2026" className="ed-btn-primary">{t("landingLean.programme.about", "About the programme →")}</Link>

@@ -7,6 +7,7 @@ import cat05 from "@/assets/school-support/category-05-autism-and-communication.
 import cat06 from "@/assets/school-support/category-06-learning-emotional-and-behavioural.jpg.asset.json";
 import cat07 from "@/assets/school-support/category-07-multiple-and-complex.jpg.asset.json";
 import cat08 from "@/assets/school-support/category-08-inclusive-early-intervention-and-vocational.jpg.asset.json";
+import { PUBLICATION_PENDING } from "@/config/programme";
 
 /** School intervention actions are independent of NESA award nomination. */
 export const SCHOOL_SUPPORT_ACTIONS = {
@@ -17,13 +18,18 @@ export const SCHOOL_SUPPORT_ACTIONS = {
 export const SCHOOL_SUPPORT_ROUTE = "/support-a-special-needs-school";
 export const SCHOOL_SUPPORT_PARTICIPATE_ROUTE = `${SCHOOL_SUPPORT_ROUTE}/participate`;
 
+// TODO(CVO): Confirm school-support verification, intake, public copy and publication approval.
+export const SCHOOL_SUPPORT_VERIFIED = false;
+export const SCHOOL_SUPPORT_PUBLICATION_APPROVED = false;
+export const SCHOOL_SUPPORT_PUBLIC = SCHOOL_SUPPORT_VERIFIED && SCHOOL_SUPPORT_PUBLICATION_APPROVED;
+
 /** CONTENT REQUIRED: supply the authorised NESA-Africa Google Form URL. */
 export const SNS_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfSFHcQc9ehWdnPTfPRyzeMruCVOzVyjyI29uUSRR6E2g1JWw/viewform";
 
 /** Voting remains unavailable until technical and governance approval authorises this flag. */
 export const VOTING_OPEN = false;
 export const SCHOOL_BALLOT_RULES = { maximumSchools: 7, votesPerPersonPerBallot: 1 } as const;
-export const VOTING_PENDING_LABEL = "Voting is not open yet. It opens in September 2027 after approval.";
+export const VOTING_PENDING_LABEL = PUBLICATION_PENDING;
 export const VOTING_OPEN_LABEL = "Vote for a School in Your Region";
 
 export function getSchoolVotingLabel(votingOpen: boolean = VOTING_OPEN): string {

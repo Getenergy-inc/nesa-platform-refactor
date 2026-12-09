@@ -859,7 +859,7 @@ export default function NominateHub2026() {
           </p>
           <div className="mt-8">
             <Button asChild size="lg" className="bg-gold text-charcoal hover:bg-gold/90">
-              <a href="#tier-selector">
+              <a href="#tier-selector" data-preserve-nomination-route="true">
                 Start a Nomination
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>

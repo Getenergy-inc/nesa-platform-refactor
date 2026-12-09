@@ -21,11 +21,9 @@ export const REFACTOR_REDIRECTS_2026: RefactorRedirect[] = [
   { from: "/awards/blue-garnet-2025", to: "/awards/gold-blue-garnet", reason: "2025 → 2026 canonical" },
   { from: "/awards/platinum-2025", to: "/awards/platinum", reason: "2025 → 2026 canonical" },
 
-  // --- Duplicate About / FAQ / Sponsor surfaces ---
+  // --- Duplicate About / Sponsor surfaces ---
   { from: "/about-us", to: "/about", reason: "Duplicate About" },
   { from: "/about/overview", to: "/about", reason: "Duplicate About" },
-  { from: "/faqs", to: "/help", reason: "FAQs consolidated into Help Centre" },
-  { from: "/faq", to: "/contact#faq", reason: "Contact and FAQ consolidated" },
   { from: "/sponsor-us", to: "/sponsors", reason: "Duplicate sponsor landing" },
   { from: "/sponsor/enquire", to: "/sponsors/enquire", reason: "Canonicalise sponsor enquiry" },
   { from: "/become-a-sponsor", to: "/sponsors", reason: "Duplicate sponsor CTA page" },
@@ -73,7 +71,7 @@ export const REFACTOR_REDIRECTS_2026: RefactorRedirect[] = [
   { from: "/gala-2026", to: "/programme/2026", reason: "Canonical Online Awards Gala" },
   { from: "/events/gala", to: "/programme/2026", reason: "Canonical Online Awards Gala" },
   { from: "/events/gala-2026", to: "/programme/2026", reason: "Canonical Online Awards Gala" },
-  { from: "/events/tickets", to: "/media/gala", reason: "No ticket sales" },
+  { from: "/events/tickets", to: "/programme/2026", reason: "No ticket sales" },
   { from: "/events/media-accreditation", to: "/programme/2026", reason: "Online programme" },
   { from: "/events/attendance-request", to: "/programme/2026", reason: "No physical attendance" },
   { from: "/events/calendar", to: "/media#events", reason: "Media events calendar" },

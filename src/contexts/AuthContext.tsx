@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, ReactNode } from "react
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import type { AppRole } from "@/config/roles";
+import { LEGACY_AGC_FEATURES } from "@/config/programme";
 
 interface AuthContextType {
   user: User | null;
@@ -111,13 +112,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         
         // Create referral event for signup
-        await supabase.from("referral_events").insert({
-          referrer_type: referral.owner_type,
-          referrer_id: referral.owner_id,
-          referred_user_id: data.user.id,
-          event_type: "SIGNUP",
-          reward_agc: 10, // Default signup bonus
-        });
+        if (LEGACY_AGC_FEATURES) {
+          await supabase.from("referral_events").insert({
+            referrer_type: referral.owner_type,
+            referrer_id: referral.owner_id,
+            referred_user_id: data.user.id,
+            event_type: "SIGNUP",
+            reward_agc: 10,
+          });
+        }
       } else {
         // Fallback: Check chapters.referral_code directly (for chapter codes like CH-NIG-xxx)
         const { data: chapter } = await supabase
@@ -134,13 +137,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           }).eq("user_id", data.user.id);
           
           // Create referral event for chapter signup
-          await supabase.from("referral_events").insert({
-            referrer_type: "CHAPTER",
-            referrer_id: chapter.id,
-            referred_user_id: data.user.id,
-            event_type: "SIGNUP",
-            reward_agc: 10, // Default signup bonus
-          });
+          if (LEGACY_AGC_FEATURES) {
+            await supabase.from("referral_events").insert({
+              referrer_type: "CHAPTER",
+              referrer_id: chapter.id,
+              referred_user_id: data.user.id,
+              event_type: "SIGNUP",
+              reward_agc: 10,
+            });
+          }
         }
       }
     }

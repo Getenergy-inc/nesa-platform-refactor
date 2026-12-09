@@ -8,18 +8,18 @@ import { InstitutionalCards } from "@/components/dashboard/InstitutionalCards";
 import { AnnouncementsPanel } from "@/components/dashboard/AnnouncementsPanel";
 import { CampaignTimelineCard } from "@/components/dashboard/CampaignTimelineCard";
 import {
-  BalanceCard,
   TransactionsList,
   ReferralCard,
   type RevenueSplit,
 } from "@/components/dashboard/wallet";
 import type { WalletBalance, WalletLedgerEntry, Referral } from "@/types/wallet";
 import { ExploreNomineesCTA } from "@/components/nominees/ExploreNomineesCTA";
+import { LEGACY_AGC_FEATURES } from "@/config/programme";
 
 function DashboardContent() {
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
-  const [balance, setBalance] = useState<WalletBalance | null>(null);
+  const [, setBalance] = useState<WalletBalance | null>(null);
   const [transactions, setTransactions] = useState<WalletLedgerEntry[]>([]);
   const [referral, setReferral] = useState<Referral | null>(null);
   const [totalReferralEarnings, setTotalReferralEarnings] = useState(0);
@@ -28,45 +28,47 @@ function DashboardContent() {
     if (!user) return;
     try {
       setLoading(true);
-      const { data: walletAccount } = await supabase
-        .from("wallet_accounts")
-        .select("id")
-        .eq("owner_type", "USER")
-        .eq("owner_id", user.id)
-        .maybeSingle();
-
-      if (walletAccount) {
-        const { data: balanceData } = await supabase
-          .from("wallet_balances")
-          .select("*")
-          .eq("account_id", walletAccount.id)
+      if (LEGACY_AGC_FEATURES) {
+        const { data: walletAccount } = await supabase
+          .from("wallet_accounts")
+          .select("id")
+          .eq("owner_type", "USER")
+          .eq("owner_id", user.id)
           .maybeSingle();
-        if (balanceData) setBalance(balanceData as WalletBalance);
 
-        const { data: txData } = await supabase
-          .from("wallet_ledger_entries")
+        if (walletAccount) {
+          const { data: balanceData } = await supabase
+            .from("wallet_balances")
+            .select("*")
+            .eq("account_id", walletAccount.id)
+            .maybeSingle();
+          if (balanceData) setBalance(balanceData as WalletBalance);
+
+          const { data: txData } = await supabase
+            .from("wallet_ledger_entries")
+            .select("*")
+            .eq("account_id", walletAccount.id)
+            .order("created_at", { ascending: false })
+            .limit(5);
+          if (txData) setTransactions(txData as WalletLedgerEntry[]);
+        }
+
+        const { data: referralData } = await supabase
+          .from("referrals")
           .select("*")
-          .eq("account_id", walletAccount.id)
-          .order("created_at", { ascending: false })
-          .limit(5);
-        if (txData) setTransactions(txData as WalletLedgerEntry[]);
-      }
-
-      const { data: referralData } = await supabase
-        .from("referrals")
-        .select("*")
-        .eq("owner_type", "USER")
-        .eq("owner_id", user.id)
-        .maybeSingle();
-      if (referralData) {
-        setReferral(referralData as Referral);
-        const { data: eventsData } = await supabase
-          .from("referral_events")
-          .select("reward_agc")
-          .eq("referrer_type", "USER")
-          .eq("referrer_id", user.id);
-        if (eventsData) {
-          setTotalReferralEarnings(eventsData.reduce((s, e) => s + (e.reward_agc || 0), 0));
+          .eq("owner_type", "USER")
+          .eq("owner_id", user.id)
+          .maybeSingle();
+        if (referralData) {
+          setReferral(referralData as Referral);
+          const { data: eventsData } = await supabase
+            .from("referral_events")
+            .select("reward_agc")
+            .eq("referrer_type", "USER")
+            .eq("referrer_id", user.id);
+          if (eventsData) {
+            setTotalReferralEarnings(eventsData.reduce((s, e) => s + (e.reward_agc || 0), 0));
+          }
         }
       }
     } catch (err) {
@@ -104,11 +106,10 @@ function DashboardContent() {
           description="Discover approved educators, innovators, institutions, and changemakers across every region and category."
         />
 
-        {/* Wallet + Referral row */}
-        <div className="grid gap-4 lg:grid-cols-2">
+        {LEGACY_AGC_FEATURES && <div className="grid gap-4 lg:grid-cols-2">
           <TransactionsList transactions={transactions} loading={loading} limit={5} />
           <ReferralCard referral={referral} totalEarnings={totalReferralEarnings} loading={loading} />
-        </div>
+        </div>}
       </div>
     </InstitutionalDashboardLayout>
   );

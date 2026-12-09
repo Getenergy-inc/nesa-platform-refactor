@@ -97,10 +97,8 @@ export function FeaturedChangemakersSection() {
 
         {/* Governance note */}
         <p className="mt-6 text-[11px] sm:text-xs text-white/45 text-center max-w-3xl mx-auto leading-relaxed">
-          Being listed as a nominee does not imply finalist status, jury
-          endorsement, winner status, sponsorship endorsement, or award
-          selection. Nominee status remains subject to verification, evaluation,
-          voting, judging, and governance procedures.
+          Nominee listings do not constitute an official recognition decision.
+          Publication follows applicable verification and governance controls.
         </p>
       </div>
     </section>

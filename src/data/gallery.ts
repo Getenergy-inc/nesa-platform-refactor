@@ -61,7 +61,7 @@ export const GALLERY_CATEGORIES: { id: GalleryCategory; label: string }[] = [
   { id: "honourees", label: "Honourees & Winners" },
   { id: "speakers", label: "Speakers & Hosts" },
   { id: "leaders", label: "Education Leaders" },
-  { id: "gala", label: "Gala & Red Carpet" },
+  { id: "gala", label: "2025 Archive" },
   { id: "behind-the-scenes", label: "Behind the Scenes" },
   { id: "nominees", label: "Nominee Spotlights" },
   { id: "youth", label: "Youth & Community Impact" },

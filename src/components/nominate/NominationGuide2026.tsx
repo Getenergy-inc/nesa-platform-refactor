@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { IntegrityNotice } from "@/components/nominate/IntegrityNotice";
 import { PUBLIC_ACTIONS_2026 } from "@/config/publicActions2026";
 import { CATEGORIES } from "@/config/recognition2026/categories";
+import { NO_PUBLIC_VOTING } from "@/config/programme";
 
 export function NominationGuide2026() {
   const { t } = useTranslation("nomination");
@@ -15,7 +16,7 @@ export function NominationGuide2026() {
     [t("guide.faq.freeQ", "Is it free?"), t("guide.faq.freeA", "Yes.")],
     [t("guide.faq.selfQ", "Can I nominate myself?"), t("guide.faq.selfA", "Organisations yes; individuals where the award allows.")],
     [t("guide.faq.hearQ", "How will I hear back?"), t("guide.faq.hearA", "By email.")],
-    [t("guide.faq.votingQ", "Is there public voting?"), t("guide.faq.votingA", "Not for the 2026 awards.")],
+    ["How are recognition decisions made?", NO_PUBLIC_VOTING],
   ];
   return (
     <div className="space-y-8">

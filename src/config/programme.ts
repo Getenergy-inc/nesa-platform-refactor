@@ -25,9 +25,12 @@ export const PROGRAMME = {
   judgingWeight: { sponsorship: 0, donations: 0, endorsements: 0, media: 0 },
 } as const;
 
+// TODO(CVO): Confirm AGC retirement before changing this default.
+export const LEGACY_AGC_FEATURES = false;
+
 export { AWARD_TIERS } from "@/config/awardCatalogue2026";
 
-/** The baseline count is approved. A reconciled list of names is still required. */
+/** TODO(CVO): Supply the reconciled authoritative 90-subcategory list; do not infer names. */
 export const SUBCATEGORIES: readonly { slug: string; name: string; awardSlug: string }[] = [];
 
 export const PUBLIC_NOMINATION_STATUSES = [
@@ -89,11 +92,11 @@ export const PROHIBITED_TERMS = [
 ] as const;
 
 /** Optional public HTTPS Google Forms URL. No credential belongs in a Vite variable. */
-export const NOMINATION_FORM_URL = getConfiguredNominationFormUrl(import.meta.env.VITE_NOMINATION_FORM_URL);
+export const NOMINATION_FORM_URL = getConfiguredNominationFormUrl(import.meta.env?.VITE_NOMINATION_FORM_URL);
 
 export const PROGRAMME_END_DATE = onlineProgrammeDate;
 
-/** The calendar-day boundary in West Africa Time. The programme start time is pending. */
+/** The calendar-day boundary in West Africa Time. TODO(CVO): Confirm the programme start time. */
 export const GALA_COUNTDOWN_DATETIME = `${onlineProgrammeDate}T00:00:00+01:00`;
 export const GALA_COUNTDOWN_TARGET = new Date(GALA_COUNTDOWN_DATETIME);
 
@@ -134,4 +137,4 @@ export const NO_PUBLIC_VOTING = "No public voting in 2026.";
 export const NO_RECIPIENT_LIST = "2026 recognition decisions are in progress. No recipient list has been published.";
 export const PUBLICATION_PENDING = "Under review—publication pending.";
 export const NO_AUTHORISED_RECORDS = "No authorised records are available in this section yet.";
-export const FUTURE_PROGRAMME_NOTICE = "This page describes a proposed future programme evolution. The 2026 recognition process has no public voting. Future rules will apply only after formal approval and publication.";
+export const FUTURE_PROGRAMME_NOTICE = `This page describes a proposed future programme evolution. ${NO_PUBLIC_VOTING} Future rules will apply only after formal approval and publication.`;

@@ -35,7 +35,7 @@ const GalleryLanding = () => {
         <title>Media Gallery | NESA Africa — Moments, Honourees & Impact</title>
         <meta
           name="description"
-          content="Cinematic gallery of NESA Africa award ceremonies, honourees, education leaders, gala moments and continental impact stories."
+          content="NESA-Africa Media documents education ideas, contributions and learning."
         />
         <meta property="og:title" content="NESA Africa Media Gallery" />
         <meta

@@ -79,7 +79,7 @@ export const awardTVShows: AwardTVShow[] = [
     showName: "TV Showcase 2 — Icon + Gold-Blue Garnet",
     pairing: "Icon + Gold-Blue Garnet",
     description:
-      "Africa Education Icon lifetime honours alongside the Gold-Blue Garnet competitive track — legacy documentaries, finalist profiles and Gala countdown.",
+      "Africa Education Icon lifetime honours and approved education-impact media.",
     segments: [
       {
         id: "icon",
@@ -90,7 +90,7 @@ export const awardTVShows: AwardTVShow[] = [
       {
         id: "gold-blue-garnet",
         title: "Gold-Blue Garnet",
-        focus: "Regional spotlights, finalist profiles, jury insights and Gala countdown.",
+        focus: "Regional education-impact stories and programme updates.",
         episodes: 21,
       },
     ],
@@ -98,7 +98,7 @@ export const awardTVShows: AwardTVShow[] = [
     videoUrl: "https://www.youtube.com/embed/Hdu_qlFLfrQ",
     duration: "3 hours",
     episodes: 30,
-    features: ["Finalist profiles", "Legacy interviews", "Gala countdown"],
+    features: ["Education-impact stories", "Authorised interviews", "Programme updates"],
     socialLinks: sharedSocialLinks,
   },
 ];

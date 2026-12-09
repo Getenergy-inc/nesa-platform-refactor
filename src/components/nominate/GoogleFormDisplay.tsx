@@ -38,6 +38,8 @@ export function GoogleFormDisplay({
 }: Props) {
   const isActive =
     status === "Active" && Boolean(formEmbedUrl) && Boolean(formPublicUrl);
+  const offlineVerification =
+    import.meta.env.VITE_OFFLINE_VERIFICATION === "true";
 
   if (status === "Closed") {
     return (
@@ -135,19 +137,25 @@ export function GoogleFormDisplay({
         </div>
       ) : null}
 
-      <div className="rounded-2xl overflow-hidden border border-gold/20 bg-white">
-        <iframe
-          src={formEmbedUrl}
-          title={title}
-          width="100%"
-          height={1600}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          className="w-full min-h-[1200px] md:min-h-[1600px]"
-        >
-          Loading…
-        </iframe>
-      </div>
+      {offlineVerification ? (
+        <p role="status" className="text-sm text-white/70">
+          The external form embed is disabled during isolated verification.
+        </p>
+      ) : (
+        <div className="rounded-2xl overflow-hidden border border-gold/20 bg-white">
+          <iframe
+            src={formEmbedUrl}
+            title={title}
+            width="100%"
+            height={1600}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className="w-full min-h-[1200px] md:min-h-[1600px]"
+          >
+            Loading…
+          </iframe>
+        </div>
+      )}
     </div>
   );
 }

@@ -18,7 +18,7 @@
 // Payment ownership is NOT defined here — it is read from SERVICE_OWNERS in
 // `src/config/brandHierarchy.ts`. Do not fork those rules.
 
-import { PROGRAMME_END_LABEL, PROGRAMME_END_LONG_LABEL } from "@/config/programme";
+import { LEGACY_AGC_FEATURES, PROGRAMME_END_LABEL, PROGRAMME_END_LONG_LABEL } from "@/config/programme";
 import { AFRICA_REGIONS, type AfricaRegionDefinition } from "@/config/regions/africaRegions";
 
 /* -------------------------------------------------------------------------- */
@@ -81,13 +81,13 @@ export interface ImpactPriorityCard {
 }
 
 export const IMPACT_PRIORITY_CARDS: ImpactPriorityCard[] = [
-  {
+  ...(LEGACY_AGC_FEATURES ? [{
     id: "rebuild",
     title: "Rebuild My School Africa",
     tagline: "Transform a school. Change an education environment.",
     cta: "Rebuild a School →",
     href: "/eduaid-africa/rebuild-my-school",
-  },
+  }] : []),
   {
     id: "special-needs",
     title: "Support a Special-Needs School",
@@ -110,7 +110,7 @@ export const IMPACT_PRIORITY_CARDS: ImpactPriorityCard[] = [
 
 export const IMPACT_NAV_ITEMS: { label: string; href: string }[] = [
   { label: "Education Social Impact Overview", href: "/impact" },
-  { label: "Rebuild My School Africa", href: "/eduaid-africa/rebuild-my-school" },
+  ...(LEGACY_AGC_FEATURES ? [{ label: "Rebuild My School Africa", href: "/eduaid-africa/rebuild-my-school" }] : []),
   { label: "Support a Special-Needs School", href: "/impact/special-needs-schools" },
   { label: "Regional School Interventions", href: "/impact/regional" },
   { label: "Afri-EduTourism 2027", href: "/afri-edutourism" },
@@ -291,11 +291,11 @@ export const FRIENDS_CTAS: { label: string; description: string; href: string }[
     description: "Join the global community supporting education impact.",
     href: "/donate",
   },
-  {
+  ...(LEGACY_AGC_FEATURES ? [{
     label: "Fund an Education Intervention",
     description: "Support a verified school, learner, teacher or community intervention.",
     href: "/eduaid-africa/rebuild-my-school",
-  },
+  }] : []),
   {
     label: "See the Impact",
     description: "Explore projects, impact stories and published reports.",

@@ -15,10 +15,17 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import {
   MASTER_TIMELINE_2026,
+  MASTER_TIMELINE_CHRONOLOGICAL,
   MASTER_TIMELINE_NOMINATION_WINDOWS,
   MASTER_TIMELINE_PUBLIC_NOTICE,
   type MasterTimelineEntry,
 } from "@/data/masterTimeline2026";
+import {
+  NOMINATIONS_CLOSE_ISO,
+  NOMINATIONS_OPEN_ISO,
+  NOMINATIONS_OPEN_LABEL,
+  NOMINATION_WINDOW_LABEL,
+} from "@/config/nominationWindows2026";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
@@ -47,7 +54,7 @@ export function parseDateLabel(label: string): ParsedLabel {
 
   let rest = label.replace(/^From\s+/i, "").trim();
   let weekday: string | undefined;
-  const wd = rest.match(/^(\w+day),\s*/);
+  const wd = rest.match(/^(\w+day),?\s+/);
   if (wd && WEEKDAYS.includes(wd[1])) {
     weekday = wd[1];
     rest = rest.slice(wd[0].length);
@@ -131,25 +138,8 @@ describe("Timeline date validation — labels match their ISO periods", () => {
   });
 
   it("is published in chronological order by start date", () => {
-    const starts = MASTER_TIMELINE_2026.map((e) => new Date(e.startsAt).getTime());
-    const sorted = [...starts].sort((a, b) => a - b);
-    const offenders = MASTER_TIMELINE_2026.filter(
-      (e, i) => starts[i] !== sorted[i],
-    ).map((e) => `${e.id} (${e.dateLabel})`);
-    // Podcast/webinar strands interleave by track, so allow the documented
-    // grouping but keep the overall sequence monotonic within each track.
-    const byTrack = new Map<string, number[]>();
-    for (const e of MASTER_TIMELINE_2026) {
-      const list = byTrack.get(e.track) ?? [];
-      list.push(new Date(e.startsAt).getTime());
-      byTrack.set(e.track, list);
-    }
-    for (const [track, list] of byTrack) {
-      expect(
-        list.every((v, i) => i === 0 || v >= list[i - 1]),
-        `${track} track is out of order (${offenders.join(", ")})`,
-      ).toBe(true);
-    }
+    const starts = MASTER_TIMELINE_CHRONOLOGICAL.map((entry) => new Date(entry.startsAt).getTime());
+    expect(starts).toEqual([...starts].sort((a, b) => a - b));
   });
 });
 
@@ -163,9 +153,9 @@ describe("Timeline anchors — Complete Timeline Set source values", () => {
   const CASES: [string, string, string | undefined][] = [
     ["pre-launch", "2026-07-08", "2026-09-06"],
     ["nrc-member-onboarding", "2026-08-08", "2026-09-04"],
-    ["public-nominations-open", "2026-09-06", undefined],
-    ["icon-nominations", "2026-09-06", "2026-10-06"],
-    ["tier234-nominations", "2026-09-06", "2026-11-21"],
+    ["public-nominations-open", NOMINATIONS_OPEN_ISO, undefined],
+    ["icon-nominations", NOMINATIONS_OPEN_ISO, NOMINATIONS_CLOSE_ISO],
+    ["tier234-nominations", NOMINATIONS_OPEN_ISO, NOMINATIONS_CLOSE_ISO],
     ["icon-judges-onboarding", "2026-10-06", "2026-10-19"],
     ["nrc-icon-review", "2026-10-07", "2026-10-20"],
     ["gold-blue-garnet-verification", "2026-09-23", "2026-12-13"],
@@ -196,15 +186,15 @@ describe("Timeline anchors — Complete Timeline Set source values", () => {
     const byId = Object.fromEntries(
       MASTER_TIMELINE_NOMINATION_WINDOWS.map((w) => [w.id, w]),
     );
-    expect(byId.icon.window).toBe("6 September – 6 October 2026");
+    expect(byId.icon.window).toBe(NOMINATION_WINDOW_LABEL);
     for (const id of ["gold-blue-garnet", "platinum", "influencer"]) {
-      expect(byId[id].window, id).toBe("6 September – 21 November 2026");
+      expect(byId[id].window, id).toBe(NOMINATION_WINDOW_LABEL);
     }
   });
 
-  it("the public notice opens nominations on 6 September 2026", () => {
-    expect(isoDay(MASTER_TIMELINE_PUBLIC_NOTICE.effectiveDate)).toBe("2026-09-06");
-    expect(MASTER_TIMELINE_PUBLIC_NOTICE.title).toContain("6 September 2026");
+  it("the public notice opens nominations on the canonical date", () => {
+    expect(isoDay(MASTER_TIMELINE_PUBLIC_NOTICE.effectiveDate)).toBe(NOMINATIONS_OPEN_ISO);
+    expect(MASTER_TIMELINE_PUBLIC_NOTICE.title).toContain(NOMINATIONS_OPEN_LABEL);
   });
 });
 

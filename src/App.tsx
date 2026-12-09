@@ -1,4 +1,5 @@
 import { CORRECTION_REDIRECTS } from "@/config/publicRoutePaths";
+import { LEGACY_AGC_FEATURES } from "@/config/programme";
 import { PublicRouteMetadata } from "@/components/seo/PublicRouteMetadata";
 import LeanImpactPage from "@/pages/impact/LeanImpactPage";
 import { Toaster } from "@/components/ui/toaster";
@@ -238,6 +239,14 @@ import EduAidJournal from "./pages/journal/EduAidJournal";
 import ImpactStories from "./pages/impact/ImpactStories";
 import FriendsOfEduAidAfrica from "./pages/impact/FriendsOfEduAidAfrica";
 import SponsorsPartners from "./pages/sponsors/SponsorsPartners";
+import GFAWzipWallet from "./pages/GFAWzipWallet";
+import WalletPage from "./pages/Wallet";
+import Shop from "./pages/shop/Shop";
+import ShopCart from "./pages/shop/Cart";
+import ShopCheckout from "./pages/shop/Checkout";
+import ShopBulkOrders from "./pages/shop/BulkOrders";
+import ShopOrderConfirmation from "./pages/shop/OrderConfirmation";
+import ShopProductDetail from "./pages/shop/ProductDetail";
 import EndorsementsPage from "./pages/endorsements/EndorsementsPage";
 import ChaptersConsolidated from "./pages/chapters/ChaptersConsolidated";
 import SCEFLocalChapters from "./pages/chapters/SCEFLocalChapters";
@@ -554,19 +563,19 @@ const App = () => (
                   <Route path="/signup" element={<Navigate to="/register" replace />} />
 
                   {/* Sponsor NESA-Africa 2026 — premium partnership ecosystem */}
-                  <Route path="/sponsor" element={<SponsorHub />} />
-                  <Route path="/sponsorship-packages" element={<SponsorshipPackages />} />
-                  <Route path="/sponsorship" element={<Navigate to="/sponsorship-packages" replace />} />
-                  <Route path="/sponsor/packages" element={<Navigate to="/sponsorship-packages" replace />} />
-                  <Route path="/sponsor/:slug" element={<SponsorCategoryPage />} />
+                  <Route path="/sponsor" element={LEGACY_AGC_FEATURES ? <SponsorHub /> : <Navigate to="/" replace />} />
+                  <Route path="/sponsorship-packages" element={LEGACY_AGC_FEATURES ? <SponsorshipPackages /> : <Navigate to="/" replace />} />
+                  <Route path="/sponsorship" element={<Navigate to={LEGACY_AGC_FEATURES ? "/sponsorship-packages" : "/"} replace />} />
+                  <Route path="/sponsor/packages" element={<Navigate to={LEGACY_AGC_FEATURES ? "/sponsorship-packages" : "/"} replace />} />
+                  <Route path="/sponsor/:slug" element={LEGACY_AGC_FEATURES ? <SponsorCategoryPage /> : <Navigate to="/" replace />} />
                   {/* Sponsor legacy */}
                   <Route path="/our-sponsors" element={<Navigate to="/sponsors" replace />} />
                   <Route path="/our-partners" element={<Navigate to="/sponsors" replace />} />
                   <Route path="/partner" element={<Navigate to="/sponsors" replace />} />
                   {/* /partners has its own dedicated page — do not redirect */}
                   <Route path="/partnerships" element={<Navigate to="/sponsors" replace />} />
-                  <Route path="/become-a-sponsor" element={<Navigate to="/sponsor" replace />} />
-                  <Route path="/become-sponsor" element={<Navigate to="/sponsor" replace />} />
+                  <Route path="/become-a-sponsor" element={<Navigate to={LEGACY_AGC_FEATURES ? "/sponsor" : "/"} replace />} />
+                  <Route path="/become-sponsor" element={<Navigate to={LEGACY_AGC_FEATURES ? "/sponsor" : "/"} replace />} />
 
 
                   {/* Master-register canonical aliases → existing implementations
@@ -611,7 +620,13 @@ const App = () => (
                   <Route path="/jury" element={<Navigate to="/judges" replace />} />
                   <Route path="/music" element={<Navigate to="/media" replace />} />
                   <Route path="/media/nesa-tv" element={<Navigate to="/media/tv" replace />} />
-                  <Route path="/dashboard/wallet" element={<Navigate to="/dashboard" replace />} />
+                  <Route path="/dashboard/wallet" element={LEGACY_AGC_FEATURES ? <ProtectedRoute requiredRoles={["user"]}><WalletPage /></ProtectedRoute> : <Navigate to="/" replace />} />
+                  <Route path="/wallet/top-up" element={<Navigate to={LEGACY_AGC_FEATURES ? "/wallet" : "/"} replace />} />
+                  <Route path="/wallet/topup" element={<Navigate to={LEGACY_AGC_FEATURES ? "/wallet" : "/"} replace />} />
+                  <Route path="/top-up" element={<Navigate to={LEGACY_AGC_FEATURES ? "/wallet" : "/"} replace />} />
+                  <Route path="/topup" element={<Navigate to={LEGACY_AGC_FEATURES ? "/wallet" : "/"} replace />} />
+                  <Route path="/claim" element={<Navigate to={LEGACY_AGC_FEATURES ? "/education-enablers/claim-profile" : "/"} replace />} />
+                  <Route path="/claim-profile" element={<Navigate to={LEGACY_AGC_FEATURES ? "/education-enablers/claim-profile" : "/"} replace />} />
                   <Route path="/earn-credits" element={<Navigate to="/" replace />} />
                   <Route path="/volunteer-bod" element={<Navigate to="/volunteer" replace />} />
                   <Route path="/policies/coi" element={<Navigate to="/policies" replace />} />
@@ -649,7 +664,7 @@ const App = () => (
                   <Route path="/education-enablers/edtech/:slug" element={<SlugRedirect to={(s) => `/education-enablers?edtech=${s}`} />} />
                   <Route path="/education-enablers/edtech/regions" element={<Navigate to="/education-enablers?filter=edtech" replace />} />
                   <Route path="/education-enablers/edtech/prospects" element={<Navigate to="/education-enablers?filter=edtech" replace />} />
-                  <Route path="/education-enablers/claim-profile" element={<Navigate to="/education-enablers?action=claim" replace />} />
+                  <Route path="/education-enablers/claim-profile" element={<Navigate to={LEGACY_AGC_FEATURES ? "/education-enablers?action=claim" : "/"} replace />} />
                   <Route path="/education-enablers/submit-evidence" element={<Navigate to="/education-enablers?action=evidence" replace />} />
                   <Route path="/education-enablers/verification" element={<Navigate to="/governance#verification" replace />} />
 
@@ -695,7 +710,7 @@ const App = () => (
                   <Route path="/organizations" element={<Navigate to="/education-enablers" replace />} />
                   <Route path="/enabler-database" element={<Navigate to="/education-enablers" replace />} />
                   <Route path="/partner" element={<Navigate to="/get-involved/partner" replace />} />
-                  <Route path="/sponsor" element={<Navigate to="/sponsors" replace />} />
+                  <Route path="/sponsor" element={LEGACY_AGC_FEATURES ? <SponsorHub /> : <Navigate to="/" replace />} />
 
 
 
@@ -810,7 +825,7 @@ const App = () => (
                   />
                   <Route path="/friends-of-eduaid-africa" element={<Navigate to="/impact/friends-of-eduaid-africa" replace />} />
                   <Route path="/impact/regional-school-intervention" element={<Navigate to="/impact/regional" replace />} />
-                  <Route path="/impact/rebuild-my-school-africa" element={<Navigate to="/eduaid-africa/rebuild-my-school" replace />} />
+                  <Route path="/impact/rebuild-my-school-africa" element={<Navigate to={LEGACY_AGC_FEATURES ? "/eduaid-africa/rebuild-my-school" : "/"} replace />} />
                   <Route
                     path="/impact/nominate-school"
                     element={
@@ -1106,7 +1121,7 @@ const App = () => (
                   <Route path="/help-me-choose" element={<Navigate to="/nominate/help-me-choose" replace />} />
                   <Route path="/education-enablers" element={<Navigate to="/nominees" replace />} />
                   <Route path="/special-needs" element={<WithLayout><EduAid /></WithLayout>} />
-                  <Route path="/rebuild-my-school" element={<WithLayout><Rebuild /></WithLayout>} />
+                  <Route path="/rebuild-my-school" element={LEGACY_AGC_FEATURES ? <WithLayout><Rebuild /></WithLayout> : <Navigate to="/" replace />} />
                   {/* Stage 6 — Legacy recognition redirects (data-driven). */}
                   {LEGACY_RECOGNITION_REDIRECTS.map((r) => (
                     <Route key={r.from} path={r.from} element={<RedirectRoute to={r.to} />} />
@@ -1242,24 +1257,24 @@ const App = () => (
                       </WithLayout>
                     }
                   />
-                  <Route path="/media/gala" element={<WithLayout><GalaConsolidated /></WithLayout>} />
+                  <Route path="/programme/2026" element={<WithLayout><GalaConsolidated /></WithLayout>} />
 
-                  {/* Public commerce is retired in 2026; admin records are preserved. */}
-                  <Route path="/shop" element={<Navigate to="/impact" replace />} />
-                  <Route path="/shop/cart" element={<Navigate to="/impact" replace />} />
-                  <Route path="/shop/checkout" element={<Navigate to="/impact" replace />} />
-                  <Route path="/shop/bulk-orders" element={<Navigate to="/impact" replace />} />
-                  <Route path="/shop/orders/:id" element={<Navigate to="/impact" replace />} />
-                  <Route path="/shop/:slug" element={<Navigate to="/impact" replace />} />
-                  <Route path="/merchandise" element={<Navigate to="/impact" replace />} />
-                  <Route path="/merch" element={<Navigate to="/impact" replace />} />
-                  <Route path="/store" element={<Navigate to="/impact" replace />} />
-                  <Route path="/buy-merchandise" element={<Navigate to="/impact" replace />} />
-                  <Route path="/shop-now" element={<Navigate to="/impact" replace />} />
-                  <Route path="/cart" element={<Navigate to="/impact" replace />} />
-                  <Route path="/checkout" element={<Navigate to="/impact" replace />} />
-                  <Route path="/orders/:id" element={<Navigate to="/impact" replace />} />
-                  <Route path="/bulk-orders" element={<Navigate to="/impact" replace />} />
+                  {/* Legacy commerce stays available only behind the CVO-controlled feature flag. */}
+                  <Route path="/shop" element={LEGACY_AGC_FEATURES ? <Shop /> : <Navigate to="/" replace />} />
+                  <Route path="/shop/cart" element={LEGACY_AGC_FEATURES ? <ShopCart /> : <Navigate to="/" replace />} />
+                  <Route path="/shop/checkout" element={LEGACY_AGC_FEATURES ? <ShopCheckout /> : <Navigate to="/" replace />} />
+                  <Route path="/shop/bulk-orders" element={LEGACY_AGC_FEATURES ? <ShopBulkOrders /> : <Navigate to="/" replace />} />
+                  <Route path="/shop/orders/:id" element={LEGACY_AGC_FEATURES ? <ShopOrderConfirmation /> : <Navigate to="/" replace />} />
+                  <Route path="/shop/:slug" element={LEGACY_AGC_FEATURES ? <ShopProductDetail /> : <Navigate to="/" replace />} />
+                  <Route path="/merchandise" element={<Navigate to={LEGACY_AGC_FEATURES ? "/shop" : "/"} replace />} />
+                  <Route path="/merch" element={<Navigate to={LEGACY_AGC_FEATURES ? "/shop" : "/"} replace />} />
+                  <Route path="/store" element={<Navigate to={LEGACY_AGC_FEATURES ? "/shop" : "/"} replace />} />
+                  <Route path="/buy-merchandise" element={<Navigate to={LEGACY_AGC_FEATURES ? "/shop" : "/"} replace />} />
+                  <Route path="/shop-now" element={<Navigate to={LEGACY_AGC_FEATURES ? "/shop" : "/"} replace />} />
+                  <Route path="/cart" element={<Navigate to={LEGACY_AGC_FEATURES ? "/shop/cart" : "/"} replace />} />
+                  <Route path="/checkout" element={<Navigate to={LEGACY_AGC_FEATURES ? "/shop/checkout" : "/"} replace />} />
+                  <Route path="/orders/:id" element={LEGACY_AGC_FEATURES ? <ShopOrderConfirmation /> : <Navigate to="/" replace />} />
+                  <Route path="/bulk-orders" element={<Navigate to={LEGACY_AGC_FEATURES ? "/shop/bulk-orders" : "/"} replace />} />
 
                   {/* Auth - standalone layout (dark branded) */}
                   <Route path="/login" element={<Login />} />
@@ -1439,16 +1454,16 @@ const App = () => (
                   <Route path="/nominees/:slug" element={<WithLayout><PublicNomineeProfile /></WithLayout>} />
                   <Route path="/directory" element={<WithLayout><NomineeDirectoryPage /></WithLayout>} />
                   <Route path="/directory/:slug" element={<WithLayout><PublicNomineeProfile /></WithLayout>} />
-                  <Route path="/gfawzip" element={<Navigate to="/" replace />} />
-                  <Route path="/gfawzip/links" element={<Navigate to="/" replace />} />
-                  <Route path="/wallet/gfawzip" element={<Navigate to="/" replace />} />
-                  <Route path="/payments/gfawzip" element={<Navigate to="/" replace />} />
-                  <Route path="/getfinance" element={<Navigate to="/" replace />} />
-                  <Route path="/gfawzip-wallet" element={<Navigate to="/" replace />} />
+                  <Route path="/gfawzip" element={LEGACY_AGC_FEATURES ? <GFAWzipWallet /> : <Navigate to="/" replace />} />
+                  <Route path="/gfawzip/links" element={<Navigate to={LEGACY_AGC_FEATURES ? "/gfawzip" : "/"} replace />} />
+                  <Route path="/wallet/gfawzip" element={LEGACY_AGC_FEATURES ? <GFAWzipWallet /> : <Navigate to="/" replace />} />
+                  <Route path="/payments/gfawzip" element={<Navigate to={LEGACY_AGC_FEATURES ? "/gfawzip" : "/"} replace />} />
+                  <Route path="/getfinance" element={<Navigate to={LEGACY_AGC_FEATURES ? "/gfawzip" : "/"} replace />} />
+                  <Route path="/gfawzip-wallet" element={<Navigate to={LEGACY_AGC_FEATURES ? "/gfawzip" : "/"} replace />} />
                   <Route path="/links" element={<Navigate to="/" replace />} />
-                  <Route path="/wallet" element={<Navigate to="/" replace />} />
+                  <Route path="/wallet" element={LEGACY_AGC_FEATURES ? <GFAWzipWallet /> : <Navigate to="/" replace />} />
                   <Route path="/sponsors" element={<WithLayout><SponsorsPartners /></WithLayout>} />
-                  <Route path="/sponsors/:slug" element={<SponsorLanding />} />
+                  <Route path="/sponsors/:slug" element={LEGACY_AGC_FEATURES ? <SponsorLanding /> : <Navigate to="/sponsors" replace />} />
                   <Route path="/results" element={<Navigate to="/awards" replace />} />
 
                   {/* Dashboards - use their own layout */}
@@ -1635,14 +1650,14 @@ const App = () => (
                   />
 
                   {/* OLC Coordinator Routes - use their own layout */}
-                  <Route path="/olc/dashboard" element={<OLCDashboard />} />
-                  <Route path="/olc/members" element={<OLCMembers />} />
-                  <Route path="/olc/wallet" element={<OLCWallet />} />
-                  <Route path="/olc/settlements" element={<OLCSettlements />} />
+                  <Route path="/olc/dashboard" element={LEGACY_AGC_FEATURES ? <OLCDashboard /> : <Navigate to="/" replace />} />
+                  <Route path="/olc/members" element={LEGACY_AGC_FEATURES ? <OLCMembers /> : <Navigate to="/" replace />} />
+                  <Route path="/olc/wallet" element={LEGACY_AGC_FEATURES ? <OLCWallet /> : <Navigate to="/" replace />} />
+                  <Route path="/olc/settlements" element={LEGACY_AGC_FEATURES ? <OLCSettlements /> : <Navigate to="/" replace />} />
 
                   {/* Admin Routes - use their own layout */}
                   <Route path="/admin" element={<ProtectedRoute requiredRoles={["admin"]}><AdminDashboard /></ProtectedRoute>} />
-                  <Route path="/admin/orders" element={<ProtectedRoute requiredRoles={["admin"]}><AdminOrders /></ProtectedRoute>} />
+                  <Route path="/admin/orders" element={LEGACY_AGC_FEATURES ? <ProtectedRoute requiredRoles={["admin"]}><AdminOrders /></ProtectedRoute> : <Navigate to="/" replace />} />
                   <Route path="/admin/impact" element={<ProtectedRoute requiredRoles={["admin"]}><AdminImpact /></ProtectedRoute>} />
                   <Route
                     path="/admin/nominee-images"
@@ -1657,8 +1672,11 @@ const App = () => (
                     element={<ProtectedRoute requiredRoles={["admin"]}><AdminBareShell><AdminNomineeProfiles /></AdminBareShell></ProtectedRoute>}
                   />
                   <Route path="/admin/voting" element={<ProtectedRoute requiredRoles={["admin"]}><Navigate to="/admin" replace /></ProtectedRoute>} />
-                  <Route path="/admin/rebuild" element={<ProtectedRoute requiredRoles={["admin"]}><AdminRebuild /></ProtectedRoute>} />
-                  <Route path="/admin/edx" element={<ProtectedRoute requiredRoles={["admin"]}><AdminEDXAnalytics /></ProtectedRoute>} />
+                  <Route path="/admin/rebuild" element={LEGACY_AGC_FEATURES ? <ProtectedRoute requiredRoles={["admin"]}><AdminRebuild /></ProtectedRoute> : <Navigate to="/" replace />} />
+                  <Route path="/admin/edx" element={LEGACY_AGC_FEATURES ? <ProtectedRoute requiredRoles={["admin"]}><AdminEDXAnalytics /></ProtectedRoute> : <Navigate to="/" replace />} />
+                  <Route path="/admin/finance" element={<Navigate to="/" replace />} />
+                  <Route path="/admin/agc" element={<Navigate to="/" replace />} />
+                  <Route path="/admin/transactions" element={<Navigate to="/" replace />} />
                   <Route path="/admin/contributor-photos" element={<ProtectedRoute requiredRoles={["admin"]}><AdminContributorPhotos /></ProtectedRoute>} />
                   <Route path="/admin/contributors" element={<ProtectedRoute requiredRoles={["admin"]}><AdminContributorsCMS /></ProtectedRoute>} />
                   <Route path="/admin/volunteers" element={<ProtectedRoute requiredRoles={["admin"]}><AdminVolunteersCMS /></ProtectedRoute>} />
@@ -1707,27 +1725,23 @@ const App = () => (
 
                   <Route
                     path="/rebuild"
-                    element={
-                      <WithLayout>
-                        <Rebuild />
-                      </WithLayout>
-                    }
+                    element={LEGACY_AGC_FEATURES ? <WithLayout><Rebuild /></WithLayout> : <Navigate to="/" replace />}
                   />
                   <Route
                     path="/eduaid-africa/rebuild-my-school"
-                    element={
+                    element={LEGACY_AGC_FEATURES ? (
                       <WithLayout>
                         <RebuildHubPage />
                       </WithLayout>
-                    }
+                    ) : <Navigate to="/" replace />}
                   />
                   <Route
                     path="/eduaid-africa/rebuild-my-school/:regionSlug"
-                    element={
+                    element={LEGACY_AGC_FEATURES ? (
                       <WithLayout>
                         <RebuildRegionalPortal />
                       </WithLayout>
-                    }
+                    ) : <Navigate to="/" replace />}
                   />
                   {/* Judges Arena routes are declared as one consolidated block
                       further below so the protected arena paths are never

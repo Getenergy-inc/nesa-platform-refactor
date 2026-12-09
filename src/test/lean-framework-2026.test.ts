@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MASTER_AWARDS, MASTER_COUNTS } from "@/config/awardMaster2026";
-import { PROGRAMME_PUBLIC_NOTICE } from "@/config/programme";
+import { PROGRAMME_PUBLIC_NOTICE, PUBLICATION_PENDING } from "@/config/programme";
 import { PUBLIC_ACTIONS_2026 } from "@/config/publicActions2026";
 import { REFACTOR_REDIRECTS_2026 } from "@/config/refactorRedirects2026";
 import { COUNTRY_MAP_APPROVED, SNS_CATEGORIES, SNS_MAP_DRAFT_NOTE, VOTING_OPEN, VOTING_PENDING_LABEL } from "@/config/schoolSupport";
@@ -27,7 +27,7 @@ describe("approved lean framework", () => {
   it("lists 14 support categories and keeps regional selection closed", () => {
     expect(SNS_CATEGORIES).toHaveLength(14);
     expect(VOTING_OPEN).toBe(false);
-    expect(VOTING_PENDING_LABEL).toBe("Regional school participation opens in September 2027, subject to verification and approval");
+    expect(VOTING_PENDING_LABEL).toBe(PUBLICATION_PENDING);
     expect(VOTING_PENDING_LABEL).not.toMatch(/voting/i);
   });
 

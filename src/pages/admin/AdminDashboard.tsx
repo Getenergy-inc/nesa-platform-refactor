@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useRegionNomineeCounts } from "@/hooks/useRegionNomineeCounts";
 import { toast } from "sonner";
+import { LEGACY_AGC_FEATURES } from "@/config/programme";
 import {
   FinanceOverviewCard,
   RevenueByCategoryCard,
@@ -93,16 +94,18 @@ export default function AdminDashboard() {
     setLoading(true);
     try {
       await Promise.all([
-        loadFinanceData(),
+        ...(LEGACY_AGC_FEATURES ? [
+          loadFinanceData(),
+          loadChapterPerformance(),
+          loadAmbassadorPerformance(),
+          loadRevenueSplits(),
+          loadDisbursementRuns(),
+          loadProviderStatus(),
+        ] : []),
         loadNominationTrends(),
-        loadChapterPerformance(),
-        loadAmbassadorPerformance(),
         loadVoteLogs(1),
-        loadRevenueSplits(),
-        loadDisbursementRuns(),
         loadStages(),
         loadAuditLogs(1),
-        loadProviderStatus(),
       ]);
     } catch (error) {
       console.error("Failed to load dashboard data:", error);
@@ -400,17 +403,19 @@ export default function AdminDashboard() {
       title="Super Admin Dashboard"
       breadcrumbs={[{ label: "Admin" }]}
     >
-      <Tabs defaultValue="finance" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5 lg:w-auto lg:inline-flex">
-          <TabsTrigger value="finance">Finance</TabsTrigger>
+      <Tabs defaultValue={LEGACY_AGC_FEATURES ? "finance" : "monitoring"} className="space-y-6">
+        <TabsList className={LEGACY_AGC_FEATURES
+          ? "grid w-full grid-cols-2 sm:grid-cols-5 lg:w-auto lg:inline-flex"
+          : "grid w-full grid-cols-2 sm:grid-cols-3 lg:w-auto lg:inline-flex"}>
+          {LEGACY_AGC_FEATURES && <TabsTrigger value="finance">Finance</TabsTrigger>}
           <TabsTrigger value="monitoring">Monitoring</TabsTrigger>
-          <TabsTrigger value="disbursements">Disbursements</TabsTrigger>
+          {LEGACY_AGC_FEATURES && <TabsTrigger value="disbursements">Disbursements</TabsTrigger>}
           <TabsTrigger value="stages">Stages</TabsTrigger>
           <TabsTrigger value="compliance">Compliance</TabsTrigger>
         </TabsList>
 
         {/* Finance Tab */}
-        <TabsContent value="finance" className="space-y-6">
+        {LEGACY_AGC_FEATURES && <TabsContent value="finance" className="space-y-6">
           <FinanceOverviewCard data={financeData} loading={loading} />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <RevenueByCategoryCard data={financeData} loading={loading} />
@@ -420,13 +425,13 @@ export default function AdminDashboard() {
               onUpdateRate={handleUpdateFXRate}
             />
           </div>
-        </TabsContent>
+        </TabsContent>}
 
         {/* Monitoring Tab */}
         <TabsContent value="monitoring" className="space-y-6">
           <RegionNomineeStatsCard />
           <NominationTrendsCard data={nominationTrends} loading={loading} />
-          <TopPerformersCard chapters={chapters} ambassadors={ambassadors} loading={loading} />
+          {LEGACY_AGC_FEATURES && <TopPerformersCard chapters={chapters} ambassadors={ambassadors} loading={loading} />}
           <VoteLogsCard
             logs={voteLogs}
             riskFlags={riskFlags}
@@ -438,7 +443,7 @@ export default function AdminDashboard() {
         </TabsContent>
 
         {/* Disbursements Tab */}
-        <TabsContent value="disbursements" className="space-y-6">
+        {LEGACY_AGC_FEATURES && <TabsContent value="disbursements" className="space-y-6">
           <RevenueSplitsCard
             splits={revenueSplits}
             loading={loading}
@@ -451,7 +456,7 @@ export default function AdminDashboard() {
             onRunDisbursement={handleRunDisbursement}
             onViewDetails={(id) => console.log("View details:", id)}
           />
-        </TabsContent>
+        </TabsContent>}
 
         {/* Stages Tab */}
         <TabsContent value="stages" className="space-y-6">
@@ -461,11 +466,11 @@ export default function AdminDashboard() {
             onUpdateStage={handleUpdateStage}
           />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <PaymentProviderStatusCard
+            {LEGACY_AGC_FEATURES && <PaymentProviderStatusCard
               providers={providerStatus}
               loading={loading}
               onRefresh={loadProviderStatus}
-            />
+            />}
             <APILogsCard logs={apiLogs} loading={loading} />
           </div>
         </TabsContent>

@@ -22,9 +22,8 @@ export function NomineeGovernanceNotice({ variant = "chip", className }: Props) 
       >
         <ShieldAlert className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
         <p className="text-xs text-ivory/70 leading-relaxed">
-          Being listed as a nominee does not imply finalist status, jury endorsement, winner
-          status, or any official award. All nominees are subject to verification, evaluation,
-          and governance procedures.
+          Nominee listings do not constitute an official recognition decision.
+          Publication follows applicable verification and governance controls.
         </p>
       </div>
     );
@@ -38,7 +37,7 @@ export function NomineeGovernanceNotice({ variant = "chip", className }: Props) 
       )}
     >
       <ShieldAlert className="w-3 h-3 text-gold" />
-      Nominee listing — not a finalist or winner status
+    Nominee listing — not an official recognition decision
     </span>
   );
 }

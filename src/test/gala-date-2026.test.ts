@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PROGRAMME_END_DATE, PROGRAMME_END_LABEL, PROGRAMME_END_LONG_LABEL } from "@/config/programme";
 import { ANNOUNCEMENTS } from "@/config/announcements";
+import { TEMPORARY_PROGRAMME_NOTICE } from "@/config/publicCopy2026";
 import { MASTER_TIMELINE_2026 } from "@/data/masterTimeline2026";
 import { NOMINATION_WINDOW_LABEL } from "@/config/nominationWindows2026";
 
@@ -12,7 +13,9 @@ describe("rescheduled Online Recognition Programme", () => {
   });
   it("links the announcement to the online programme with the new date", () => {
     const announcement = ANNOUNCEMENTS.find((item) => item.id === "nominations-and-online-programme");
-    expect(announcement?.text).toContain("Online Recognition Programme: Sunday 13 December 2026. Learn More");
+    expect(announcement?.text).toBe(TEMPORARY_PROGRAMME_NOTICE);
+    expect(announcement?.text).toContain("13 December 2026");
+    expect(announcement?.text).toContain("There is no public voting in 2026.");
     expect(announcement?.href).toBe("/programme/2026");
   });
   it("moves the gala and its live coverage together", () => {

@@ -1,4 +1,5 @@
-import { PROGRAMME_END_SHORT_LABEL } from "@/config/programme";
+import { LEGACY_AGC_FEATURES, PROGRAMME_END_SHORT_LABEL } from "@/config/programme";
+import { isLegacyAgcPath } from "@/config/publicRoutePaths";
 // NESA-Africa Navigation Configuration
 // Centralized navigation structure for the entire platform
 
@@ -153,8 +154,10 @@ export const MAIN_NAV: NavItem[] = [
     href: "/partners",
     icon: Handshake,
     children: [
-      { label: "Become a Sponsor", href: "/sponsor", description: "CSR & headline sponsorship", icon: Sparkles },
-      { label: "Sponsorship Packages", href: "/sponsorship-packages", description: "Tiers & benefits", icon: Trophy },
+      ...(LEGACY_AGC_FEATURES ? [
+        { label: "Become a Sponsor", href: "/sponsor", description: "CSR & headline sponsorship", icon: Sparkles },
+        { label: "Sponsorship Packages", href: "/sponsorship-packages", description: "Tiers & benefits", icon: Trophy },
+      ] : []),
       { label: "Partner With Us", href: "/partners", description: "Institutional partnerships", icon: Handshake },
       { label: "Media Partners", href: "/partners#media", description: "Editorial & broadcast partners", icon: Tv },
       { label: "Our Sponsors", href: "/sponsors", description: "Current 2026 sponsors", icon: Star },
@@ -169,7 +172,9 @@ export const MAIN_NAV: NavItem[] = [
     icon: Heart,
     children: [
       { label: "Education Social Impact Overview", href: "/impact", description: "Recognition that creates real education impact", icon: Heart },
-      { label: "Rebuild My School Africa", href: "/eduaid-africa/rebuild-my-school", description: "Transform a school. Change an education environment.", icon: Building2, badge: "Flagship" },
+      ...(LEGACY_AGC_FEATURES ? [
+        { label: "Rebuild My School Africa", href: "/eduaid-africa/rebuild-my-school", description: "Transform a school. Change an education environment.", icon: Building2, badge: "Flagship" },
+      ] : []),
       { label: "Support a Special-Needs School", href: "/impact/special-needs-schools", description: "Advance inclusive education", icon: GraduationCap },
       { label: "Regional School Interventions", href: "/impact/regional", description: "Discover education impact across Africa", icon: Sparkles },
       { label: "Afri-EduTourism 2027", href: "/afri-edutourism", description: "Learning journeys across the continent", icon: Sparkles },
@@ -232,7 +237,7 @@ export const MAIN_NAV: NavItem[] = [
 export const MAIN_NAV_CTAS: NavItem[] = [
   { label: "Nominate", href: "/nominate", icon: FileCheck, badge: "2026" },
   { label: "Explore Nominees", href: "/nominees", icon: Users },
-  { label: "Become a Sponsor", href: "/sponsor", icon: Sparkles },
+  ...(LEGACY_AGC_FEATURES ? [{ label: "Become a Sponsor", href: "/sponsor", icon: Sparkles }] : []),
 ];
 
 // Legacy single-CTA export (kept for backward compatibility — now primary Nominate CTA)
@@ -249,7 +254,7 @@ export const SUPPORT_CTAS: NavItem[] = [
   { label: "Online Recognition Programme", href: "/programme/2026", icon: Calendar },
   { label: "Merchandise Enquiry", href: "/contact?subject=merchandise", icon: ShoppingBag },
   { label: "Donate for Education Impact", href: "/donate", icon: Heart },
-  { label: "Become a Sponsor", href: "/sponsor", icon: Sparkles },
+  ...(LEGACY_AGC_FEATURES ? [{ label: "Become a Sponsor", href: "/sponsor", icon: Sparkles }] : []),
   { label: "Support a Special-Needs School", href: "/impact/special-needs-schools", icon: Heart },
 ];
 
@@ -304,7 +309,7 @@ export const FOOTER_NAV: NavSection[] = [
       { label: "Partners", href: "/partners" },
       { label: "Join a Local Chapter", href: "/chapters" },
       { label: "Volunteer", href: "/volunteer" },
-      { label: "Buy Merchandise", href: "/shop" },
+      ...(LEGACY_AGC_FEATURES ? [{ label: "Buy Merchandise", href: "/shop" }] : []),
 
     ],
   },
@@ -324,7 +329,7 @@ export const FOOTER_NAV: NavSection[] = [
     items: [
       { label: "Donate", href: "/donate" },
       { label: "Education Impact", href: "/impact" },
-      { label: "Rebuild My School Africa", href: "/eduaid-africa/rebuild-my-school" },
+      ...(LEGACY_AGC_FEATURES ? [{ label: "Rebuild My School Africa", href: "/eduaid-africa/rebuild-my-school" }] : []),
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -348,7 +353,7 @@ export const USER_DASHBOARD_NAV: NavItem[] = [
   { label: "My Profile", href: "/dashboard/profile", icon: Users },
   { label: "My Nominations", href: "/dashboard/nominations", icon: FileCheck },
   { label: "Certificates", href: "/certificates/guide", icon: Award },
-  { label: "Wallet", href: "/dashboard/wallet", icon: Wallet },
+  ...(LEGACY_AGC_FEATURES ? [{ label: "Wallet", href: "/dashboard/wallet", icon: Wallet }] : []),
   { label: "Notifications", href: "/dashboard/notifications", icon: MessageSquare },
   { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
@@ -373,19 +378,21 @@ export const JURY_DASHBOARD_NAV: NavItem[] = [
 ];
 
 export const CHAPTER_DASHBOARD_NAV: NavItem[] = [
-  { label: "Chapter Home", href: "/olc/dashboard", icon: Home },
+  ...(LEGACY_AGC_FEATURES ? [{ label: "Chapter Home", href: "/olc/dashboard", icon: Home }] : []),
   { label: "Local Events", href: "/events", icon: Calendar },
-  { label: "Chapter Members", href: "/olc/members", icon: FileCheck },
-  { label: "Settlements", href: "/olc/settlements", icon: BookOpen },
+  ...(LEGACY_AGC_FEATURES ? [
+    { label: "Chapter Members", href: "/olc/members", icon: FileCheck },
+    { label: "Settlements", href: "/olc/settlements", icon: BookOpen },
+  ] : []),
 ];
 
 // OLC Coordinator Dashboard Navigation
-export const OLC_DASHBOARD_NAV: NavItem[] = [
+export const OLC_DASHBOARD_NAV: NavItem[] = LEGACY_AGC_FEATURES ? [
   { label: "OLC Dashboard", href: "/olc/dashboard", icon: Home },
   { label: "Chapter Members", href: "/olc/members", icon: Users },
   { label: "Chapter Wallet", href: "/olc/wallet", icon: Wallet },
   { label: "Settlements", href: "/olc/settlements", icon: Coins },
-];
+] : [];
 
 export const ADMIN_DASHBOARD_NAV: NavItem[] = [
   { label: "Admin Home", href: "/admin", icon: Home },
@@ -394,7 +401,7 @@ export const ADMIN_DASHBOARD_NAV: NavItem[] = [
   { label: "Nominee Profiles", href: "/admin/nominee-profiles", icon: BookOpen },
   { label: "Media & Gallery", href: "/admin/gallery", icon: Tv },
   { label: "Impact", href: "/admin/impact", icon: Shield },
-  { label: "Analytics (EDX)", href: "/admin/edx", icon: Shield },
+  ...(LEGACY_AGC_FEATURES ? [{ label: "Analytics (EDX)", href: "/admin/edx", icon: Shield }] : []),
 ];
 
 // ============================================================================
@@ -404,7 +411,7 @@ export const ADMIN_DASHBOARD_NAV: NavItem[] = [
 export const MOBILE_NAV: NavItem[] = [
   { label: "Nominate", href: "/nominate", icon: FileCheck },
   { label: "Engage", href: "/get-involved", icon: Users },
-  { label: "GFAwzip Wallet", href: "/wallet/gfawzip", icon: Coins },
+  ...(LEGACY_AGC_FEATURES ? [{ label: "GFAwzip Wallet", href: "/wallet/gfawzip", icon: Coins }] : []),
   { label: "Watch", href: "/media/tv", icon: Tv },
 ];
 
@@ -423,7 +430,7 @@ export interface PageDefinition {
   requiredRoles?: string[];
 }
 
-export const PAGE_REGISTRY: PageDefinition[] = [
+const PAGE_REGISTRY_ITEMS: PageDefinition[] = [
   // ==================== PUBLIC PAGES ====================
   { path: "/", title: "Home", description: "NESA-Africa Landing Page", component: "NESAAfrica", category: "public" },
   { path: "/about", title: "About NESA-Africa", description: "Our mission and vision", component: "About", category: "public" },
@@ -531,6 +538,10 @@ export const PAGE_REGISTRY: PageDefinition[] = [
   { path: "/unauthorized", title: "Unauthorized", description: "Access denied", component: "Unauthorized", category: "public" },
   { path: "*", title: "Not Found", description: "Page not found", component: "NotFound", category: "public" },
 ];
+
+export const PAGE_REGISTRY: PageDefinition[] = PAGE_REGISTRY_ITEMS.filter(
+  ({ path }) => !isLegacyAgcPath(path),
+);
 
 // ============================================================================
 // HELPER FUNCTIONS

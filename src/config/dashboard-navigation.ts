@@ -9,6 +9,7 @@ import {
   School, Settings, Shield, Star, Target, Trophy, Tv,
   UserPlus, Users, Vote, Wallet, Bell, type LucideIcon,
 } from "lucide-react";
+import { LEGACY_AGC_FEATURES } from "@/config/programme";
 
 export interface DashboardNavItem {
   label: string;
@@ -64,7 +65,7 @@ export const DASHBOARD_SIDEBAR_NAV: DashboardNavSection[] = [
     id: "programs",
     label: "Programs",
     items: [
-      { label: "Rebuild My School Africa", href: "/eduaid-africa/rebuild-my-school", icon: Building },
+      ...(LEGACY_AGC_FEATURES ? [{ label: "Rebuild My School Africa", href: "/eduaid-africa/rebuild-my-school", icon: Building }] : []),
       { label: "Ambassador Program", href: "/ambassadors", icon: UserPlus },
       { label: "Local Chapters", href: "/chapters", icon: Map },
     ],
@@ -83,7 +84,7 @@ export const DASHBOARD_SIDEBAR_NAV: DashboardNavSection[] = [
     label: "Account",
     items: [
       { label: "Profile", href: "/dashboard/profile", icon: Users },
-      { label: "Wallet", href: "/dashboard/wallet", icon: Wallet },
+      ...(LEGACY_AGC_FEATURES ? [{ label: "Wallet", href: "/dashboard/wallet", icon: Wallet }] : []),
       { label: "Notifications", href: "/dashboard/notifications", icon: Bell },
       { label: "Settings", href: "/dashboard/settings", icon: Settings },
     ],
@@ -96,5 +97,5 @@ export const DASHBOARD_TOP_NAV: DashboardNavItem[] = [
   { label: "Awards", href: "/awards", icon: Trophy },
   { label: "Standards", href: "/guidelines/edi-matrix", icon: Shield },
   { label: "Chapters", href: "/chapters", icon: Map },
-  { label: "Programs", href: "/eduaid-africa/rebuild-my-school", icon: Building },
+  ...(LEGACY_AGC_FEATURES ? [{ label: "Programs", href: "/eduaid-africa/rebuild-my-school", icon: Building }] : []),
 ];

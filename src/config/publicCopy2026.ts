@@ -24,7 +24,7 @@ export const PROGRAMME_AT_A_GLANCE = [
   `${PROGRAMME.awardCount} main awards and ${PROGRAMME.subcategoryCount} subcategories.`,
   `${sentenceNumber(PROGRAMME.independentJudges)} independent judges.`,
   `${PROGRAMME.nomineeResearchCorps} NRC members.`,
-  "No public voting.",
+  NO_PUBLIC_VOTING,
   `Online recognition programme on ${formatProgrammeEnd()}.`,
 ] as const;
 

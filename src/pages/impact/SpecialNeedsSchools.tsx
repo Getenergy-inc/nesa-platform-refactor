@@ -17,8 +17,10 @@ import {
   SNS_CATEGORIES, SNS_CATEGORY_RULE, SNS_COUNTRIES, SNS_CTAS, SNS_FAQ, SNS_FIVE_WAYS, SNS_HERO_IMAGE, SNS_MAP_DRAFT_NOTE, SNS_NARRATION_NOTICE,
   SNS_NEXT_ELIGIBLE_NOTE, SNS_NOT_A_TIER, SNS_PERSONAL_ACCOUNT_WARNING, SNS_PRINCIPLES, SNS_PROCESS_STEPS, SNS_REGIONS,
   SNS_RMSA_ROUTE, SNS_UTILITY_LINE, SNS_VIDEO_CAPTION, SNS_VIDEOS, SNS_VOTE_FOOTNOTE, SNS_ACCOUNTS,
+  SCHOOL_SUPPORT_PUBLIC,
   SCHOOL_SUPPORT_NOMINATION_NOTICE, VOTING_PENDING_LABEL, canPublishSupportSchool, type RegionKey,
 } from "@/config/schoolSupport";
+import { PUBLICATION_PENDING } from "@/config/programme";
 import { SupportPageProvider, useSupportPage } from "@/components/school-support/SupportPageContext";
 import { DonateForm } from "@/components/school-support/DonateForm";
 import { SponsorPartnerForm } from "@/components/school-support/SponsorPartnerForm";
@@ -146,6 +148,18 @@ function Body() {
   const [size, setSize] = useState(0);
   const [contrast, setContrast] = useState(false);
   const tr = (k: string, d: string) => t(`schoolSupportPage.${k}`, { defaultValue: d });
+
+  if (!SCHOOL_SUPPORT_PUBLIC) {
+    return (
+      <main className="eduaid-page min-h-[50vh] px-4 py-16 text-ea-ink">
+        <section className="mx-auto max-w-3xl rounded-3xl border border-ea-line bg-ea-cream p-8 text-center">
+          <h1 className="font-serif text-3xl">Support a Special-Needs School Across Africa</h1>
+          <p role="status" className="mt-4 text-ea-muted">{PUBLICATION_PENDING}</p>
+          <div className="mt-6"><OwnershipLine /></div>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <div className="eduaid-page" data-size={size} data-contrast={contrast ? "high" : "normal"}>
@@ -396,6 +410,9 @@ function BankList() {
 
 export default function SpecialNeedsSchools() {
   const title = "Support a Special-Needs School Across Africa | EduAid-Africa";
+  const description = SCHOOL_SUPPORT_PUBLIC
+    ? SNS_DESCRIPTION
+    : PUBLICATION_PENDING;
   const jsonLd = {
     "@context": "https://schema.org", "@type": "NGO", name: "EduAid-Africa", url: "https://eduaid.africa",
     parentOrganization: { "@type": "Organization", name: "Santos Creations Educational Foundation", url: "https://santoscreations.org" },
@@ -405,14 +422,16 @@ export default function SpecialNeedsSchools() {
     <SupportPageProvider>
       <Helmet>
         <title>{title}</title>
-        <meta name="description" content={SNS_DESCRIPTION} />
+        <meta name="description" content={description} />
         <link rel="canonical" href={SNS_CANONICAL} />
         <meta property="og:title" content={title} />
-        <meta property="og:description" content={SNS_DESCRIPTION} />
+        <meta property="og:description" content={description} />
         <meta property="og:url" content={SNS_CANONICAL} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        {SCHOOL_SUPPORT_PUBLIC && (
+          <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        )}
       </Helmet>
       <Body />
     </SupportPageProvider>

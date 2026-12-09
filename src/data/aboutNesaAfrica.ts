@@ -168,12 +168,10 @@ export const ABOUT_EDI_CRITERIA = [
 ];
 
 export const ABOUT_FIREWALL_ITEMS = [
-  "Nomination acceptance",
-  "NRRC verification",
-  "EDI assessment",
-  "Judge assignment or scores",
-  "Finalist selection",
-  "Grand Jury or Governance decisions",
+  "Nomination and consent",
+  "Identity and evidence review",
+  "Eligibility decisions",
+  "Independent assessment",
   "Recognition outcomes",
 ];
 

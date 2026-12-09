@@ -4,6 +4,8 @@
  * Preload critical resources
  */
 export function preloadCriticalResources() {
+  if (import.meta.env.VITE_OFFLINE_VERIFICATION === "true") return;
+
   // Preload critical fonts
   const fontLinks = [
     'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'

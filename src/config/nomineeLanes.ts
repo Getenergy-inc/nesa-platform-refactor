@@ -78,7 +78,7 @@ export const NOMINEE_LANES: NomineeLane[] = [
       "NGOs delivering education programmes at scale inside Nigeria.",
     categorySlug: "best-ngo-education-nigeria",
     laneHref: "/get-involved/ngo",
-    nominateHref: "/nominate?category=best-ngo-for-education-nigeria",
+    nominateHref: "/nominate?category=best-ngo-for-education-advancement-nigeria",
   },
   {
     slug: "ngo-africa",
@@ -89,7 +89,7 @@ export const NOMINEE_LANES: NomineeLane[] = [
       "NGOs delivering education programmes across African regions — from basic and primary education to girl-child education, refugee and displaced children, inclusive education, scholarships, and teacher development. Public nominations for the 2026 season are open.",
     categorySlug: "best-ngo-education-africa",
     laneHref: "/get-involved/ngo",
-    nominateHref: "/nominate?category=best-ngo-for-education-africa-regional",
+    nominateHref: "/nominate?category=best-ngo-for-education-advancement-africa-regional",
     subFamilies: [
       { key: "basicprimary", label: "Basic & Primary Education" },
       { key: "girlchild", label: "Girl-Child Education" },
@@ -122,7 +122,7 @@ export const NOMINEE_LANES: NomineeLane[] = [
     categorySlug: "africa-education-icon-award",
     subcategorySlug: "icon-philanthropy",
     laneHref: "/get-involved/foundations",
-    nominateHref: "/nominate?category=africa-education-philanthropy-icon",
+    nominateHref: "/nominate?category=africa-education-philanthropy-icon-of-the-decade",
   },
   {
     slug: "edutech-africa",
@@ -133,7 +133,7 @@ export const NOMINEE_LANES: NomineeLane[] = [
       "Organisations building digital learning tools, platforms, and infrastructure for African learners.",
     categorySlug: "best-edutech-organisation-africa",
     laneHref: "/get-involved/edutech",
-    nominateHref: "/nominate?category=best-edutech-organisation-africa",
+    nominateHref: "/nominate?category=best-edutech-innovation-for-education-africa-regional",
   },
   {
     slug: "influencer-social-media",

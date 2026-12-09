@@ -20,6 +20,7 @@ import { Card } from "@/components/ui/card";
 import { useGlobalTeamStats, formatStat } from "@/hooks/useGlobalTeamStats";
 import { TeamCollageHero } from "@/components/team/TeamCollageHero";
 import { GlobalVolunteerTeamSection } from "@/components/team/GlobalVolunteerTeamSection";
+import { PROGRAMME_END_LABEL } from "@/config/programme";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -113,8 +114,8 @@ export default function MeetOurGlobalTeam() {
             ))}
           </div>
           <p className="text-center text-white/60 text-sm mt-6 max-w-2xl mx-auto">
-            Real people, real hours, real impact — building toward the NESA-Africa 2026
-            Recognition Gala on 28 December in Lagos.
+            Preparing for the NESA-Africa 2026 Online Recognition Programme on{" "}
+            {PROGRAMME_END_LABEL}, online.
           </p>
         </div>
       </section>

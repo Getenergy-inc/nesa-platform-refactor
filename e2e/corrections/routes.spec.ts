@@ -181,7 +181,7 @@ for (const path of PUBLIC_CORRECTION_ROUTES) {
     const filename = path === "/" ? "home" : path.slice(1).replaceAll("/", "__");
     await page.screenshot({
       path: resolve("docs/evidence/screenshots", testInfo.project.name, filename + ".png"),
-      fullPage: true, animations: "disabled",
+      animations: "disabled",
     });
     await assertPublicCopy(page);
     await assertNominationLinks(page);
