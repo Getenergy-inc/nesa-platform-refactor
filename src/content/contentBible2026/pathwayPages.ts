@@ -147,7 +147,7 @@ export const TIMELINE_STAGES = [
 ];
 
 export const GALA_NOTE =
-  "The NESA-Africa 2026 Online Recognition Programme is scheduled for Monday 28 December 2026. Participation is optional and does not affect recognition.";
+  "The NESA-Africa 2026 Online Recognition Programme is scheduled for Thursday 25 March 2027. Participation is optional and does not affect recognition.";
 
 export const RECOGNITION_PACKAGE: Record<AwardTier, string[]> = {
   "blue-garnet": [

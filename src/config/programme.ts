@@ -19,27 +19,27 @@ export const ONLINE_GALA = {
 } as const;
 
 /** ISO date (no time) of the Online Awards Gala day. */
-export const PROGRAMME_END_DATE = "2026-12-28";
+export const PROGRAMME_END_DATE = "2027-03-25";
 
 /** Full ISO timestamp of the Gala start (West Africa Time). */
-export const PROGRAMME_END_DATETIME = "2026-12-28T18:00:00+01:00";
+export const PROGRAMME_END_DATETIME = "2027-03-25T18:00:00+01:00";
 
 /** Date object for the Gala start (18:00 WAT). */
 export const PROGRAMME_END = new Date(PROGRAMME_END_DATETIME);
 
 /**
  * CANONICAL COUNTDOWN TARGET — every Gala countdown on the site must use this.
- * Programme day begins 28 December 2026, 00:00 West Africa Time (UTC+1).
+ * Programme day begins 25 March 2027, 00:00 West Africa Time (UTC+1).
  * Do not hard-code this value in components.
  */
-export const GALA_COUNTDOWN_DATETIME = "2026-12-28T00:00:00+01:00";
+export const GALA_COUNTDOWN_DATETIME = "2027-03-25T00:00:00+01:00";
 export const GALA_COUNTDOWN_TARGET = new Date(GALA_COUNTDOWN_DATETIME);
 
 /** Human-readable label used across the site. */
-export const PROGRAMME_END_LABEL = "Monday 28 December 2026";
+export const PROGRAMME_END_LABEL = "Thursday 25 March 2027";
 
 /** Long label including the approved attendance mode. */
-export const PROGRAMME_END_LONG_LABEL = "Monday 28 December 2026 · Online";
+export const PROGRAMME_END_LONG_LABEL = "Thursday 25 March 2027 · Online";
 
 /** Owner-approved public notice shared by the homepage and programme page. */
 export const PROGRAMME_PUBLIC_NOTICE = `The NESA-Africa 2026 Online Recognition Programme is scheduled for ${PROGRAMME_END_LABEL}. Live participation is by invitation and operational approval. Public viewing information will be released after approval and technical testing.`;

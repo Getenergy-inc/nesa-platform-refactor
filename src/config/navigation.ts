@@ -192,7 +192,7 @@ export const MAIN_NAV: NavItem[] = [
       { label: "Webinars", href: "/media/webinars", description: "Continental webinar series", icon: Mic },
       { label: "Gallery", href: "/gallery", description: "Photo archives across NESA seasons", icon: Play },
       { label: "Press Releases", href: "/press", description: "Official announcements", icon: FileCheck },
-      { label: "Online Recognition Programme — 28 Dec 2026", href: "/programme/2026", description: "Focused online recognition", icon: Calendar, badge: "2026" },
+      { label: "Online Recognition Programme — 25 Mar 2027", href: "/programme/2026", description: "Focused online recognition", icon: Calendar, badge: "2026" },
       { label: "Merchandise Enquiry", href: "/contact?subject=merchandise", description: "Request official merchandise information", icon: ShoppingBag },
     ],
   },

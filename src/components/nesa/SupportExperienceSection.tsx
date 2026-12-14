@@ -22,7 +22,7 @@ interface CardItem {
 const items: CardItem[] = [
   {
     icon: Globe,
-    eyebrow: "Monday 28 December 2026 · Online only",
+    eyebrow: "Thursday 25 March 2027 · Online only",
     title: "Explore the Online Recognition Programme",
     description:
       "Discover the focused programme recognising up to nine Africa Education Icons through approved interviews, documentaries and education-impact media.",

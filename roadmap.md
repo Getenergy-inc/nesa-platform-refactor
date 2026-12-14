@@ -1,3 +1,8 @@
+## Award-date correction — 14 Dec 2026
+- [x] Move the online award programme to Thursday 25 March 2027, retaining existing time calculations, edition identity and unrelated deadlines.
+- [x] Update existing date wording, announcements, timelines and calendar export without changing design.
+- [x] 30 focused date/calendar checks passed; desktop/360px programme date and actual two-hour calendar download verified. Build check passed. Existing unrelated school-wording test mismatch and preview service connection errors left unchanged; not published.
+
 ## Homepage wording-only correction — 24 Nov 2026
 - [x] Confirm the homepage and `/awards` already match commit `dc0bd826b2fd3c8290b6fcc94a2a0219c67de29d`; retain the existing sections, four stacked tier rows, scrolling nominee strips, images and styling.
 - [x] Applied the owner's requested wording and link destinations only inside existing homepage text slots; added no sections or controls and kept every award Nominate action on the official Google Form in a new tab.

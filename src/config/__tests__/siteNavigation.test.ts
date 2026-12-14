@@ -56,8 +56,8 @@ describe("Website Content v2 navigation", () => {
 });
 
 describe("online programme date", () => {
-  it("is Monday 28 December 2026", () => {
-    expect(PROGRAMME_END_DATE).toBe("2026-12-28");
-    expect(PROGRAMME_END_LONG_LABEL).toBe("Monday 28 December 2026 · Online");
+  it("is Thursday 25 March 2027", () => {
+    expect(PROGRAMME_END_DATE).toBe("2027-03-25");
+    expect(PROGRAMME_END_LONG_LABEL).toBe("Thursday 25 March 2027 · Online");
   });
 });

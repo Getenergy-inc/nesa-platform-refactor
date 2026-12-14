@@ -37,7 +37,7 @@ const QUICK_ACTIONS = [
     icon: CreditCard,
     color: "hsl(var(--primary))",
     links: [
-      { label: "View Online Programme", href: "/programme/2026", icon: Globe, description: "Monday 28 December 2026 · online only" },
+      { label: "View Online Programme", href: "/programme/2026", icon: Globe, description: "Thursday 25 March 2027 · online only" },
       { label: "Donate Now", href: "/donate", icon: Heart, description: "Support education causes" },
       { label: "Become a Sponsor", href: "/partners", icon: Award, description: "Corporate partnerships" },
     ],

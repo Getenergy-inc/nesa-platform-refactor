@@ -78,7 +78,7 @@ export default function NigeriaChapterTrack() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-white/60 text-sm mb-4">
-                    Monday 28 December 2026 · online only. Public viewing information follows approval and technical testing.
+                    Thursday 25 March 2027 · online only. Public viewing information follows approval and technical testing.
                   </p>
                   <Link to="/programme/2026" className="text-sm font-semibold text-emerald-400 hover:underline">Programme details →</Link>
                 </CardContent>

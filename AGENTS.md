@@ -16,3 +16,5 @@
 - Keep public gala scope in the shared programme presentation configuration backed by English translations; never derive legacy eligibility or certificate-release rules from event copy.
 - Keep public desktop/mobile menus and sign-in destination choices in the canonical site-navigation registry; existing route guards and stored roles remain authoritative so navigation never grants workspace access.
 - Use Radix menubar/dropdown primitives for grouped desktop header menus and Radix accordion/dialog primitives for mobile; delegate arrow navigation, Escape and modal focus management to them to avoid inconsistent keyboard behaviour.- Map live nominee records to homepage/tier-page tiers only through the presentation registry in `src/features/tiers/`; never derive eligibility or move records between tiers from it.
+
+- Keep the online award date and calendar calculations in `src/config/programme.ts`; retain the award edition separately from the ceremony year so rescheduling does not rename the awards or move independent deadlines.

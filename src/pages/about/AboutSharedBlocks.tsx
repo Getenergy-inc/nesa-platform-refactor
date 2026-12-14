@@ -393,7 +393,7 @@ export function AboutContactBlock({
             <Globe2 className="w-4 h-4 text-gold" /> 8 Operational Regions · Diaspora & Friends of Africa
           </div>
           <div className="flex items-center justify-center gap-2 rounded-lg border border-gold/20 bg-charcoal-light/25 p-3">
-            <Calendar className="w-4 h-4 text-gold" /> Online Programme · 28 Dec 2026
+            <Calendar className="w-4 h-4 text-gold" /> Online Programme · 25 Mar 2027
           </div>
         </div>
         <div className="flex flex-wrap justify-center gap-3 pt-2">

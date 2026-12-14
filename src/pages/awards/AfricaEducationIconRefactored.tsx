@@ -84,7 +84,7 @@ const TIMELINE = [
   { date: "After submission", label: "NRRC Verification & Dossiers" },
   { date: "After eligibility review", label: "Independent Icon Judging" },
   { date: "After judging", label: "Governance Ratification" },
-  { date: "28 Dec 2026", label: "Online Recognition Programme" },
+  { date: "25 Mar 2027", label: "Online Recognition Programme" },
 ];
 
 const FAQ = [

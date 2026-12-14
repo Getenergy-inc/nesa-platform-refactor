@@ -14,7 +14,7 @@ const announcements = [
   },
   {
     id: 2,
-    title: "NESA-Africa Online Recognition Programme — 28 December 2026",
+    title: "NESA-Africa Online Recognition Programme — 25 March 2027",
     date: "Save the Date",
     highlight: false,
   },

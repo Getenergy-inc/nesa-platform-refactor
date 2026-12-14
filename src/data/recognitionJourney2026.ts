@@ -2,7 +2,7 @@
 // continental roadmap. Used by the Timeline page and every "Voting Timeline" /
 // "Recognition Timeline" section site-wide.
 
-import { ONLINE_GALA, PROGRAMME_END_LABEL } from "@/config/programme";
+import { ONLINE_GALA, PROGRAMME_END_DATE, PROGRAMME_END_LABEL } from "@/config/programme";
 
 export type JourneyStatus =
   | "completed"
@@ -309,8 +309,8 @@ export const RECOGNITION_JOURNEY_2026: JourneyPhase[] = [
     name: "NESA-Africa 2026 Online Awards Gala",
     shortName: "Online Awards Gala",
     dateRange: `${PROGRAMME_END_LABEL} · Online only`,
-    startsAt: "2026-12-28T00:00:00Z",
-    endsAt: "2026-12-28T23:59:59Z",
+    startsAt: `${PROGRAMME_END_DATE}T00:00:00Z`,
+    endsAt: `${PROGRAMME_END_DATE}T23:59:59Z`,
     status: "upcoming",
     tier: "Cross-Tier",
     iconName: "Trophy",

@@ -57,7 +57,7 @@ export const DEFAULT_SEASON_CONFIG: SeasonConfig = {
       key: "2026",
       name: "NESA Africa 2026",
       displayYear: 2026,
-      ceremonyYear: 2026,
+      ceremonyYear: 2027,
       tagline: "From Recognition to Real Impact Across Africa",
       theme: "A Continental Platform for Education Transformation",
       nominationsOpen: "2026-04-01",

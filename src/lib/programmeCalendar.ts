@@ -1,4 +1,4 @@
-import { PROGRAMME_END } from "@/config/programme";
+import { PROGRAMME_END, PROGRAMME_END_LABEL } from "@/config/programme";
 
 const icsDate = (date: Date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
 const escapeIcs = (value: string) => value.replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
@@ -18,7 +18,7 @@ export function createProgrammeIcs(now = new Date()): string {
     `DTEND:${icsDate(end)}`,
     `SUMMARY:${escapeIcs("NESA-Africa 2026 Online Recognition Programme")}`,
     `LOCATION:${escapeIcs("Online only")}`,
-    `DESCRIPTION:${escapeIcs("Online Recognition Programme · Monday 28 December 2026 · Online only")}`,
+    `DESCRIPTION:${escapeIcs(`Online Recognition Programme · ${PROGRAMME_END_LABEL} · Online only`)}`,
     "END:VEVENT",
     "END:VCALENDAR",
     "",

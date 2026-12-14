@@ -2,11 +2,12 @@ import { Calendar } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSeason } from "@/contexts/SeasonContext";
 import { WEBINAR_THEMES } from "@/config/schedule";
+import { formatProgrammeEnd } from "@/config/programme";
 
 export function Phase1Section() {
   const { t } = useTranslation("pages");
   const { currentEdition } = useSeason();
-  const dateRange = `1 June – 28 December ${currentEdition.displayYear}`;
+  const dateRange = `1 June ${currentEdition.displayYear} – ${formatProgrammeEnd()}`;
 
   return (
     <section className="bg-charcoal py-16 md:py-20">
