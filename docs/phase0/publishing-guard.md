@@ -8,6 +8,8 @@
 - The existing `prebuild` command runs the guard first, so a protected diff with missing or invalid approval evidence fails before the application build starts.
 - The **Phase 0 Protected Pages Guard** GitHub workflow runs the same check for pull requests and pushes to `main`, without installing dependencies or executing application code.
 - Unrelated files do not trigger this specific guard. All other security, review and production-release holds still apply.
+- If the deployment has no usable Git baseline (including source exports, unborn repositories and single-commit checkouts), the guard compares all protected files against `protected-page-baseline.json`. Added, edited and deleted protected files still require the same approval evidence; missing or invalid snapshots fail closed. Explicit invalid `--base` values remain errors.
+- The pinned SHA-256 snapshot records the existing protected files at the repair revision, not security clearance or release approval. Do not regenerate it during builds or refresh it to hide protected changes; snapshot updates require independent review, like changes to this guard itself.
 
 Protected paths are the governance and Judges pages, judges and judges-arena route folders, NRC pages, and their dedicated governance/judge/NRC components. The authoritative path list is in `scripts/check-phase0-publishing-guard.mjs`.
 

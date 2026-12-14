@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 export const APPROVAL_RECORD = "docs/phase0/phase0-approval.json";
+export const PROTECTED_BASELINE = "docs/phase0/protected-page-baseline.json";
 
 const PROTECTED_FILES = new Set([
   "src/pages/GovernancePage.tsx",
@@ -121,8 +123,8 @@ export function evaluateGuard(changedFiles, approvalRecord, recordError = null) 
   return { protectedChanges, errors: validateApprovalRecord(approvalRecord) };
 }
 
-function runGit(cwd, args) {
-  const result = spawnSync("git", args, { cwd, encoding: "utf8" });
+function runGit(cwd, args, git = spawnSync) {
+  const result = git("git", args, { cwd, encoding: "utf8" });
   if (result.error || result.status !== 0) {
     const detail = result.error?.message || result.stderr.trim() || `git exited with ${result.status}`;
     throw new Error(`Cannot establish changed files: ${detail}`);
@@ -134,39 +136,70 @@ function splitNullDelimited(value) {
   return value.split("\0").filter(Boolean);
 }
 
-function resolveDefaultBase(cwd) {
-  const branch = spawnSync("git", ["symbolic-ref", "--quiet", "--short", "HEAD"], {
+export function collectSnapshotChanges(cwd) {
+  // Source-only deployments have no commit to diff. Compare every protected
+  // file with the pinned snapshot instead; never interpret missing history as no changes.
+  const baseline = JSON.parse(readFileSync(path.join(cwd, PROTECTED_BASELINE), "utf8"));
+  if (baseline.version !== 1 || !baseline.files || typeof baseline.files !== "object"
+      || Array.isArray(baseline.files) || Object.keys(baseline.files).length === 0
+      || Object.entries(baseline.files).some(([file, hash]) =>
+        !isProtectedPagePath(file) || normalizePath(file) !== file
+        || file.split("/").includes("..") || !/^[0-9a-f]{64}$/.test(hash))) {
+    throw new Error(`Invalid protected-page snapshot: ${PROTECTED_BASELINE}`);
+  }
+  const current = {};
+  function visit(directory) {
+    for (const entry of readdirSync(path.join(cwd, directory), { withFileTypes: true })) {
+      const file = `${directory}/${entry.name}`;
+      if (entry.isDirectory()) visit(file);
+      else if (isProtectedPagePath(file)) {
+        if (!entry.isFile()) throw new Error(`Protected path is not a regular file: ${file}`);
+        current[file] = createHash("sha256").update(readFileSync(path.join(cwd, file))).digest("hex");
+      }
+    }
+  }
+  visit("src");
+  return [...new Set([...Object.keys(baseline.files), ...Object.keys(current)])]
+    .filter((file) => baseline.files[file] !== current[file]).sort();
+}
+
+function resolveDefaultBase(cwd, git) {
+  const head = git("git", ["rev-parse", "--verify", "HEAD^{commit}"], { cwd, encoding: "utf8" });
+  const branch = git("git", ["symbolic-ref", "--quiet", "--short", "HEAD"], {
     cwd,
     encoding: "utf8",
   });
   if (branch.status === 0 && branch.stdout.trim() === "main") {
-    return "HEAD^";
+    const parent = git("git", ["rev-parse", "--verify", "HEAD^^{commit}"], { cwd, encoding: "utf8" });
+    if (parent.status === 0) return "HEAD^";
   }
 
   for (const candidate of ["origin/main", "main"]) {
-    const check = spawnSync("git", ["rev-parse", "--verify", `${candidate}^{commit}`], {
+    const check = git("git", ["rev-parse", "--verify", `${candidate}^{commit}`], {
       cwd,
       encoding: "utf8",
     });
-    if (check.status === 0) return candidate;
+    // A branch pointing at the only commit is not a historical baseline.
+    if (check.status === 0 && head.status === 0
+        && check.stdout.trim() !== head.stdout.trim()) return candidate;
   }
   // Deploy checkouts can be detached HEADs without a main ref: compare with the parent commit.
-  const parent = spawnSync("git", ["rev-parse", "--verify", "HEAD^^{commit}"], { cwd, encoding: "utf8" });
+  const parent = git("git", ["rev-parse", "--verify", "HEAD^^{commit}"], { cwd, encoding: "utf8" });
   if (parent.status === 0) return "HEAD^";
-  // Shallow single-commit checkout: only uncommitted changes can be established.
-  console.warn("Phase 0 guard: no base revision available; checking uncommitted changes only.");
-  return "HEAD";
+  console.warn("Phase 0 guard: no base revision available; checking pinned protected-page fingerprints.");
+  return null;
 }
 
-export function collectChangedFiles(cwd = process.cwd(), requestedBase = null) {
-  let base = requestedBase || resolveDefaultBase(cwd);
+export function collectChangedFiles(cwd = process.cwd(), requestedBase = null, git = spawnSync) {
+  let base = requestedBase || resolveDefaultBase(cwd, git);
+  if (base === null) return collectSnapshotChanges(cwd);
   if (/^0+$/.test(base)) base = "HEAD^";
-  runGit(cwd, ["rev-parse", "--verify", `${base}^{commit}`]);
+  runGit(cwd, ["rev-parse", "--verify", `${base}^{commit}`], git);
 
-  const committed = runGit(cwd, ["diff", "--name-only", "-z", `${base}...HEAD`]);
-  const unstaged = runGit(cwd, ["diff", "--name-only", "-z"]);
-  const staged = runGit(cwd, ["diff", "--cached", "--name-only", "-z"]);
-  const untracked = runGit(cwd, ["ls-files", "--others", "--exclude-standard", "-z"]);
+  const committed = runGit(cwd, ["diff", "--name-only", "-z", `${base}...HEAD`], git);
+  const unstaged = runGit(cwd, ["diff", "--name-only", "-z"], git);
+  const staged = runGit(cwd, ["diff", "--cached", "--name-only", "-z"], git);
+  const untracked = runGit(cwd, ["ls-files", "--others", "--exclude-standard", "-z"], git);
 
   return [...new Set([
     ...splitNullDelimited(committed),

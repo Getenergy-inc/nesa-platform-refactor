@@ -1,5 +1,7 @@
 # Architecture rules
 
+- Keep the Phase 0 guard fail-closed: use Git diffs when available and a pinned protected-file fingerprint snapshot for history-free exports; never regenerate that snapshot during builds, because missing history must not conceal protected changes.
+
 - Keep public participation interests in the existing Contact enquiry service using historical topic values; keep monetary pledges in the separate Support Fund service so interest never becomes a payment or vote.
 - Share programme-arm descriptions and participation field definitions across Message C pages; use ISO country choices without programme region assignment to preserve the unpublished mapping.
 
