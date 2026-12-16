@@ -35,7 +35,7 @@ const campaigns: Campaign[] = [
   {
     name: "Blue Garnet Review",
     startDate: new Date("2026-09-16"),
-    endDate: new Date(PROGRAMME_END_DATE),
+    endDate: new Date("2026-12-28"),
     color: "bg-[#1E3A5F]",
     badge: "Blue Garnet",
   },

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { PHASES } from "@/config/nesaSeasonConfig";
 import { describe, expect, it } from "vitest";
 import { PROGRAMME_END_DATE, PROGRAMME_END_LABEL, PROGRAMME_END_LONG_LABEL } from "@/config/programme";
 import { ANNOUNCEMENTS } from "@/config/announcements";
@@ -12,6 +14,15 @@ describe("rescheduled Online Recognition Programme", () => {
     expect(awardDate.getUTCDay()).toBe(4);
     const nextThursday = new Date(awardDate.getTime() + 7 * 24 * 60 * 60 * 1000);
     expect(nextThursday.getUTCMonth()).toBe(3);
+  });
+  it("retains independent legacy review and results deadlines", () => {
+    for (const id of ["jury-scoring", "results"]) {
+      expect(PHASES.find((phase) => phase.id === id)?.endDate.toISOString().slice(0, 10)).toBe("2026-12-28");
+    }
+    const dashboard = readFileSync("src/components/dashboard/CampaignTimelineCard.tsx", "utf8");
+    const review = dashboard.match(/name: "Blue Garnet Review",[\s\S]*?endDate: new Date\("([^"]+)"\)/);
+    expect(review?.[1]).toBe("2026-12-28");
+    expect(PHASES.find((phase) => phase.id === "ceremony")?.startDate.toISOString().slice(0, 10)).toBe("2027-03-25");
   });
   it("takes place on Thursday 25 March 2027", () => {
     expect(PROGRAMME_END_DATE).toBe("2027-03-25");
